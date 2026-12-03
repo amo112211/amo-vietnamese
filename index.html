@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.202</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.202.2</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -6117,7 +6117,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.202">V31.202</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.202.2">V31.202.2</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -26274,7 +26274,7 @@ html body .app #grammar :is(#amoV198GrammarFirst,#amoV197GrammarLast):disabled{o
 })();
 </script>
 
-<!-- V31.202: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
+<!-- V31.202.1: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
 <style id="amo-v31200-landscape">
 /* Only phone-sized, short landscape viewports. All portrait layouts remain unchanged. */
 body.amo200-landscape { --amo200-gap:8px; --amo200-panel:var(--solid-surface,var(--card,#fff)); }
@@ -26357,7 +26357,7 @@ body.amo200-landscape:not(.amo200-immersive) .app>.header{height:47px!important;
 body.amo200-landscape:not(.amo200-immersive) .app>.header .nav{height:45px!important;max-height:45px!important;min-height:0!important;box-sizing:border-box!important;padding:3px 6px!important;}
 body.amo200-landscape:not(.amo200-immersive) .app>.header .nav>button{height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important}
 body.amo200-landscape #words#words#words>.toolbar{top:0!important;left:0!important;transform:none!important}
-/* V31.202-only helper controls never alter the portrait interface. */
+/* V31.202.1-only helper controls never alter the portrait interface. */
 #amo200WordFilterToggle,#amo200KeyboardSubmit[hidden]{display:none!important}
 body.amo200-landscape #words .amo200-word-filters-btn{display:inline-flex!important;align-items:center!important}
 /* A discoverable display-settings entry survives the condensed 5-tab navigation. */
@@ -26466,7 +26466,7 @@ body.amo200-landscape.amo200-comfortable #grammarList{gap:13px!important}
 })();
 </script>
 <style id="amo-v31201-landscape-quiz">
-/* V31.202: portrait and saved study data unchanged. Scope all quiz refinements to immersive iPhone landscape. */
+/* V31.202.1: portrait and saved study data unchanged. Scope all quiz refinements to immersive iPhone landscape. */
 body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions {
   display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
@@ -26834,5 +26834,24 @@ body.amo202-quiz-typing,body.amo202-sentence-typing{overscroll-behavior:contain!
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
 })();
 </script>
+
+<!-- V31.202.1.1: fix overlapping show-answer and word-detail buttons.
+     V31.202.1's high-specificity button display:flex had overridden hidden state. -->
+<style id="amo-v312021-quiz-button-visibility">
+/* In all quiz modes honor native hidden state, even when the landscape layout forces flex. */
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions > button[hidden] {display:none!important;pointer-events:none!important;}
+/* Only one of the mutually exclusive buttons may occupy the top-left grid cell. */
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz:not(.amo201-answered) .quiz-main-actions > #amo191VocabDetailBtn {display:none!important;pointer-events:none!important;}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-answered .quiz-main-actions > #quizShowAnswerBtn,
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-answer-complete .quiz-main-actions > #quizShowAnswerBtn {display:none!important;pointer-events:none!important;}
+</style>
+
+<!-- V31.202.2 small landscape-only adjustment: move the four choice answers toward screen center. -->
+<style id="amo-v312022-choice-centering">
+/* Applies to unanswered multiple-choice questions only. Preserve size, font, hit targets and portrait layout. */
+body.amo200-immersive #quiz.amo201-choice:not(.amo201-answered):not(.amo201-entry) #quizScrollContent > #quizOptions {
+  transform:translateX(calc(-1 * clamp(12px, 2.4vw, 25px)))!important;
+}
+</style>
 </body>
 </html>
