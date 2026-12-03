@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.199</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.200</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -6117,7 +6117,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.199">V31.199</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.200">V31.200</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -26274,5 +26274,196 @@ html body .app #grammar :is(#amoV198GrammarFirst,#amoV197GrammarLast):disabled{o
 })();
 </script>
 
+<!-- V31.200: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
+<style id="amo-v31200-landscape">
+/* Only phone-sized, short landscape viewports. All portrait layouts remain unchanged. */
+body.amo200-landscape { --amo200-gap:8px; --amo200-panel:var(--solid-surface,var(--card,#fff)); }
+body.amo200-landscape .app>.header{position:sticky!important;top:0!important;margin:0 5px!important;border-radius:0 0 13px 13px!important;min-height:0!important;overflow:visible!important;z-index:130!important;}
+body.amo200-landscape:not(.amo200-immersive) .header-inner{display:none!important}
+body.amo200-landscape:not(.amo200-immersive) .header .nav{padding:4px 8px!important;max-width:none!important;height:auto!important;min-height:44px!important;align-items:center!important;gap:4px!important;overflow-x:auto!important;flex-wrap:nowrap!important;}
+body.amo200-landscape:not(.amo200-immersive) .header .nav>button{min-height:35px!important;padding:5px 10px!important;font-size:13px!important;border-radius:9px!important;flex-shrink:0!important}
+body.amo200-landscape:not(.amo200-immersive) .amo-header-controls{margin-left:auto!important}
+body.amo200-landscape:not(.amo200-immersive) .amo-header-controls>.amo-setting-trigger{min-height:34px!important;padding:5px!important;font-size:12px!important}
+body.amo200-landscape:not(.amo200-immersive) .amo-header-controls>.display-toggle{display:none!important}
+body.amo200-landscape:not(.amo200-immersive) .amo-header-controls .amo-setting-trigger span{display:none!important}
+body.amo200-landscape .app>.main{max-width:none!important;padding:5px 10px 12px!important;margin:0 auto!important;box-sizing:border-box!important}
+body.amo200-landscape .page.active{min-width:0!important}
+body.amo200-landscape .modal-box,body.amo200-landscape .amo-settings-sheet,body.amo200-landscape dialog,body.amo200-landscape .amo199-audit-dialog{max-height:calc(var(--amo200-vvh,100dvh) - 16px)!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+/* The keyboard may overlap the *layout* viewport on iOS; use visualViewport dimensions instead. */
+body.amo200-immersive .app>.header{display:none!important}
+body.amo200-immersive .app>.main{height:var(--amo200-vvh,100dvh)!important;min-height:0!important;max-height:var(--amo200-vvh,100dvh)!important;overflow:hidden!important;padding:3px 7px 5px!important}
+body.amo200-immersive .app>.main>.page.active:is(#quiz,#sentenceReading){height:100%!important;min-height:0!important;max-height:100%!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;margin:0!important;padding:0!important}
+body.amo200-immersive :is(#quiz,#sentenceReading)>.toolbar,body.amo200-immersive #quiz#quiz#quiz>.quiz-history-top-control,body.amo200-immersive #quiz#quiz#quiz>.bank-pool-notice,body.amo200-immersive #quiz#quiz#quiz .quiz-history-side,body.amo200-immersive #quiz#quiz#quiz>.amo188-focus-bar{display:none!important}
+body.amo200-immersive .amo200-study-bar{height:35px;min-height:35px;max-height:35px;display:flex;align-items:center;gap:9px;padding:2px 8px;border-radius:10px;background:var(--amo200-panel);border:1px solid var(--border,#d9e3e4);flex-shrink:0;z-index:5;box-sizing:border-box}
+.amo200-study-bar[hidden]{display:none!important}
+.amo200-study-bar .amo200-study-caption{font-size:12px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.amo200-study-bar .amo200-exit{border:1px solid var(--border,#ddd);background:var(--amo200-panel);color:var(--text,#243839);border-radius:8px;min-height:28px;padding:2px 11px;font-size:12px;font-weight:700}
+body.amo200-immersive #quiz#quiz#quiz .quiz-desktop-layout{flex:1 1 auto!important;min-height:0!important;height:auto!important;width:100%!important;display:block!important;overflow:hidden!important;margin:2px 0 0!important}
+body.amo200-immersive #quiz#quiz#quiz .quiz-desktop-layout>.quiz-box,body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading>.quiz-box{width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;max-height:100%!important;margin:0!important;padding:4px 9px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;contain:none!important;box-sizing:border-box!important}
+body.amo200-immersive #quiz#quiz#quiz .quiz-question{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;height:100%!important;max-height:100%!important;padding:1px 3px!important;overflow:hidden!important}
+body.amo200-immersive #quiz#quiz#quiz #quizReinforceBtn{position:absolute!important;right:9px!important;top:4px!important;transform:scale(.82);transform-origin:top right;z-index:2}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;column-gap:12px!important;row-gap:2px!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;width:100%!important;padding:0 5px!important;box-sizing:border-box!important;overflow:hidden!important;align-items:start!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>.amo188-progress-header{grid-column:1/-1!important;grid-row:1!important;min-height:0!important;margin:0!important;padding:0!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>.quiz-progress-stack{display:none!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>#quizLabel{grid-column:1!important;grid-row:2!important;margin:2px 0!important;font-size:12px!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>.quiz-question-row{grid-column:1!important;grid-row:3!important;min-height:0!important;overflow-y:auto!important;max-height:100%!important;margin:0!important;align-self:stretch!important;padding:3px 5px!important}
+body.amo200-immersive #quiz#quiz#quiz #quizWord{font-size:clamp(19px,3.6vh,27px)!important;line-height:1.15!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>#quizResult{grid-column:1!important;grid-row:4!important;min-width:0!important;max-height:90px!important;overflow-y:auto!important;margin:0!important;padding:2px!important;font-size:13px!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>#quizOptions{grid-column:2!important;grid-row:2/5!important;align-self:stretch!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:start!important;gap:5px!important;margin:0!important;padding:4px!important;}
+body.amo200-immersive #quiz#quiz#quiz #quizOptions button{font-size:clamp(12px,2.2vh,17px)!important;line-height:1.23!important;min-height:38px!important;height:auto!important;padding:5px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.amo200-immersive #quiz#quiz#quiz #quizScrollContent>#quizBatchSummary{grid-column:1/-1!important;grid-row:3/5!important;overflow-y:auto!important;max-height:100%!important}
+body.amo200-immersive #quiz#quiz#quiz .quiz-main-actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important;flex:0 0 auto!important;width:100%!important;margin:3px 0 0!important;padding:0!important;max-height:91px!important;overflow-y:auto!important}
+body.amo200-immersive #quiz#quiz#quiz .quiz-main-actions button{min-height:34px!important;height:auto!important;padding:5px 6px!important;font-size:12px!important;white-space:normal!important;line-height:1.2!important;flex:1!important;grid-column:auto!important}
+body.amo200-immersive #quiz#quiz#quiz .quiz-main-actions .quiz-next-btn{grid-column:1/3!important;font-size:16px!important;min-height:41px!important}
+body.amo200-immersive #quiz#quiz#quiz .amo188-practice-actions{display:flex!important;gap:5px!important;margin:3px 0 0!important;padding:0!important;max-height:42px!important;flex:0 0 auto!important}
+body.amo200-immersive #quiz#quiz#quiz .amo188-practice-actions button{min-height:31px!important;padding:4px 7px!important;font-size:12px!important}
+/* Sentence practice: right side holds input+action; left side holds prompt+result. */
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading>.quiz-box{flex:1 1 auto!important;min-height:0!important;max-height:100%!important;margin-top:2px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading .quiz-question{height:100%!important;min-height:0!important;max-height:100%!important;width:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto auto minmax(0,1fr) auto auto auto!important;grid-template-areas:'progress progress' 'label tools' 'source entry' 'prompt entry' 'answer actions' 'hint actions' 'round round'!important;column-gap:12px!important;row-gap:2px!important;overflow:hidden!important;padding:0 3px!important;align-content:stretch!important;box-sizing:border-box!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading .quiz-question>.amo188-progress-header{grid-area:progress!important;min-height:0!important;padding:0!important;margin:0!important;font-size:11px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #sentenceReadingLabel{grid-area:label!important;margin:0!important;font-size:12px!important;min-width:0!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #amo184SentenceTools{grid-area:tools!important;min-height:0!important;max-height:52px!important;overflow:auto!important;margin:0!important;padding:0!important;font-size:12px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #sentenceReadingWordSource{grid-area:source!important;margin:0!important;padding:0!important;font-size:11px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading .speech-question-wrap{grid-area:prompt!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;margin:0!important;padding:4px!important;align-self:stretch!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #sentenceReadingQuestion{font-size:clamp(18px,3.5vh,27px)!important;line-height:1.12!important;padding:0 20px!important;margin:0!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #sentenceReadingAnswer{grid-area:answer!important;max-height:100px!important;min-height:0!important;overflow-y:auto!important;padding:1px!important;margin:0!important;font-size:12px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #amo188Hints{grid-area:hint!important;max-height:50px!important;min-height:0!important;overflow-y:auto!important;padding:0!important;margin:0!important;font-size:12px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #amo195SentenceEntry{grid-area:entry!important;max-width:none!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;margin:0!important;padding:0!important;align-self:stretch!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #sentenceReadingInput{min-height:39px!important;max-height:80px!important;font-size:16px!important;margin:0!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions{grid-area:actions!important;min-height:0!important;max-height:110px!important;overflow-y:auto!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;align-self:end!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions .btn{font-size:12px!important;min-height:31px!important;padding:4px!important;line-height:1.2!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions :is(#amo195Submit,#amo195Next){grid-column:1/-1!important;font-size:16px!important;min-height:42px!important}
+body.amo200-immersive #sentenceReading#sentenceReading#sentenceReading #amo188RoundResult{grid-area:round!important;max-height:33px!important;min-height:0!important;overflow:auto!important;margin:0!important;padding:0!important}
+body.amo200-immersive #rememberedSentenceSection{display:none!important}
+/* Keyboard open: keep one primary action within the visual viewport, collapsing only extras. */
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz #quizScrollContent>#quizResult{max-height:30px!important}
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz #quizScrollContent .quiz-question-row{max-height:100%!important}
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz .quiz-main-actions{max-height:45px!important;overflow:hidden!important}
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz .quiz-main-actions button:not(.quiz-next-btn){display:none!important}
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz .quiz-main-actions .quiz-next-btn{grid-column:1/-1!important}
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz .amo188-practice-actions{display:none!important}
+body.amo200-immersive.amo200-keyboard-open #sentenceReading#sentenceReading#sentenceReading #amo184SentenceTools,body.amo200-immersive.amo200-keyboard-open #sentenceReading#sentenceReading#sentenceReading #amo188Hints{display:none!important}
+body.amo200-immersive.amo200-keyboard-open #sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions{max-height:47px!important;overflow:hidden!important}
+body.amo200-immersive.amo200-keyboard-open #sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions .btn:not(#amo195Submit):not(#amo195Next){display:none!important}
+body.amo200-immersive.amo200-keyboard-open #sentenceReading#sentenceReading#sentenceReading .speech-question-wrap{max-height:52px!important}
+body.amo200-immersive.amo200-keyboard-open #sentenceReading#sentenceReading#sentenceReading #amo195SentenceEntry{overflow:auto!important}
+/* Final landscape action row: the primary action must never be cut off by a 2-row legacy grid. */
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions{display:flex!important;flex-wrap:nowrap!important;align-items:stretch!important;max-height:46px!important;height:46px!important;min-height:43px!important;overflow-x:auto!important;overflow-y:hidden!important;gap:5px!important;scrollbar-width:thin!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions button{grid-column:auto!important;flex:1 1 17%!important;min-width:80px!important;min-height:39px!important;height:41px!important;padding:5px 7px!important;font-size:12px!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions button.quiz-next-btn{grid-column:auto!important;flex:2 1 39%!important;min-width:145px!important;font-size:16px!important}
+body.amo200-immersive.amo200-keyboard-open #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions button.quiz-next-btn{flex:1 1 100%!important;min-width:0!important}
+/* Shrink the desktop-style section strip to one line on a phone held sideways. */
+body.amo200-landscape:not(.amo200-immersive) .app>.header{height:47px!important;max-height:47px!important;min-height:0!important;overflow:hidden!important}
+body.amo200-landscape:not(.amo200-immersive) .app>.header .nav{height:45px!important;max-height:45px!important;min-height:0!important;box-sizing:border-box!important;padding:3px 6px!important;}
+body.amo200-landscape:not(.amo200-immersive) .app>.header .nav>button{height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important}
+body.amo200-landscape #words#words#words>.toolbar{top:0!important;left:0!important;transform:none!important}
+/* V31.200-only helper controls never alter the portrait interface. */
+#amo200WordFilterToggle,#amo200KeyboardSubmit[hidden]{display:none!important}
+body.amo200-landscape #words .amo200-word-filters-btn{display:inline-flex!important;align-items:center!important}
+/* A discoverable display-settings entry survives the condensed 5-tab navigation. */
+#amo200HeaderSettings{display:none!important}
+body.amo200-landscape:not(.amo200-immersive) .header .nav>#amo200HeaderSettings{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:35px!important;height:35px!important;min-width:38px!important;width:38px!important;padding:4px!important;flex:0 0 38px!important;margin:0!important;border:1px solid var(--border,#dbe3e4)!important;border-radius:8px!important;font-size:17px!important}
+/* When editing a written or fill-in quiz answer, the primary bottom button is Submit, not Next. */
+body.amo200-immersive.amo200-text-entry #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>.quiz-next-btn,body.amo200-immersive.amo200-text-entry #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>.quiz-show-answer-btn,body.amo200-immersive.amo200-text-entry #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#quizResetRememberBtn{display:none!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#amo200KeyboardSubmit{flex:1 1 100%!important;min-width:0!important;min-height:40px!important;font-size:16px!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizOptions .quiz-submit-btn{position:sticky!important;bottom:0!important;z-index:4!important;min-height:36px!important;margin:3px auto!important}
+body.amo200-immersive.amo200-text-entry #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions button#amo200KeyboardSubmit:not([hidden]){display:flex!important;align-items:center!important;justify-content:center!important;flex:1 1 100%!important;max-width:none!important;min-width:0!important;max-height:44px!important;}
+/* Dictionary: one-row search + compact filter drawer, no permanently stacked controls. */
+body.amo200-landscape #words>.toolbar{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;align-items:center!important;padding:4px!important;margin:0 0 5px!important;min-height:0!important;position:relative!important;overflow:visible!important;z-index:6!important}
+body.amo200-landscape #words .amo-word-search-row{flex:1 1 auto!important;min-width:0!important;display:flex!important;gap:5px!important;align-items:center!important}
+body.amo200-landscape #words .amo-word-search-row #wordSearch{flex:1 1 auto!important;min-width:0!important;height:36px!important;min-height:36px!important;padding:5px 10px!important;font-size:16px!important}
+body.amo200-landscape #words>.toolbar .toolbar-right{display:none!important}
+body.amo200-landscape.amo200-word-filters #words>.toolbar .toolbar-right{display:flex!important;position:absolute!important;top:calc(100% + 3px)!important;right:0!important;left:0!important;max-height:calc(var(--amo200-vvh,100dvh) - 104px)!important;overflow-y:auto!important;z-index:12!important;gap:7px!important;align-items:center!important;flex-wrap:wrap!important;padding:9px!important;border:1px solid var(--border,#ddd)!important;border-radius:12px!important;background:var(--amo200-panel)!important;box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
+body.amo200-landscape #words .amo200-word-filters-btn{min-height:35px!important;padding:5px 10px!important;white-space:nowrap!important;font-size:13px!important}
+body.amo200-landscape #words .word-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+body.amo200-landscape #words #wordList>*{min-width:0!important}
+/* Grammar: keep top controls on one compact row; real content receives space. */
+body.amo200-landscape #grammar>.toolbar{padding:4px 7px!important;margin:0 0 5px!important;display:flex!important;align-items:center!important;gap:9px!important;flex-wrap:nowrap!important}
+body.amo200-landscape #grammar>.toolbar h2{font-size:17px!important}
+body.amo200-landscape #grammar>.toolbar h2+div{display:none!important}
+body.amo200-landscape #grammar .amo-grammar-toolbar-actions{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:5px!important}
+body.amo200-landscape #grammar .amo-grammar-toolbar-actions .btn,body.amo200-landscape #grammar .amo-grammar-toolbar-actions .select{font-size:13px!important;min-height:35px!important;padding:5px 9px!important}
+body.amo200-landscape #grammarList{margin-top:5px!important}
+/* Landscape vocabulary detail: compact two-column reading without changing card data. */
+body.amo200-landscape #wordDetailOverlay .amo-word-detail-panel{width:min(96vw,990px)!important;max-width:min(96vw,990px)!important;max-height:calc(var(--amo200-vvh,100dvh) - 16px)!important;overflow-y:auto!important;box-sizing:border-box!important;overscroll-behavior:contain!important}
+body.amo200-landscape #wordDetailContent{display:grid!important;grid-template-columns:minmax(0,0.87fr) minmax(0,1.13fr)!important;grid-auto-flow:row!important;gap:6px 12px!important;align-content:start!important;}
+body.amo200-landscape #wordDetailContent>.amo-detail-head{grid-column:1/-1!important;grid-row:1!important;position:sticky!important;top:0!important;z-index:4!important;background:var(--amo200-panel)!important;margin:0!important;padding:5px 8px!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-tags{grid-column:1!important;grid-row:2!important;margin:0!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-study-flow{grid-column:1!important;grid-row:3!important;margin:0!important;padding:5px!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-learning-stats{grid-column:1!important;grid-row:4!important;margin:0!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-ai-entry{grid-column:1!important;grid-row:5!important;margin:0!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-section-examples{grid-column:2!important;grid-row:2/4!important;max-height:calc(var(--amo200-vvh,100dvh) - 130px)!important;overflow-y:auto!important;margin:0!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-related-section{grid-column:2!important;grid-row:4!important;margin:0!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-section-pairs{grid-column:2!important;grid-row:5!important;margin:0!important}
+body.amo200-landscape #wordDetailContent>.amo-detail-actions{grid-column:1/-1!important;grid-row:6!important;margin:2px 0!important}
+body.amo200-landscape #grammarList.sentence-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-items:start!important}
+body.amo200-landscape #grammarList>*{min-width:0!important}
+/* Comfortable density is an actual user-visible alternative, not a dummy setting. */
+body.amo200-landscape.amo200-comfortable #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizOptions button{padding:8px!important;gap:7px!important}
+body.amo200-landscape.amo200-comfortable #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #sentenceReadingQuestion{font-size:clamp(19px,3.9vh,30px)!important}
+body.amo200-landscape.amo200-comfortable #words#words#words .word-grid{gap:12px!important}
+body.amo200-landscape.amo200-comfortable #grammarList{gap:13px!important}
+/* Respect existing custom fonts and natural content when outside immersive landscape. */
+@media (prefers-reduced-motion: reduce){body.amo200-landscape *{scroll-behavior:auto!important}}
+</style>
+<script id="amo-v31200-controller">
+(function(){'use strict';
+  const PREF_KEY='amo200_landscape_prefs';
+  let preferences={mode:'auto',scope:'both',density:'compact'};
+  try{const saved=JSON.parse(localStorage.getItem(PREF_KEY)||'{}');if(saved&&typeof saved==='object'){if(['auto','compact','normal'].includes(saved.mode))preferences.mode=saved.mode;if(['quiz','both'].includes(saved.scope))preferences.scope=saved.scope;if(['compact','comfortable'].includes(saved.density))preferences.density=saved.density;}}catch(_){}
+  const state={manualExit:false,origin:'',landscape:false,active:'',keyboard:false,baseline:0};
+  let raf=0;
+  const byId=id=>document.getElementById(id);
+  function save(){try{localStorage.setItem(PREF_KEY,JSON.stringify(preferences))}catch(_){}}
+  function activePage(){return document.querySelector('.page.active')?.id||'';}
+  function landscape(){return window.innerWidth>=620&&window.innerWidth>window.innerHeight&&Math.min(window.screen?.width||window.innerWidth,window.screen?.height||window.innerHeight)<700;}
+  function viewport(){const vv=window.visualViewport;const h=vv?.height||window.innerHeight;const offset=vv?.offsetTop||0;return {h,covered:Math.max(0,window.innerHeight-h-offset)};}
+  function updateLabels(){const label=byId('amo200ActiveStudyLabel');if(label){const active=activePage();const count=active==='quiz'?byId('quizBatchCounter')?.textContent:byId('sentenceReadingLabel')?.textContent;label.textContent=(active==='quiz'?'答题':'练习短句')+(count?' · '+String(count).trim().slice(0,34):'');}}
+  function enable(){const target=activePage();return state.landscape&&preferences.mode==='auto'&&!state.manualExit&&(target==='quiz'||(target==='sentenceReading'&&preferences.scope==='both'));}
+  function update(){
+    const target=activePage();const was=state.landscape;
+    state.landscape=landscape();
+    if(!state.landscape||was!==state.landscape||state.active!==target){state.manualExit=false;state.active=target;}
+    const v=viewport();document.body.style.setProperty('--amo200-vvh',Math.max(90,Math.round(v.h))+'px');
+    const focused=document.activeElement;
+    const typing=focused&&/^(INPUT|TEXTAREA)$/.test(focused.tagName)&&!['checkbox','radio','range','button','file','color'].includes(focused.type);
+    if(!state.landscape)state.baseline=0;else if(!typing)state.baseline=Math.max(state.baseline,v.h);
+    const keyboard=state.landscape&&typing&&(v.covered>75||(v.h<window.innerHeight*.82)||(state.baseline>0&&v.h<state.baseline-65));
+    state.keyboard=!!keyboard;
+    const actualSubmit=byId('quizOptions')?.querySelector('.quiz-submit-btn:not([disabled])');
+    const canSubmit=!!(actualSubmit&&getComputedStyle(actualSubmit).display!=='none'&&!byId('quiz')?.classList.contains('quiz-answer-complete'));
+    const isQuizEditing=!!(state.landscape&&target==='quiz'&&typing&&canSubmit);
+    document.body.classList.toggle('amo200-text-entry',isQuizEditing);
+    const proxy=byId('amo200KeyboardSubmit');if(proxy)proxy.hidden=!isQuizEditing;
+    document.body.classList.toggle('amo200-landscape',state.landscape&&preferences.mode!=='normal');
+    document.body.classList.toggle('amo200-comfortable',preferences.density==='comfortable');
+    document.body.classList.toggle('amo200-keyboard-open',state.keyboard);
+    const immersive=enable();document.body.classList.toggle('amo200-immersive',immersive);
+    const bar=byId('amo200StudyBar');if(bar){const targetSec=byId(target);if(immersive&&targetSec){if(bar.parentElement!==targetSec)targetSec.insertBefore(bar,targetSec.firstChild);bar.hidden=false;}else bar.hidden=true;}
+    if(!state.landscape)document.body.classList.remove('amo200-word-filters');
+    if(target!=='words')document.body.classList.remove('amo200-word-filters');
+    updateLabels();
+  }
+  function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;update()});}
+  function exit(){state.manualExit=true;schedule();}
+  function createHeaderShortcut(){const nav=document.querySelector('.header .nav');if(!nav||byId('amo200HeaderSettings'))return;const button=document.createElement('button');button.id='amo200HeaderSettings';button.type='button';button.textContent='⚙';button.title='文字与横屏布局设置';button.setAttribute('aria-label','文字与横屏布局设置');button.addEventListener('click',()=>window.openAmoDisplaySettings?.());nav.insertBefore(button,nav.firstChild);}
+  function createBar(){if(byId('amo200StudyBar'))return;const bar=document.createElement('div');bar.id='amo200StudyBar';bar.className='amo200-study-bar';bar.hidden=true;bar.innerHTML='<span class="amo200-study-caption" id="amo200ActiveStudyLabel">沉浸学习</span><button type="button" class="amo200-exit" id="amo200ExitFocus" aria-label="退出横屏沉浸">退出沉浸</button>';bar.querySelector('button').addEventListener('click',exit);(byId('quiz')||document.body).prepend(bar);}
+  function createQuizSubmit(){const actions=document.querySelector('#quiz .quiz-main-actions');if(!actions||byId('amo200KeyboardSubmit'))return;const b=document.createElement('button');b.id='amo200KeyboardSubmit';b.type='button';b.className='btn btn-primary';b.textContent='提交';b.hidden=true;b.addEventListener('click',()=>{const actual=byId('quizOptions')?.querySelector('.quiz-submit-btn');if(actual&&!actual.disabled){actual.click();schedule();}});actions.prepend(b);}
+  function createFilters(){const row=document.querySelector('#words .amo-word-search-row');if(!row||byId('amo200WordFilterToggle'))return;const b=document.createElement('button');b.type='button';b.id='amo200WordFilterToggle';b.className='btn btn-small amo200-word-filters-btn';b.textContent='⚙ 筛选';b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const show=!document.body.classList.contains('amo200-word-filters');document.body.classList.toggle('amo200-word-filters',show);b.setAttribute('aria-expanded',String(show));});row.append(b);document.addEventListener('pointerdown',e=>{if(!e.target.closest('#words>.toolbar')&&document.body.classList.contains('amo200-word-filters')){document.body.classList.remove('amo200-word-filters');b.setAttribute('aria-expanded','false');}},{passive:true});}
+  function createPrefs(){const dialog=byId('amoDisplayDialog');if(!dialog||byId('amo200LandscapePrefs'))return;const box=document.createElement('details');box.id='amo200LandscapePrefs';box.className='amo-setting-group amo-advanced';box.innerHTML='<summary>横屏学习布局 <span>自动沉浸 · 紧凑适配</span></summary><p class="amo-setting-hint">只影响 iPhone 横屏；竖屏沿用原有布局。手动退出沉浸后，本次横屏练习不再强制进入。</p><label class="amo192-card-control">横屏布局 <select id="amo200Mode" class="select"><option value="auto">自动沉浸（推荐）</option><option value="compact">仅紧凑布局</option><option value="normal">保持普通布局</option></select></label><label class="amo192-card-control">自动沉浸范围 <select id="amo200Scope" class="select"><option value="both">答题＋练习短句</option><option value="quiz">仅答题</option></select></label><label class="amo192-card-control">横屏布局密度 <select id="amo200Density" class="select"><option value="compact">紧凑（推荐）</option><option value="comfortable">舒适</option></select></label>';
+    dialog.append(box);
+    for(const [id,key] of [['amo200Mode','mode'],['amo200Scope','scope'],['amo200Density','density']]){const ctrl=byId(id);ctrl.value=preferences[key];ctrl.addEventListener('change',()=>{preferences[key]=ctrl.value;state.manualExit=false;save();schedule()})}
+  }
+  function init(){createHeaderShortcut();createBar();createPrefs();createFilters();createQuizSubmit();update();
+    window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',()=>{state.manualExit=false;schedule()},{passive:true});
+    if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true})}
+    document.addEventListener('focusin',schedule,{passive:true});document.addEventListener('focusout',schedule,{passive:true});
+    // The app switches pages through classes; we observe classes rather than wrapping its answer handlers.
+    for(const p of document.querySelectorAll('.page'))new MutationObserver(schedule).observe(p,{attributes:true,attributeFilter:['class']});
+    window.Amo200Landscape={getPrefs:()=>({...preferences}),update,exit};
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
