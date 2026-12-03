@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.201</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.202</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -6117,7 +6117,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.201">V31.201</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.202">V31.202</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -26274,7 +26274,7 @@ html body .app #grammar :is(#amoV198GrammarFirst,#amoV197GrammarLast):disabled{o
 })();
 </script>
 
-<!-- V31.201: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
+<!-- V31.202: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
 <style id="amo-v31200-landscape">
 /* Only phone-sized, short landscape viewports. All portrait layouts remain unchanged. */
 body.amo200-landscape { --amo200-gap:8px; --amo200-panel:var(--solid-surface,var(--card,#fff)); }
@@ -26357,7 +26357,7 @@ body.amo200-landscape:not(.amo200-immersive) .app>.header{height:47px!important;
 body.amo200-landscape:not(.amo200-immersive) .app>.header .nav{height:45px!important;max-height:45px!important;min-height:0!important;box-sizing:border-box!important;padding:3px 6px!important;}
 body.amo200-landscape:not(.amo200-immersive) .app>.header .nav>button{height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important}
 body.amo200-landscape #words#words#words>.toolbar{top:0!important;left:0!important;transform:none!important}
-/* V31.201-only helper controls never alter the portrait interface. */
+/* V31.202-only helper controls never alter the portrait interface. */
 #amo200WordFilterToggle,#amo200KeyboardSubmit[hidden]{display:none!important}
 body.amo200-landscape #words .amo200-word-filters-btn{display:inline-flex!important;align-items:center!important}
 /* A discoverable display-settings entry survives the condensed 5-tab navigation. */
@@ -26466,7 +26466,7 @@ body.amo200-landscape.amo200-comfortable #grammarList{gap:13px!important}
 })();
 </script>
 <style id="amo-v31201-landscape-quiz">
-/* V31.201: portrait and saved study data unchanged. Scope all quiz refinements to immersive iPhone landscape. */
+/* V31.202: portrait and saved study data unchanged. Scope all quiz refinements to immersive iPhone landscape. */
 body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions {
   display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
@@ -26691,6 +26691,147 @@ window.addEventListener('resize',schedule,{passive:true});
 if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
 window.Amo201QuizLayout={update:sync};
 schedule();
+})();
+</script>
+<style id="amo-v31202-landscape">
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;justify-content:stretch!important;flex:0 0 90px!important;height:90px!important;min-height:90px!important;max-height:90px!important;max-width:none!important;overflow:visible!important;width:100%!important;margin:5px 0 0!important;padding:0!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>button{min-width:0!important;max-width:none!important;min-height:0!important;max-height:none!important;width:100%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:none!important;white-space:normal!important;line-height:1.15!important;padding:4px 8px!important;margin:0!important;font-size:clamp(12px,2.6vh,15px)!important;box-sizing:border-box!important;border-radius:11px!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>.quiz-next-btn{grid-column:3!important;grid-row:1/3!important;font-size:clamp(17px,4.2vh,23px)!important;font-weight:800!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#amo201Submit{grid-column:3!important;grid-row:1/3!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#amo201Previous{grid-column:1/3!important;grid-row:2!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#quizShowAnswerBtn{grid-column:1!important;grid-row:1!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#quizResetRememberBtn{grid-column:2!important;grid-row:1!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#amo191VocabDetailBtn{grid-column:1!important;grid-row:1!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>button[hidden]{display:none!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions>#amo200KeyboardSubmit{display:none!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry #quizScrollContent>#quizOptions{display:flex!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:8px!important;overflow-y:auto!important;padding:8px 4px!important;grid-template-columns:none!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry #quizOptions>.quiz-answer-input{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;height:48px!important;min-height:48px!important;margin:0!important;box-sizing:border-box!important;font-size:16px!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry #quizOptions>.quiz-submit-btn{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 clamp(84px,12vw,104px)!important;width:clamp(84px,12vw,104px)!important;max-width:104px!important;min-width:84px!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important;padding:4px 9px!important;border-radius:10px!important;font-size:16px!important;z-index:auto!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry .quiz-main-actions>#amo201Submit{display:none!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry .quiz-main-actions>.quiz-next-btn{display:flex!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-fill-mode.amo201-entry .quiz-main-actions>.quiz-fill-submit{display:none!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-fill-mode.amo201-entry #quizOptions>.amo202-fill-proxy{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 clamp(84px,12vw,104px)!important;width:clamp(84px,12vw,104px)!important;min-width:84px!important;max-width:104px!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important;padding:4px 8px!important;font-size:16px!important;border-radius:10px!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-fill-mode.amo201-entry #quizOptions>.quiz-fill-line{flex:1 1 auto!important;min-width:0!important;max-width:none!important;width:auto!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;margin:0!important;padding:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-fill-mode.amo201-entry #quizOptions>.amo202-fill-proxy{display:flex!important;flex:0 0 clamp(74px,11vw,94px)!important;width:clamp(74px,11vw,94px)!important;min-width:74px!important;max-width:94px!important;height:clamp(40px,11vh,48px)!important;min-height:40px!important;max-height:48px!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-choice:not(.amo201-answered) #quizOptions button.quiz-option{font-size:var(--amo202-choice-font,19px)!important;line-height:1.27!important;min-height:clamp(56px,14.5vh,81px)!important;padding:8px 12px!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-choice:not(.amo201-answered) #quizOptions button.quiz-option :is(.quiz-chinese,.quiz-zh-wrap,.quiz-chinese-line){font-size:inherit!important;line-height:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz{position:fixed!important;top:var(--amo202-vtop,0px)!important;left:var(--amo202-vleft,0px)!important;width:var(--amo202-vwidth,100vw)!important;height:var(--amo202-vheight,100dvh)!important;min-height:0!important;max-height:var(--amo202-vheight,100dvh)!important;z-index:2147483000!important;background:var(--solid-surface,var(--card,#fff))!important;box-sizing:border-box!important;padding:2px 5px!important;margin:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;isolation:isolate!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading{position:fixed!important;top:var(--amo202-vtop,0px)!important;left:var(--amo202-vleft,0px)!important;width:var(--amo202-vwidth,100vw)!important;height:var(--amo202-vheight,100dvh)!important;min-height:0!important;max-height:var(--amo202-vheight,100dvh)!important;z-index:2147483000!important;background:var(--solid-surface,var(--card,#fff))!important;box-sizing:border-box!important;padding:2px 5px!important;margin:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;isolation:isolate!important}
+body.amo202-quiz-typing .amo200-study-bar,body.amo202-sentence-typing .amo200-study-bar{display:none!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-desktop-layout{flex:1 1 auto!important;display:flex!important;height:100%!important;max-height:100%!important;min-height:0!important;margin:0!important;overflow:hidden!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-desktop-layout>.quiz-box{flex:1 1 auto!important;min-height:0!important;max-height:100%!important;height:100%!important;width:100%!important;padding:1px 3px!important;overflow:hidden!important;margin:0!important;box-shadow:none!important;border-radius:10px!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-question{min-height:0!important;max-height:100%!important;height:100%!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizScrollContent{flex:1 1 auto!important;display:grid!important;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:8px!important;align-items:center!important;min-height:0!important;max-height:100%!important;height:100%!important;overflow:hidden!important;padding:2px 4px!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizScrollContent>.amo188-progress-header,body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizScrollContent>#quizLabel,body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizScrollContent>#quizResult,body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizScrollContent>#quizBatchSummary{display:none!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizScrollContent>.quiz-question-row{grid-column:1!important;grid-row:1!important;align-self:stretch!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0!important;margin:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizWord{font-size:clamp(18px,5.8vh,27px)!important;line-height:1.06!important;margin:0!important;padding:0!important;max-height:100%!important;overflow-y:auto!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizWord .quiz-chinese{font-size:clamp(22px,9vh,38px)!important;line-height:1.1!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry #quizScrollContent>#quizOptions{grid-column:2!important;grid-row:1!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;padding:1px 3px!important;margin:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry #quizOptions>.quiz-answer-input{width:auto!important;min-width:0!important;max-width:none!important;flex:1 1 auto!important;height:clamp(40px,11vh,48px)!important;min-height:40px!important;max-height:48px!important;margin:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-entry #quizOptions>.quiz-submit-btn{flex:0 0 clamp(74px,11vw,94px)!important;width:clamp(74px,11vw,94px)!important;min-width:74px!important;max-width:94px!important;height:clamp(40px,11vh,48px)!important;min-height:40px!important;max-height:48px!important;margin:0!important;position:static!important;display:flex!important;font-size:15px!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions,body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .amo188-practice-actions,body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizReinforceBtn{display:none!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-spell-mode #quizScrollContent>#quizOptions{grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;padding:0!important;min-height:0!important;max-height:100%!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-spell-mode #quizOptions .amo-spell-game{width:100%!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:7px!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-spell-mode #quizOptions :is(.amo-spell-bank,.amo-spell-slots,.amo-spell-tabs,.amo-spell-status,.amo-spell-command){display:none!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-spell-mode #quizOptions #amoSpellInput:not([hidden]){display:block!important;min-width:0!important;flex:1 1 auto!important;height:43px!important;margin:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-spell-mode #quizOptions .amo-spell-tools{display:flex!important;flex:0 0 90px!important;width:90px!important;min-width:0!important;margin:0!important;padding:0!important}
+body.amo200-immersive.amo202-quiz-typing #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-spell-mode #quizOptions .amo-spell-submit{display:flex!important;width:100%!important;min-width:0!important;height:43px!important;min-height:43px!important;align-items:center!important;justify-content:center!important;font-size:14px!important;padding:3px!important}
+body.amo202-quiz-typing.amo202-tight #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizWord{font-size:18px!important}
+body.amo202-quiz-typing.amo202-tight #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz #quizWord .quiz-chinese{font-size:23px!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading .quiz-box{height:100%!important;min-height:0!important;max-height:100%!important;padding:1px 4px!important;overflow:hidden!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading .quiz-question{position:relative!important;display:grid!important;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:none!important;gap:7px!important;align-items:center!important;height:100%!important;min-height:0!important;max-height:100%!important;padding:0 4px!important;overflow:hidden!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading .quiz-question>:not(.speech-question-wrap):not(#amo195SentenceEntry):not(.amo195-sentence-actions){display:none!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading .speech-question-wrap{grid-area:auto!important;grid-column:1!important;grid-row:1!important;align-self:stretch!important;display:flex!important;align-items:center!important;justify-content:center!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;margin:0!important;padding:0!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #sentenceReadingQuestion{font-size:clamp(15px,5vh,24px)!important;line-height:1.15!important;max-height:100%!important;margin:0!important;padding:0!important;overflow-y:auto!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #amo195SentenceEntry{grid-area:auto!important;grid-column:2!important;grid-row:1!important;align-self:center!important;display:flex!important;align-items:center!important;min-height:0!important;max-height:100%!important;overflow:visible!important;padding:0 100px 0 0!important;margin:0!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #sentenceReadingInput{height:clamp(42px,12vh,54px)!important;min-height:42px!important;max-height:54px!important;width:100%!important;margin:0!important;font-size:16px!important;resize:none!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #amoSentenceMicControls{display:none!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions{position:absolute!important;grid-area:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;right:9px!important;top:50%!important;transform:translateY(-50%)!important;width:92px!important;height:clamp(42px,12vh,54px)!important;max-height:54px!important;min-height:42px!important;margin:0!important;padding:0!important;overflow:visible!important;z-index:4!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading .amo195-sentence-actions>button:not(#amo195Submit){display:none!important}
+body.amo200-immersive.amo202-sentence-typing #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #amo195Submit{grid-column:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:42px!important;max-height:54px!important;height:100%!important;margin:0!important;padding:4px!important;order:0!important;font-size:15px!important}
+body.amo202-sentence-typing.amo202-tight #sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading#sentenceReading #sentenceReadingQuestion{font-size:15px!important}
+body.amo202-quiz-typing,body.amo202-sentence-typing{overscroll-behavior:contain!important}
+</style>
+<script id="amo-v31202-controller">
+(()=>{'use strict';
+ const $=id=>document.getElementById(id);
+ const modesChoice=new Set(['vi-zh','zh-vi','listen-vi-zh']);
+ const modesInput=new Set(['free-zh-vi','free-vi-zh','fill-zh-vi','listen-write']);
+ const quiz=$('quiz'), options=$('quizOptions');
+ if(!quiz||!options)return;
+ const sentence=$('sentenceReading'), inputSelectors='#quizOptions input:not([type="hidden"]),#quizOptions textarea,#sentenceReadingInput';
+ const state={lastTouch:0,manualFocus:false,focused:null,ready:false,lastFit:'',typingType:''};
+ let scheduled=0;
+ const activePage=()=>document.querySelector('.page.active')?.id||'';
+ const activeInput=()=>{const el=document.activeElement;return el?.matches?.(inputSelectors)&&!el.hidden&&!el.disabled?el:null;};
+ function viewport(){const v=window.visualViewport;return {top:v?.offsetTop||0,left:v?.offsetLeft||0,width:v?.width||innerWidth,height:v?.height||innerHeight,covered:Math.max(0,innerHeight-(v?.height||innerHeight)-(v?.offsetTop||0))};}
+ function styleViewport(){const v=viewport();const root=document.body.style;root.setProperty('--amo202-vtop',Math.max(0,v.top)+'px');root.setProperty('--amo202-vleft',Math.max(0,v.left)+'px');root.setProperty('--amo202-vwidth',Math.max(180,v.width)+'px');root.setProperty('--amo202-vheight',Math.max(90,v.height)+'px');document.body.classList.toggle('amo202-tight',v.height<190);return v;}
+ // Direct touch/keyboard focus is the signal for compact entry; a programmatic autofocus alone must not force the small layout.
+ function onPointer(e){if(e.target.closest?.(inputSelectors)){state.lastTouch=performance.now();state.manualFocus=true;state.focused=e.target;schedule();}}
+ document.addEventListener('pointerdown',onPointer,true);
+ document.addEventListener('touchstart',onPointer,{capture:true,passive:true});
+ document.addEventListener('focusin',e=>{if(e.target.matches?.(inputSelectors)){state.focused=e.target;state.manualFocus=state.manualFocus||(performance.now()-state.lastTouch<1300);schedule();setTimeout(schedule,100);setTimeout(schedule,330);}},true);
+ document.addEventListener('focusout',e=>{if(e.target===state.focused){state.focused=null;state.manualFocus=false;setTimeout(schedule,90);setTimeout(schedule,280);}},true);
+ function setTyping(){
+  const v=styleViewport(),el=activeInput(),page=activePage();
+  const landscape=document.body.classList.contains('amo200-immersive')&&innerWidth>innerHeight;
+  const shrinking=v.covered>65||v.height<innerHeight*.82;
+  const edit=!!(landscape&&el&&(state.manualFocus||shrinking));
+  const quizInput=!!(edit&&page==='quiz'&&options.contains(el)&&modesInput.has(window.quizCurrent?.mode)&&!window.quizCurrent?.answered);
+  const quizSpell=!!(edit&&page==='quiz'&&el?.id==='amoSpellInput'&&!el.hidden);
+  const sentenceInput=!!(edit&&page==='sentenceReading'&&el?.id==='sentenceReadingInput'&&sentence?.classList.contains('amo195-answering'));
+  document.body.classList.toggle('amo202-quiz-typing',quizInput||quizSpell);
+  document.body.classList.toggle('amo202-sentence-typing',sentenceInput);
+  if(quizInput||quizSpell||sentenceInput){ // Do NOT focus(), reparent or replace input; preserve selection and dictation.
+    state.typingType=page;
+  }else state.typingType='';
+ }
+ // Measure rendered line wrapping off-screen. All four options use the same size, including mixed Chinese/Vietnamese responses.
+ function fitChoices(){
+  const c=window.quizCurrent,buttons=[...options.querySelectorAll('button.quiz-option')];
+  if(!document.body.classList.contains('amo200-immersive')||!quiz.classList.contains('active')||!modesChoice.has(c?.mode)||c?.answered||buttons.length!==4)return;
+  const w=Math.floor(Math.min(...buttons.map(b=>{const st=getComputedStyle(b);return b.getBoundingClientRect().width-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight)-2;})));
+  if(w<25)return;
+  const text=buttons.map(b=>b.textContent.trim());
+  const conf=typeof settings==='object'?settings?.amoDisplay:null;
+  const maxPx=Math.max(14,Math.min(28,Math.round((Number(conf?.fontPx?.option)||23)*(Number(conf?.globalFont)||100)/100)));
+  const key=c.mode+'|'+maxPx+'|'+w+'|'+text.join('|');if(key===state.lastFit)return;
+  state.lastFit=key;
+  const sample=document.createElement('span');sample.setAttribute('aria-hidden','true');
+  sample.style.cssText='position:fixed;left:-10000px;top:0;display:block;visibility:hidden;pointer-events:none;white-space:normal;word-break:normal;overflow-wrap:anywhere;font-weight:700;line-height:1.25;';
+  sample.style.width=w+'px';sample.style.fontFamily=getComputedStyle(buttons[0]).fontFamily;
+  document.body.appendChild(sample);
+  let chosen=14;
+  try{for(let fs=maxPx;fs>=14;fs--){sample.style.fontSize=fs+'px';let good=true;for(const t of text){sample.textContent=t;const lineHeight=fs*1.25;if(sample.getBoundingClientRect().height>lineHeight*2.12){good=false;break;}}if(good){chosen=fs;break;}}}finally{sample.remove();}
+  options.style.setProperty('--amo202-choice-font',chosen+'px');
+ }
+ function syncFillProxy(){
+   const fill=window.quizCurrent?.mode==='fill-zh-vi'&&!window.quizCurrent?.answered&&quiz.classList.contains('active')&&document.body.classList.contains('amo200-immersive');
+   const real=quiz.querySelector('.quiz-main-actions .quiz-fill-submit:not([disabled])'),line=options.querySelector('.quiz-fill-line');
+   let proxy=$('amo202FillSubmit');
+   if(!fill||!real||!line){if(proxy)proxy.remove();return;}
+   if(!proxy){
+     proxy=document.createElement('button');proxy.type='button';proxy.id='amo202FillSubmit';
+     proxy.className='btn btn-primary quiz-submit-btn amo202-fill-proxy';proxy.textContent='提交';
+     proxy.addEventListener('click',()=>{
+       const actual=quiz.querySelector('.quiz-main-actions .quiz-fill-submit:not([disabled])');
+       if(actual&&window.quizCurrent?.mode==='fill-zh-vi'&&!window.quizCurrent?.answered)actual.click();
+     });
+     options.appendChild(proxy);
+   }
+ }
+ function update(){scheduled=0;syncFillProxy();setTyping();fitChoices();}
+ function schedule(){if(scheduled)return;scheduled=requestAnimationFrame(update);}
+ window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',()=>{state.lastFit='';schedule();},{passive:true});
+ if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true});}
+ new MutationObserver(()=>{state.lastFit='';schedule();}).observe(options,{subtree:true,childList:true});
+ new MutationObserver(schedule).observe(quiz,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',e=>{if(e.target.closest?.('#quiz button,#sentenceReading button')){setTimeout(schedule,0);}},true);
+ // Fallback when a mobile virtual keyboard changes only the visual viewport (not window resize).
+ document.addEventListener('visibilitychange',schedule,{passive:true});
+ window.Amo202Landscape={refresh:schedule,getState:()=>({typing:state.typingType,font:options.style.getPropertyValue('--amo202-choice-font'),viewport:viewport()})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
 })();
 </script>
 </body>
