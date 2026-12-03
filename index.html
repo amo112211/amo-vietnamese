@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.202.2</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.3</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -6117,7 +6117,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.202.2">V31.202.2</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.3">V31.3</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -21755,7 +21755,13 @@ async function aiJSON(system,user,{maxTokens=2200,timeout=65000}={}){
 window.AmoAIService={ready:aiReady,json:aiJSON,config:aiCfg};
 function categoryOptions(selected=''){const cats=[...AmoCategories182.names];const uniq=[];for(const c of cats){const v=String(c||'').trim();if(v&&!uniq.some(x=>normalize(x)===normalize(v)))uniq.push(v)}return uniq.map(c=>`<option value="${escapeHTML(c)}"${c===selected?' selected':''}>${escapeHTML(c)}</option>`).join('')}
 function ensureGeneratorModal(){let el=document.getElementById('amoAIVocabGenerator');if(el)return el;el=document.createElement('div');el.id='amoAIVocabGenerator';el.className='amo-ai-modal';el.hidden=true;el.innerHTML=`<div class="amo-ai-modal-backdrop" data-ai-gen-close></div><section class="amo-ai-modal-box" role="dialog" aria-modal="true" aria-labelledby="amoAIGenTitle"><header class="amo-ai-modal-head"><div><h3 id="amoAIGenTitle">✨ AI生成词汇</h3><p id="amoAIGenSub">按条件生成，先预览再加入批量输入区。</p></div><button class="amo-ai-close" type="button" data-ai-gen-close aria-label="关闭">×</button></header><!-- V31.171 新增：自动检测中文/越南语词根（仅词根模式显示） -->
-<div id="amoAIRootTools" class="amo-ai-root-tools" hidden><label class="amo-ai-root-label" for="amoAIRootInput"><span>输入中文或越南语词根</span><input class="input" id="amoAIRootInput" type="text" maxlength="35" autocomplete="off" spellcheck="false" placeholder="例如：时、学习、học、thời gian" aria-describedby="amoAIRootHint"></label><div class="amo-ai-root-hint" id="amoAIRootHint" aria-live="polite">自动识别语言：中文按汉字扩词，越南语按完整词根扩词。</div><label class="amo-ai-root-label"><span>词根匹配</span><select class="select" id="amoAIRootMatch"><option value="exact">完整词匹配（任意位置）</option><option value="related">关联语义（允许不含词根）</option></select></label><label class="amo-ai-root-dedupe"><input type="checkbox" id="amoAIRootDedupe" checked> 排除正式词库已有的越南语词条</label><label class="amo-ai-root-dedupe"><input type="checkbox" id="amoAIRootHistoryDedupe" checked> 排除这个词根以前生成过的词（含未保存预览）</label><div class="amo-ai-root-history-actions"><span id="amoAIRootHistoryCount" role="status">此词根历史：0 条</span><button type="button" class="btn btn-small" id="amoAIRootHistoryView">查看历史</button><button type="button" class="btn btn-small btn-danger" id="amoAIRootHistoryClear">清除此词根历史</button></div><div class="amo-ai-root-history-panel" id="amoAIRootHistoryPanel" hidden></div><div class="amo-ai-root-model" id="amoAIRootModel" aria-live="polite"></div></div><div class="amo-v174-gen-options"><label class="amo-ai-field"><span>扩展策略（所有 AI 词汇生成入口）</span><select class="select" id="amoGenStrategy"><option value="balanced">智能均衡</option><option value="new" selected>优先新词</option><option value="frequent">高频实用</option><option value="phrase">搭配短语</option><option value="scene">场景扩展</option><option value="progressive">难度进阶</option></select></label><label class="amo-ai-field"><span>候选超额生成</span><select class="select" id="amoGenExtra"><option value="1.2">1.2 倍</option><option value="1.5" selected>1.5 倍（推荐）</option><option value="2">2 倍</option></select></label><label class="amo-ai-root-dedupe"><input type="checkbox" id="amoGenHistory" checked> 跨所有入口排除历史生成词（包含未保存预览）</label><span class="amo-setting-hint" id="amoGenHistoryCount">跨入口历史自动去重 · 最多补充 3 轮</span></div><div class="amo-ai-config-grid"><label class="amo-ai-field"><span>场景分类</span><select class="select" id="amoAIGenCategory"></select></label><label class="amo-ai-field"><span>难度</span><select class="select" id="amoAIGenDifficulty"><option value="easy">简单</option><option value="medium" selected>中级</option><option value="hard">高级</option><option value="mixed">混合</option></select></label><label class="amo-ai-field"><span>数量</span><select class="select" id="amoAIGenCount"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label><label class="amo-ai-field"><span>类型</span><select class="select" id="amoAIGenType"><option value="mixed" selected>单词 + 常用短语</option><option value="word">单词</option><option value="phrase">常用短语</option></select></label><label class="amo-ai-field"><span>地区</span><select class="select" id="amoAIGenRegion"><option value="common" selected>通用越南语</option><option value="south">南方常用</option><option value="north">北方常用</option></select></label></div><div class="amo-ai-mode-help" id="amoAIGenHelp"></div><div class="amo-ai-actions"><button class="btn btn-primary" type="button" id="amoAIGenRun">开始生成</button><button class="btn" type="button" id="amoAIGenSelectAll">全选</button><button class="btn" type="button" id="amoAIGenInsert">加入批量输入区</button><span class="amo-ai-status" id="amoAIGenStatus"></span></div><div class="amo-ai-preview" id="amoAIGenPreview"><div class="amo-ai-preview-empty">生成结果会显示在这里。</div></div><div class="amo-ai-format-wrap"><div class="amo-ai-format-label"><span>批量格式预览：越南语=中文=词性=分类=越南语例句（中文翻译）</span></div><textarea class="amo-ai-format-preview" id="amoAIGenTextPreview" readonly placeholder="mưa lớn=大雨=名词=天气=Chiều nay có thể có mưa lớn.（今天下午可能有大雨）"></textarea></div></section>`;document.body.append(el);
+<div id="amoAIRootTools" class="amo-ai-root-tools" hidden><label class="amo-ai-root-label" for="amoAIRootInput"><span>输入中文或越南语词根</span><input class="input" id="amoAIRootInput" type="text" maxlength="35" autocomplete="off" spellcheck="false" placeholder="例如：时、学习、học、thời gian" aria-describedby="amoAIRootHint"></label><div class="amo-ai-root-hint" id="amoAIRootHint" aria-live="polite">自动识别语言：中文按汉字扩词，越南语按完整词根扩词。</div><label class="amo-ai-root-label"><span>词根匹配</span><select class="select" id="amoAIRootMatch"><option value="exact">完整词匹配（任意位置）</option><option value="related">关联语义（允许不含词根）</option></select></label><label class="amo-ai-root-dedupe"><input type="checkbox" id="amoAIRootDedupe" checked> 排除正式词库已有的越南语词条</label><label class="amo-ai-root-dedupe"><input type="checkbox" id="amoAIRootHistoryDedupe" checked> 排除这个词根以前生成过的词（含未保存预览）</label><div class="amo-ai-root-history-actions"><span id="amoAIRootHistoryCount" role="status">此词根历史：0 条</span><button type="button" class="btn btn-small" id="amoAIRootHistoryView">查看历史</button><button type="button" class="btn btn-small btn-danger" id="amoAIRootHistoryClear">清除此词根历史</button></div><div class="amo-ai-root-history-panel" id="amoAIRootHistoryPanel" hidden></div><div class="amo-ai-root-model" id="amoAIRootModel" aria-live="polite"></div>
+<div class="amo-v313-root-settings">
+<label class="amo-ai-root-label" for="amoAIRootLength"><span>词根扩展长度（越南语空格分隔单位）</span><select class="select" id="amoAIRootLength"><option value="23" selected>双词＋三词优先（推荐，约 6:4）</option><option value="2">仅双词</option><option value="3">仅三词</option><option value="mixed">单词＋词组混合（排除完整句子）</option></select></label>
+<label class="amo-ai-root-dedupe"><input type="checkbox" id="amoAIRootEnrich" checked> 第二阶段补充词性、分类及实用双语例句</label>
+<label class="amo-ai-root-dedupe"><input type="checkbox" id="amoAIRootFallback"> Groq 格式失败时尝试 DeepSeek（需已配置 DeepSeek Key）</label>
+<div class="amo-ai-root-hint">先生成短词组，再过滤长句、重复和不匹配；即使例句补充失败，也保留合格候选供编辑。不会自动保存正式词库。</div>
+</div></div><div class="amo-v174-gen-options"><label class="amo-ai-field"><span>扩展策略（所有 AI 词汇生成入口）</span><select class="select" id="amoGenStrategy"><option value="balanced">智能均衡</option><option value="new" selected>优先新词</option><option value="frequent">高频实用</option><option value="phrase">搭配短语</option><option value="scene">场景扩展</option><option value="progressive">难度进阶</option></select></label><label class="amo-ai-field"><span>候选超额生成</span><select class="select" id="amoGenExtra"><option value="1.2">1.2 倍</option><option value="1.5" selected>1.5 倍（推荐）</option><option value="2">2 倍</option></select></label><label class="amo-ai-root-dedupe"><input type="checkbox" id="amoGenHistory" checked> 跨所有入口排除历史生成词（包含未保存预览）</label><span class="amo-setting-hint" id="amoGenHistoryCount">跨入口历史自动去重 · 最多补充 3 轮</span></div><div class="amo-ai-config-grid"><label class="amo-ai-field"><span>场景分类</span><select class="select" id="amoAIGenCategory"></select></label><label class="amo-ai-field"><span>难度</span><select class="select" id="amoAIGenDifficulty"><option value="easy">简单</option><option value="medium" selected>中级</option><option value="hard">高级</option><option value="mixed">混合</option></select></label><label class="amo-ai-field"><span>数量</span><select class="select" id="amoAIGenCount"><option>10</option><option selected>20</option><option>30</option><option>50</option></select></label><label class="amo-ai-field"><span>类型</span><select class="select" id="amoAIGenType"><option value="mixed" selected>单词 + 常用短语</option><option value="word">单词</option><option value="phrase">常用短语</option></select></label><label class="amo-ai-field"><span>地区</span><select class="select" id="amoAIGenRegion"><option value="common" selected>通用越南语</option><option value="south">南方常用</option><option value="north">北方常用</option></select></label></div><div class="amo-ai-mode-help" id="amoAIGenHelp"></div><div class="amo-ai-actions"><button class="btn btn-primary" type="button" id="amoAIGenRun">开始生成</button><button class="btn" type="button" id="amoAIGenSelectAll">全选</button><button class="btn" type="button" id="amoAIGenInsert">加入批量输入区</button><span class="amo-ai-status" id="amoAIGenStatus"></span></div><div class="amo-ai-preview" id="amoAIGenPreview"><div class="amo-ai-preview-empty">生成结果会显示在这里。</div></div><div class="amo-ai-format-wrap"><div class="amo-ai-format-label"><span>批量格式预览：越南语=中文=词性=分类=越南语例句（中文翻译）</span></div><textarea class="amo-ai-format-preview" id="amoAIGenTextPreview" readonly placeholder="mưa lớn=大雨=名词=天气=Chiều nay có thể có mưa lớn.（今天下午可能有大雨）"></textarea></div></section>`;document.body.append(el);
  el.addEventListener('click',e=>{if(e.target.closest('[data-ai-gen-close]'))closeAIVocabGenerator();const rm=e.target.closest('.amo-ai-remove');if(rm){const i=Number(rm.dataset.index);generatorState.rows.splice(i,1);renderGeneratorPreview();}});
  document.getElementById('amoAIGenRun').addEventListener('click',runAIVocabGenerator);document.getElementById('amoAIRootHistoryView').addEventListener('click',toggleAIRootHistory);document.getElementById('amoAIRootHistoryClear').addEventListener('click',clearAIRootHistory);document.getElementById('amoAIRootInput').addEventListener('input',updateAIRootHint);document.getElementById('amoAIRootInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runAIVocabGenerator();}});document.getElementById('amoAIGenSelectAll').addEventListener('click',()=>{generatorState.rows.forEach(r=>r.selected=true);renderGeneratorPreview()});document.getElementById('amoAIGenInsert').addEventListener('click',insertGeneratedWordsToBatch);
  return el;
@@ -21777,13 +21783,13 @@ window.openAIVocabGenerator=function(mode='generate'){
  document.getElementById('amoAIGenSub').textContent=isRoot?'中文按汉字扩词，越南语按完整词根扩词；先确认再添加。':generatorState.mode==='missing'?'分析指定场景现有词汇，优先补明显缺口。':'按场景与难度生成高频、实用的越南语词汇。';
  document.getElementById('amoAIGenHelp').textContent=isRoot?'中文输入要求中文词语包含原词根；越南语输入要求越南语搭配中包含原词根。生成后再次本地验证，可逐条编辑。':generatorState.mode==='missing'?'缺词模式会向 AI 发送当前场景最多约120个已有词的精简清单，并在返回后再次本地去重。':'生成模式不会把整个词库发送给 AI；返回结果会和本地词库比较，自动移除重复词。';
  const run=document.getElementById('amoAIGenRun');run.disabled=false;run.textContent=isRoot?'按词根生成':'开始生成';
- if(isRoot){document.getElementById('amoAIRootInput').value='';document.getElementById('amoAIRootDedupe').checked=true;document.getElementById('amoAIRootHistoryDedupe').checked=true;document.getElementById('amoGenStrategy').value='new';document.getElementById('amoAIRootHistoryPanel').hidden=true;document.getElementById('amoAIGenDifficulty').value='mixed';updateAIRootHint();}
+ if(isRoot){document.getElementById('amoAIRootLength').value='23';document.getElementById('amoAIRootEnrich').checked=true;document.getElementById('amoAIRootFallback').checked=false;document.getElementById('amoAIRootInput').value='';document.getElementById('amoAIRootDedupe').checked=true;document.getElementById('amoAIRootHistoryDedupe').checked=true;document.getElementById('amoGenStrategy').value='new';document.getElementById('amoAIRootHistoryPanel').hidden=true;document.getElementById('amoAIGenDifficulty').value='mixed';updateAIRootHint();}
  renderGeneratorPreview();generatorStatus(aiReady()?'':'请先在设置中启用 AI 并填写所选模型的 API Key',aiReady()?'':'error');
  el.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>isRoot?document.getElementById('amoAIRootInput').focus():cat.focus(),0);
 };
 window.closeAIVocabGenerator=function(){rootGeneratorRequestId++;const el=document.getElementById('amoAIVocabGenerator');if(el)el.hidden=true;document.body.style.overflow=''};
 function getExistingKeys(){return new Set((typeof allWords==='function'?allWords():[]).map(w=>normalize(w.vi)))}
-function generatorContext(){return {root:String(document.getElementById('amoAIRootInput')?.value||'').trim(),dedupe:document.getElementById('amoAIRootDedupe')?.checked!==false,historyDedupe:document.getElementById('amoAIRootHistoryDedupe')?.checked!==false,strategy:document.getElementById('amoGenStrategy')?.value||'new',rootMatch:document.getElementById('amoAIRootMatch')?.value||'exact',category:document.getElementById('amoAIGenCategory')?.value||'',difficulty:document.getElementById('amoAIGenDifficulty')?.value||'medium',count:Math.min(50,Math.max(1,Number(document.getElementById('amoAIGenCount')?.value||20))),type:document.getElementById('amoAIGenType')?.value||'mixed',region:document.getElementById('amoAIGenRegion')?.value||'common'}}
+function generatorContext(){return {root:String(document.getElementById('amoAIRootInput')?.value||'').trim(),dedupe:document.getElementById('amoAIRootDedupe')?.checked!==false,historyDedupe:document.getElementById('amoAIRootHistoryDedupe')?.checked!==false,strategy:document.getElementById('amoGenStrategy')?.value||'new',rootMatch:document.getElementById('amoAIRootMatch')?.value||'exact',rootLength:document.getElementById('amoAIRootLength')?.value||'23',rootEnrich:document.getElementById('amoAIRootEnrich')?.checked!==false,rootFallback:document.getElementById('amoAIRootFallback')?.checked===true,category:document.getElementById('amoAIGenCategory')?.value||'',difficulty:document.getElementById('amoAIGenDifficulty')?.value||'medium',count:Math.min(50,Math.max(1,Number(document.getElementById('amoAIGenCount')?.value||20))),type:document.getElementById('amoAIGenType')?.value||'mixed',region:document.getElementById('amoAIGenRegion')?.value||'common'}}
 function normalizeGeneratedRow(row,ctx){const vi=String(row?.vi||'').trim(),zh=String(row?.zh||'').trim();if(!vi||!zh)return null;const examples=String(row?.example||row?.exampleVi||'').trim(),exampleZh=String(row?.exampleZh||row?.example_zh||row?.exampleChinese||'').trim();let pos=AmoPOS.normalize(row?.pos)||String(row?.pos||'').trim()||'待确认';if(!AmoPOS.valid(pos))pos='待确认';let category=String(row?.category||ctx.category||'').trim();if(!category&&typeof AmoSceneCategory!=='undefined')category=AmoSceneCategory.detect({vi,zh,examples:examples?[examples]:[],collocations:[],related:[]}).category||AmoSceneCategory.PENDING;return {selected:true,vi,zh,pos,category:AmoCategories182.fixed(category,{vi,zh}),example:examples,exampleZh}}
 async function runAIVocabGenerator(){
  if(generatorState.mode==='root')return runAIRootVocabGenerator();
@@ -21858,6 +21864,60 @@ function updateAIRootHint(){
  hint.classList.toggle('error',lang==='mixed');updateAIRootHistoryView();
  if(model){const saved=aiCfg(),active=AmoDeepSeekPOS.effectiveConfig(saved);model.textContent=aiReady()?'当前 AI：'+active.model+(active.model!==saved.model?'（Groq 备用）':''):'当前 AI 未就绪，请先前往设置配置';}
 }
+/* V31.3: 词根生词只在预览阶段生成；其他 AI 模式及学习记录均不变。 */
+const AMO_ROOT_313_MAX_BATCH=7;
+function amoRoot313WordUnits(vi){return String(vi||'').normalize('NFC').trim().split(/\s+/u).filter(Boolean)}
+function amoRoot313RejectPhrase(vi,mode){
+ const s=String(vi||'').normalize('NFC').trim(),units=amoRoot313WordUnits(s);
+ if(!s||s.length>100||/[.!?。！？…;,;；:\n\r]/u.test(s))return '完整句子/标点';
+ if(units.some(x=>x.length>35)||s.includes('=')||/[\d]/u.test(s))return '不适合词条';
+ const n=units.length;
+ if((mode==='2'&&n!==2)||(mode==='3'&&n!==3)||(mode==='23'&&![2,3].includes(n))||(mode==='mixed'&&(n<1||n>4)))return '词组长度不符合';
+ // 高置信度句式检查：不要把日常对话中的完整主谓句放进词汇列表。
+ if(/^(?:tôi|bạn|anh|em|chúng tôi|họ|cô ấy)\s+(?:đang|đã|sẽ|muốn|cần|có|là|yêu|thích|đi|ăn|uống|biết|nghĩ|học)\b/iu.test(s))return '疑似完整句子';
+ return '';
+}
+function amoRoot313Parse(text){
+ let s=cleanJSONText(text);if(!s)return null;
+ try{const x=JSON.parse(s);return Array.isArray(x)?{items:x}:x}catch(_){}
+ const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(_){}}
+ return null;
+}
+/* JSON 验证错误属于请求失败，不能冒充“无新词”。失败时降级为简洁文本 JSON 请求。 */
+async function amoRoot313PlainJSON(system,user,{maxTokens=1400,timeout=60000,config}={}){
+ const cfg=config||AmoDeepSeekPOS.effectiveConfig(aiCfg()),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const body={model:cfg.model,messages:[{role:'system',content:system+'\n请输出一个合法 JSON 对象，不要 Markdown、分析或解释。'},{role:'user',content:user}],max_tokens:maxTokens};
+  const res=await amoAIChatRequest(body,cfg,controller.signal),raw=await res.text();
+  let outer;try{outer=JSON.parse(raw)}catch(_){throw Error('AI 响应不是合法的服务器 JSON')}
+  if(!res.ok)throw Error(outer?.error?.message||('HTTP '+res.status));
+  let content=outer?.choices?.[0]?.message?.content||'';
+  if(Array.isArray(content))content=content.map(v=>typeof v==='string'?v:(v?.text||v?.content||'')).join('');
+  const parsed=amoRoot313Parse(content);
+  if(!parsed||!Array.isArray(parsed.items))throw Error('简化请求仍未返回 items JSON 数组');
+  return parsed;
+ }catch(err){if(controller.signal.aborted)throw Error('请求超时，请检查网络或减少数量');throw err}finally{clearTimeout(timer)}
+}
+async function amoRoot313JSON(system,user,{maxTokens=1400,timeout=60000,allowDeepSeek=false}={}){
+ try{
+  const data=await aiJSON(system,user,{maxTokens,timeout});
+  if(!data||!Array.isArray(data.items))throw Error('返回格式缺少 items 列表');
+  return data;
+ }catch(firstError){
+  const msg=String(firstError?.message||firstError);
+  const cfg=AmoDeepSeekPOS.effectiveConfig(aiCfg());
+  // 鉴权、限流及网络异常不应盲目重试；仅针对 JSON/生成格式失败降级。
+  if(!/JSON|validate|failed_generation|format|格式|解析|items/i.test(msg))throw firstError;
+  try{return await amoRoot313PlainJSON(system,user,{maxTokens,timeout,config:cfg})}
+  catch(secondError){
+   if(allowDeepSeek&&String(cfg.model).startsWith('groq-')&&aiCfg().apiKey){
+    try{return await amoRoot313PlainJSON(system,user,{maxTokens,timeout,config:{...cfg,model:'deepseek-flash'}})}
+    catch(thirdError){throw Error('Groq JSON 模式及简化重试失败；DeepSeek 备用也失败：'+String(thirdError?.message||thirdError))}
+   }
+   throw Error('JSON 格式失败，已自动简化重试：'+String(secondError?.message||secondError));
+  }
+ }
+}
 async function runAIRootVocabGenerator(){
  const ctx=generatorContext(),lang=aiRootLanguage(ctx.root),btn=document.getElementById('amoAIGenRun');
  if(!ctx.root||ctx.root.length>35||!['zh','vi'].includes(lang)){generatorStatus('请输入一种语言的有效词根，例如「时」或「học」。','error');document.getElementById('amoAIRootInput')?.focus();return;}
@@ -21865,46 +21925,73 @@ async function runAIRootVocabGenerator(){
  const myId=++rootGeneratorRequestId;
  btn.disabled=true;generatorState.rows=[];renderGeneratorPreview();
  const diff={easy:'简单高频',medium:'中级实用',hard:'高级但不生僻',mixed:'高频为主、简单中级高级混合'}[ctx.difficulty];
- const typ={mixed:'常用词汇与固定搭配',word:'以词汇为主',phrase:'以常用短语为主'}[ctx.type];
- const reg={common:'越南各地普遍理解的自然表达',south:'南方口语优先',north:'北方口语优先'}[ctx.region];
- const allowed=(typeof AMO_SCENE_CATEGORIES!=='undefined'?AMO_SCENE_CATEGORIES:[]).join('、');
- const matchRule=lang==='zh'?'中文释义 zh 必须明确包含给定中文原字或完整词组；越南语不得受汉越发音限制。':'越南语字段 vi 必须包含给定越南语词根作为完整单词或连续完整词组（可在开头、中间或末尾），不能只匹配其他单词内部的同一字母串；中文必须是对应准确释义。';
- const system=`你是专业中越双语词汇编辑，熟悉越南母语者自然表达。任务是根据输入词根扩展现实中常用的搭配和词汇。${ctx.rootMatch==='related'?'可基于词根联想同场景关联词，不必包含原词根。':matchRule} 严禁为凑数编造不自然或生僻的组合。词性只用标准中文词性（如名词、动词、形容词、副词、固定短语、时间词等），场景尽可能使用：${allowed}。每条给出真实地道的越南语例句及对应准确中文翻译，不重复。只输出合法 JSON：{"items":[{"vi":"越南语","zh":"中文释义含目标根","pos":"词性","category":"场景","example":"完整自然的越南语例句","exampleZh":"准确中文翻译"}]}。`;
+ const reg={common:'越南各地常用',south:'南方常用',north:'北方常用'}[ctx.region];
  const previous=ctx.historyDedupe?rootHistoryEntries(ctx.root,lang):[];
  const historicalKeys=new Set([...previous,...(document.getElementById('amoGenHistory')?.checked!==false?(window.AmoV174?.historyWords()||[]):[])].map(r=>amoRootWordKey(r.vi)));
  const seen=new Set(),existing=ctx.dedupe?getExistingKeys():new Set(),rows=[];
- const strategyHint={new:'优先历史未生成的新词',frequent:'高频且口语常用',phrase:'优先实际固定搭配和常用短语',scene:'覆盖不同子场景',progressive:'难度逐步加深',balanced:'综合高频、搭配和各场景'}[ctx.strategy]||'优先实用新词';
- let lastError='',attempts=0,stagnant=0;
+ const stats={candidates:0,duplicate:0,root:0,length:0,sentence:0,incomplete:0,enriched:0,enrichFailed:0,rounds:0};
+ const strategyHint={new:'新词优先',frequent:'高频自然',phrase:'真实固定搭配',scene:'跨常见生活场景',progressive:'从简单到中级',balanced:'高频实用均衡'}[ctx.strategy]||'真实高频';
+ const matchRule=lang==='zh'?'中文释义必须真实含有给定的中文词根；越南语自然准确。':'越南语词条必须包含给定的完整词根（词根可位于开头、中间、末尾）；不要拆分词根内部拼写。';
+ let lastError='',attempts=0,withoutProgress=0;
  try{
-  // V31.171: 每轮最多约 14 条，避免不同供应商对长 JSON 的输出限制。
-  const maxAttempts=Math.ceil(ctx.count/11)+2;
-  while(rows.length<ctx.count&&attempts<maxAttempts&&stagnant<2){
+  const maxAttempts=Math.min(16,Math.max(4,Math.ceil(ctx.count/5)+3));
+  const twos=()=>rows.filter(r=>amoRoot313WordUnits(r.vi).length===2).length;
+  const threes=()=>rows.filter(r=>amoRoot313WordUnits(r.vi).length===3).length;
+  while(rows.length<ctx.count&&attempts<maxAttempts&&withoutProgress<3){
    if(myId!==rootGeneratorRequestId)return;
-   attempts++;
-   const multiplier=Math.min(2,Math.max(1,Number(document.getElementById('amoGenExtra')?.value||1.5)));const want=Math.min(18,Math.max(8,Math.ceil((ctx.count-rows.length)*multiplier)));
-   generatorStatus(`正在使用所选 AI 生成：第 ${attempts} 轮，已通过校验 ${rows.length}/${ctx.count} 条…`);
-   const prior=[...previous.slice(-75).map(r=>r.vi),...rows.slice(-35).map(r=>r.vi)];
-   const user=`词根：${JSON.stringify(ctx.root)}，语言：${lang==='zh'?'中文':'越南语'}。${ctx.rootMatch==='related'?'关联扩展：可以不出现词根，但必须语义/场景相关。':matchRule} 请提供至多 ${want} 条互不重复、真实常用的候选词。难度：${diff}；策略：${strategyHint}；类型：${typ}；地区：${reg}；${ctx.category?'限定场景：'+ctx.category:'场景根据词汇实际使用情况匹配'}。不要生成以下已经有的条目：${JSON.stringify(prior)}。必须完整给出 vi、zh、pos、category、example、exampleZh 六个字段；若合格候选不足可以少于指定数量。`;
+   attempts++;stats.rounds=attempts;
+   const targetTwo=Math.round(ctx.count*.6),targetThree=ctx.count-targetTwo;
+   let batchMode=ctx.rootLength;
+   if(batchMode==='23')batchMode=twos()<targetTwo&&(twos()<=threes()*1.5||threes()>=targetThree)?'2':threes()<targetThree?'3':'2';
+   if(withoutProgress===2&&ctx.rootLength==='23')batchMode=batchMode==='2'?'3':'2';
+   const want=Math.min(AMO_ROOT_313_MAX_BATCH,Math.max(3,ctx.count-rows.length));
+   const lengths=batchMode==='2'?'恰好 2 个越南语空格分隔单位':batchMode==='3'?'恰好 3 个越南语空格分隔单位':'主要 2～3 个，最多 4 个越南语空格分隔单位';
+   const prior=[...previous.slice(-25).map(r=>r.vi),...rows.slice(-35).map(r=>r.vi)];
+   generatorStatus(`第 ${attempts} 轮：筛选 ${rows.length}/${ctx.count} 条 · ${batchMode==='2'?'双词':batchMode==='3'?'三词':'混合'}候选；不合格 ${stats.length+stats.sentence}，重复 ${stats.duplicate}…`);
+   const system='你是专业中越词汇编辑。只生成真实高频的越南语词组/固定搭配，不要完整句子，不要人称主谓叙述句、标点、例句或无意义的拼凑。必须是独立可学的词汇词组。严格输出 JSON：{"items":[{"vi":"越南语词组","zh":"准确中文释义"}]}。只需 vi 和 zh 两个字段；不要其它字段或解释。';
+   const user=`词根 ${JSON.stringify(ctx.root)}（${lang==='zh'?'中文':'越南语'}）；${ctx.rootMatch==='related'?'可扩展语义相关词组。':matchRule}；请给最多 ${want} 条${lengths}的常用词组；难度：${diff}；风格：${strategyHint}；地区：${reg}；${ctx.category?'分类：'+ctx.category:'覆盖真实常用场景'}。排除：${JSON.stringify(prior)}。不足可少给，绝不写完整句子。`;
    let data;
-   try{data=await aiJSON(system,user,{maxTokens:Math.max(2500,want*215),timeout:75000});}
-   catch(error){lastError=String(error?.message||error);break;}
+   try{data=await amoRoot313JSON(system,user,{maxTokens:1200,timeout:60000,allowDeepSeek:ctx.rootFallback});}
+   catch(err){lastError=String(err?.message||err);break;}
    if(myId!==rootGeneratorRequestId)return;
    const before=rows.length;
-   for(const raw of Array.isArray(data?.items)?data.items:[]){
+   for(const raw of (Array.isArray(data?.items)?data.items:[])){
+    stats.candidates++;
     const row=normalizeGeneratedRow(raw,ctx);
-    if(!row||!row.example||!row.exampleZh||(ctx.rootMatch!=='related'&&!aiRootMatches(row,ctx.root,lang)))continue;
+    if(!row){stats.incomplete++;continue;}
+    const reason=amoRoot313RejectPhrase(row.vi,ctx.rootLength);
+    if(reason){if(/长度/.test(reason))stats.length++;else stats.sentence++;continue;}
+    if(ctx.rootMatch!=='related'&&!aiRootMatches(row,ctx.root,lang)){stats.root++;continue;}
     const key=normalize(row.vi);
-    if(!key||seen.has(key)||existing.has(key)||(ctx.historyDedupe&&historicalKeys.has(amoRootWordKey(row.vi))))continue;
-    seen.add(key);rows.push(row);
-    if(rows.length>=ctx.count)break;
+    if(!key||seen.has(key)||existing.has(key)||(ctx.historyDedupe&&historicalKeys.has(amoRootWordKey(row.vi)))){stats.duplicate++;continue;}
+    seen.add(key);rows.push(row);if(rows.length>=ctx.count)break;
    }
-   stagnant=rows.length===before?stagnant+1:0;
+   withoutProgress=rows.length===before?withoutProgress+1:0;
    generatorState.rows=rows.slice();renderGeneratorPreview();
   }
   if(myId!==rootGeneratorRequestId)return;
+  // 第二阶段只对已接受的候选生成例句，出错不丢弃已成功的词组。
+  if(ctx.rootEnrich&&rows.length){
+   const allowed=(typeof AMO_SCENE_CATEGORIES!=='undefined'?AMO_SCENE_CATEGORIES:[]).join('、');
+   for(let from=0;from<rows.length;from+=6){
+    if(myId!==rootGeneratorRequestId)return;
+    const slice=rows.slice(from,from+6);
+    generatorStatus(`已筛出 ${rows.length} 条短词组；正在补充词性/场景/例句 ${Math.min(from+6,rows.length)}/${rows.length}…`);
+    const system='你是越南语母语级词汇编辑。请为已给出的词组补充词性、场景和自然实用例句，不能改词组原文。JSON 格式：{"items":[{"vi":"原词组","pos":"中文标准词性","category":"场景","example":"自然越南语完整例句","exampleZh":"准确中文翻译"}]}。每条例句语义必须吻合当前词组，句子只放 example，不得混入 vi 字段。';
+    const user='只处理这些已筛选的真实词组：'+JSON.stringify(slice.map(x=>({vi:x.vi,zh:x.zh})))+'。场景尽量使用：'+allowed+'。简短自然，不必凑数。';
+    try{
+     const data=await amoRoot313JSON(system,user,{maxTokens:Math.min(2500,600+slice.length*230),timeout:60000,allowDeepSeek:ctx.rootFallback});
+     const byKey=new Map((Array.isArray(data?.items)?data.items:[]).map(x=>[normalize(x.vi),x]));
+     for(const row of slice){const e=byKey.get(normalize(row.vi));if(!e)continue;const updated=normalizeGeneratedRow({...row,...e,vi:row.vi,zh:row.zh},ctx);if(!updated)continue;row.pos=updated.pos;row.category=updated.category;if(updated.example&&updated.exampleZh){row.example=updated.example;row.exampleZh=updated.exampleZh;stats.enriched++;}}
+    }catch(err){stats.enrichFailed++;lastError='例句补充部分失败：'+String(err?.message||err);}
+    generatorState.rows=rows.slice();renderGeneratorPreview();
+   }
+  }
+  if(myId!==rootGeneratorRequestId)return;
   recordAIRootHistory(ctx.root,lang,rows);window.AmoV174?.recordHistory('root:'+amoRootKey(ctx.root,lang),rows);
-  const summary=rows.length?`已生成 ${rows.length}/${ctx.count} 条，通过词根校验${ctx.dedupe?'及正式词库去重':''}${ctx.historyDedupe?'、历史去重':''}；可编辑后勾选加入批量输入区。`:'暂无符合词根的有效新词，可修改关键词或减少数量再试。';
-  generatorStatus(lastError?summary+' 最后一次请求未成功：'+lastError:summary,rows.length?'ok':'error');
+  const summary=rows.length?`通过 ${rows.length}/${ctx.count} 条；候选 ${stats.candidates}，重复 ${stats.duplicate}，长度不符 ${stats.length}，完整句/不适合词条 ${stats.sentence}，词根不符 ${stats.root}，字段缺失 ${stats.incomplete}。${ctx.rootEnrich?'已补充例句 '+stats.enriched+' 条'+(stats.enrichFailed?'（部分待补）':'')+'；':''}可检查后加入批量区。`:
+     lastError?'AI 请求失败，未获得有效候选。请检查模型或重试；这并不代表该词根没有新词。':'本次候选未通过词组长度、词根或重复校验；可改用双词/三词模式，或关闭历史去重再试。';
+  generatorStatus(lastError?summary+' 请求详情：'+lastError:summary,rows.length?'ok':'error');
  }catch(error){if(myId===rootGeneratorRequestId)generatorStatus('生成失败：'+String(error?.message||error),'error')}
  finally{if(myId===rootGeneratorRequestId)btn.disabled=false;}
 }
@@ -21926,7 +22013,7 @@ function formatGeneratedLine(r){const example=String(r.example||'').trim(),zh=St
 function updateGeneratorTextPreview(){const ta=document.getElementById('amoAIGenTextPreview');if(ta)ta.value=generatorState.rows.filter(r=>r.vi&&r.zh).map(formatGeneratedLine).join('\n')}
 function renderGeneratorPreview(){if(generatorState.mode==='root')return renderRootGeneratorPreview();const box=document.getElementById('amoAIGenPreview');if(!box)return;if(!generatorState.rows.length){box.innerHTML='<div class="amo-ai-preview-empty">生成结果会显示在这里。</div>';updateGeneratorTextPreview();return}const posOpts=(typeof AMO_POS_STANDARD!=='undefined'?AMO_POS_STANDARD:['名词','动词','形容词','副词','固定短语']).map(p=>`<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');box.innerHTML=`<div class="amo-ai-preview-head amo-ai-preview-head-v134"><span>选</span><span>越南语</span><span>中文</span><span>词性</span><span>分类</span><span>越南语例句</span><span>中文例句</span><span></span></div>`+generatorState.rows.map((r,i)=>`<div class="amo-ai-preview-row amo-ai-preview-row-v134" data-index="${i}"><input type="checkbox" ${r.selected?'checked':''} aria-label="选择 ${escapeHTML(r.vi)}"><input data-f="vi" value="${escapeHTML(r.vi)}"><input data-f="zh" value="${escapeHTML(r.zh)}"><select data-f="pos">${posOpts}</select><input data-f="category" value="${escapeHTML(r.category)}"><input data-f="example" value="${escapeHTML(r.example)}"><input data-f="exampleZh" value="${escapeHTML(r.exampleZh||'')}"><button class="amo-ai-remove" type="button" data-index="${i}" title="删除">×</button></div>`).join('');box.querySelectorAll('.amo-ai-preview-row').forEach((row,i)=>{const data=generatorState.rows[i];const sel=row.querySelector('select[data-f="pos"]');if(sel){if(![...sel.options].some(o=>o.value===data.pos)){const o=document.createElement('option');o.value=data.pos;o.textContent=data.pos;sel.append(o)}sel.value=data.pos}row.querySelector('input[type="checkbox"]').addEventListener('change',e=>data.selected=e.target.checked);row.querySelectorAll('[data-f]').forEach(inp=>inp.addEventListener('input',()=>{data[inp.dataset.f]=inp.value.trim();updateGeneratorTextPreview()}))});updateGeneratorTextPreview()}
 function encodeBatchField(v){const s=String(v||'').trim();return /[=\n\r]/.test(s)?'"'+s.replace(/"/g,'“')+'"':s}
-function insertGeneratedWordsToBatch(){const rows=generatorState.rows.filter(r=>r.selected&&r.vi&&r.zh);if(generatorState.mode==='root'){const root=generatorContext().root,lang=aiRootLanguage(root);const invalid=rows.find(r=>!aiRootMatches(r,root,lang));if(invalid&&generatorContext().rootMatch!=='related'){generatorStatus('有选中词不再包含指定词根，请修正或取消勾选：'+invalid.vi,'error');return;}}if(!rows.length){generatorStatus('请至少选择一条词汇。','error');return}const area=document.getElementById('batchWords');if(!area)return;const current=String(area.value||'').trim(),keys=new Set(current.split(/\r?\n/).map(line=>normalize((typeof AmoTextIO!=='undefined'?AmoTextIO.parseFields(line):line.split('='))[0]||'')));const lines=[];for(const r of rows){if(keys.has(normalize(r.vi)))continue;lines.push(formatGeneratedLine(r));keys.add(normalize(r.vi))}area.value=[current,...lines].filter(Boolean).join('\n');generatorStatus(`已加入批量输入区 ${lines.length} 条${lines.length<rows.length?'，重复项已跳过':''}。`,'ok');area.dispatchEvent(new Event('input',{bubbles:true}));if(lines.length){showToast(`AI 词汇已加入批量输入区 ${lines.length} 条`);window.closeAIVocabGenerator();}}
+function insertGeneratedWordsToBatch(){const rows=generatorState.rows.filter(r=>r.selected&&r.vi&&r.zh);if(generatorState.mode==='root'){const root=generatorContext().root,lang=aiRootLanguage(root);const invalid=rows.find(r=>!aiRootMatches(r,root,lang));const badLength=rows.find(r=>amoRoot313RejectPhrase(r.vi,generatorContext().rootLength));if(badLength){generatorStatus('有选中项不符合双词/三词长度要求，或是完整句子：'+badLength.vi,'error');return;}if(invalid&&generatorContext().rootMatch!=='related'){generatorStatus('有选中词不再包含指定词根，请修正或取消勾选：'+invalid.vi,'error');return;}}if(!rows.length){generatorStatus('请至少选择一条词汇。','error');return}const area=document.getElementById('batchWords');if(!area)return;const current=String(area.value||'').trim(),keys=new Set(current.split(/\r?\n/).map(line=>normalize((typeof AmoTextIO!=='undefined'?AmoTextIO.parseFields(line):line.split('='))[0]||'')));const lines=[];for(const r of rows){if(keys.has(normalize(r.vi)))continue;lines.push(formatGeneratedLine(r));keys.add(normalize(r.vi))}area.value=[current,...lines].filter(Boolean).join('\n');generatorStatus(`已加入批量输入区 ${lines.length} 条${lines.length<rows.length?'，重复项已跳过':''}。`,'ok');area.dispatchEvent(new Event('input',{bubbles:true}));if(lines.length){showToast(`AI 词汇已加入批量输入区 ${lines.length} 条`);window.closeAIVocabGenerator();}}
 function ensureAssistantModal(){let el=document.getElementById('amoAIWordAssistant');if(el)return el;el=document.createElement('div');el.id='amoAIWordAssistant';el.className='amo-ai-modal';el.hidden=true;el.innerHTML=`<div class="amo-ai-modal-backdrop" data-ai-as-close></div><section class="amo-ai-modal-box" role="dialog" aria-modal="true"><header class="amo-ai-modal-head"><div><h3 id="amoAIAssistantTitle">✨ AI词汇助手</h3><p id="amoAIAssistantSub"></p></div><button class="amo-ai-close" type="button" data-ai-as-close aria-label="关闭">×</button></header><div class="amo-ai-assistant-tabs"><button class="btn btn-small" data-ai-action="examples">生成例句</button><button class="btn btn-small" data-ai-action="collocations">常用搭配</button><button class="btn btn-small" data-ai-action="confusables">近义/易混</button><button class="btn btn-small" data-ai-action="meaning">检查释义</button><button class="btn btn-small" data-ai-action="natural">自然表达</button></div><div class="amo-ai-actions"><button class="btn btn-primary btn-small" type="button" id="amoAIAssistantRun">生成</button><button class="btn btn-small" type="button" id="amoAIAssistantRefresh" hidden>重新生成</button><button class="btn btn-small" id="amo185ClearCache" type="button">清除当前词缓存</button><span class="amo-ai-status" id="amoAIAssistantStatus"></span></div><div class="amo-ai-assistant-result" id="amoAIAssistantResult"><div class="amo-ai-preview-empty">选择一个功能开始。</div></div></section>`;document.body.append(el);el.addEventListener('click',e=>{if(e.target.closest('[data-ai-as-close]'))closeAIWordAssistant();const tab=e.target.closest('[data-ai-action]');if(tab){assistantState.action=tab.dataset.aiAction;assistantState.data=null;restoreAssistantTab()}});document.getElementById('amoAIAssistantRun').addEventListener('click',()=>loadAssistantAction(false));document.getElementById('amoAIAssistantRefresh').addEventListener('click',()=>loadAssistantAction(true));document.getElementById('amo185ClearCache').onclick=clearAssistantWordCache;return el}
 function assistantStatus(msg,kind=''){const el=document.getElementById('amoAIAssistantStatus');if(el){el.textContent=msg;el.className='amo-ai-status'+(kind?' '+kind:'')}}
 const assistantMemory=new Map(),assistantPending=new Map(),assistantCleared=new Set();let assistantDB,assistantView=0;
@@ -26274,7 +26361,7 @@ html body .app #grammar :is(#amoV198GrammarFirst,#amoV197GrammarLast):disabled{o
 })();
 </script>
 
-<!-- V31.202.1: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
+<!-- V31.202: Mobile landscape layout & keyboard-safe study surfaces. Additive; no study-data migrations. -->
 <style id="amo-v31200-landscape">
 /* Only phone-sized, short landscape viewports. All portrait layouts remain unchanged. */
 body.amo200-landscape { --amo200-gap:8px; --amo200-panel:var(--solid-surface,var(--card,#fff)); }
@@ -26357,7 +26444,7 @@ body.amo200-landscape:not(.amo200-immersive) .app>.header{height:47px!important;
 body.amo200-landscape:not(.amo200-immersive) .app>.header .nav{height:45px!important;max-height:45px!important;min-height:0!important;box-sizing:border-box!important;padding:3px 6px!important;}
 body.amo200-landscape:not(.amo200-immersive) .app>.header .nav>button{height:36px!important;min-height:36px!important;max-height:36px!important;box-sizing:border-box!important}
 body.amo200-landscape #words#words#words>.toolbar{top:0!important;left:0!important;transform:none!important}
-/* V31.202.1-only helper controls never alter the portrait interface. */
+/* V31.202-only helper controls never alter the portrait interface. */
 #amo200WordFilterToggle,#amo200KeyboardSubmit[hidden]{display:none!important}
 body.amo200-landscape #words .amo200-word-filters-btn{display:inline-flex!important;align-items:center!important}
 /* A discoverable display-settings entry survives the condensed 5-tab navigation. */
@@ -26466,7 +26553,7 @@ body.amo200-landscape.amo200-comfortable #grammarList{gap:13px!important}
 })();
 </script>
 <style id="amo-v31201-landscape-quiz">
-/* V31.202.1: portrait and saved study data unchanged. Scope all quiz refinements to immersive iPhone landscape. */
+/* V31.202: portrait and saved study data unchanged. Scope all quiz refinements to immersive iPhone landscape. */
 body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions {
   display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)!important;
   grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
@@ -26835,23 +26922,11 @@ body.amo202-quiz-typing,body.amo202-sentence-typing{overscroll-behavior:contain!
 })();
 </script>
 
-<!-- V31.202.1.1: fix overlapping show-answer and word-detail buttons.
-     V31.202.1's high-specificity button display:flex had overridden hidden state. -->
-<style id="amo-v312021-quiz-button-visibility">
-/* In all quiz modes honor native hidden state, even when the landscape layout forces flex. */
-body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz .quiz-main-actions > button[hidden] {display:none!important;pointer-events:none!important;}
-/* Only one of the mutually exclusive buttons may occupy the top-left grid cell. */
-body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz:not(.amo201-answered) .quiz-main-actions > #amo191VocabDetailBtn {display:none!important;pointer-events:none!important;}
-body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.amo201-answered .quiz-main-actions > #quizShowAnswerBtn,
-body.amo200-immersive #quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz#quiz.quiz-answer-complete .quiz-main-actions > #quizShowAnswerBtn {display:none!important;pointer-events:none!important;}
-</style>
-
-<!-- V31.202.2 small landscape-only adjustment: move the four choice answers toward screen center. -->
-<style id="amo-v312022-choice-centering">
-/* Applies to unanswered multiple-choice questions only. Preserve size, font, hit targets and portrait layout. */
-body.amo200-immersive #quiz.amo201-choice:not(.amo201-answered):not(.amo201-entry) #quizScrollContent > #quizOptions {
-  transform:translateX(calc(-1 * clamp(12px, 2.4vw, 25px)))!important;
-}
+<style id="amo-v313-root-upgrade-style">
+.amo-ai-root-tools .amo-v313-root-settings{display:grid;gap:9px;margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--glass-bg-subtle,rgba(128,128,128,.04));}
+.amo-ai-root-tools .amo-v313-root-settings .amo-ai-root-label{margin:0;}
+.amo-ai-root-tools .amo-v313-root-settings .amo-ai-root-dedupe{font-size:13px;line-height:1.55;}
+@media(max-width:600px){.amo-ai-root-tools .amo-v313-root-settings{padding:10px}}
 </style>
 </body>
 </html>
