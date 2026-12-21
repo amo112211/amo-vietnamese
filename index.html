@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.5</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.6</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -6117,7 +6117,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.5">V31.5</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.6">V31.6</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -6241,7 +6241,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
       </div>
       <button type="button" class="amo-reset-fonts" id="amo194ResetDetail">↺ 恢复词汇详情推荐设置</button>
     </details>
-    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.5</strong></div>
+    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.6</strong></div>
 </section>
 </div>
 
@@ -6950,7 +6950,7 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 </div>
 <div class="card backup-card amo-update-history-card">
   <h3>🕘 历史更新记录</h3>
-  <p>当前版本：<strong data-amo-release-version>V31.5</strong></p>
+  <p>当前版本：<strong data-amo-release-version>V31.6</strong></p>
   <p>查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。</p>
   <button type="button" class="btn" onclick="openAmoUpdateHistory()">查看历史更新记录</button>
 </div>
@@ -9156,7 +9156,7 @@ function openWordHintPopover(el){
         }else{hvLink.hidden=true;hvLink.innerHTML='';}
     }
     pop.classList.add("show");
-    window.Amo315?.hint(el);
+    try{window.Amo315?.hint(el)}catch(e){console.warn('词汇气泡增强异常',e.message)}
 }
 function closeWordHintPopover(){
     document.getElementById("wordHintPopover")?.classList.remove("show");
@@ -9182,7 +9182,7 @@ function showPage(id, btn){
 
     const nextPage=document.getElementById(id);
     if(!nextPage || !nextPage.classList.contains('page'))return;
-    window.Amo315?.beforePage(id);
+    try{window.Amo315?.beforePage(id)}catch(e){console.warn('阅读导航增强异常',e.message);window.Amo316Menus?.closeAll()}
 
     /* V31.36：考试页作为独立顶层滚动区域，底层页面不参与滚动。 */
     const enteringExam=id==="exam";
@@ -9688,7 +9688,7 @@ function goBackWordNavigation(){
 window.goBackWordNavigation=goBackWordNavigation;
 function focusVocabularyWord(vi){
     const target=getRelationRuntimeCache().wordMap.get(coreVocabularyKey(vi))||allWords().find(w=>normalize(w.vi)===normalize(vi));if(!target)return false;
-    window.Amo315?.beforeFocus();
+    try{window.Amo315?.beforeFocus()}catch(e){console.warn('返回文章位置记录失败',e.message)}
     const search=document.getElementById('wordSearch'),filter=document.getElementById('wordFilter'),category=document.getElementById('wordCategory');
     if(search)search.value=target.vi;if(filter)filter.value='all';if(category)category.value='';currentWordPage=1;
     if(currentPageId!=='words'){
@@ -14116,7 +14116,7 @@ function prepareBackupRestore(data){
         throw new Error("当前答题进度格式不正确");
     return next;
 }
-function persistBackupRestore(next){
+function persistBackupRestore(next,options={}){
     // 备份文件完全验证成功后才会修改 localStorage；写入失败尽力回滚。
     const writes=[
         [KEY_WORDS,next.customWords],[KEY_SENTENCES,next.customSentences],
@@ -14138,7 +14138,8 @@ function persistBackupRestore(next){
     if(next.amo315ArticleLinks)writes.push(["amo_v315_article_links",next.amo315ArticleLinks]);
     if(next.amoV174){writes.push(["amo_v31174_category_groups",next.amoV174.groups||{}],["amo_v31174_category_selection",next.amoV174.selection||{}],["amo_v31174_ai_history",next.amoV174.history||{}]);if(next.amoV174.rootHistory&&typeof next.amoV174.rootHistory==='object'&&!Array.isArray(next.amoV174.rootHistory))writes.push(["amo_ai_root_generation_history_v31173",next.amoV174.rootHistory]);if(next.amoV174.sentenceHistory&&typeof next.amoV174.sentenceHistory==='object'&&!Array.isArray(next.amoV174.sentenceHistory))writes.push(["amo_v31175_sentence_history",next.amoV174.sentenceHistory]);if(next.amoV174.undo&&typeof next.amoV174.undo==='object'&&!Array.isArray(next.amoV174.undo))writes.push(["amo_v31175_category_undo",next.amoV174.undo]);if(Array.isArray(next.amoV174.hiddenWordCategories))writes.push(["amo_v31175_hidden_word_categories",next.amoV174.hiddenWordCategories]);}
     // 保留原始 V30 键名与空答题会话时删除 key 的行为。
-    AmoCore.storage.commit(writes);
+    const readingKeys=new Set(["amo_reading_vocab_v1","amo_reading_articles_v1","amo_reading_categories_v1","amo_reading_progress_v1","amo_v314_reading","amo_v315_article_links"]);
+    AmoCore.storage.commit(options.preserveReading?writes.filter(([key])=>!readingKeys.has(key)):writes);
     customWords=next.customWords;customSentences=next.customSentences;
     favorites=next.favorites;progress=next.progress;wrongWords=next.wrongWords;
     examples=next.examples;coreRememberedWords=dedupeWordKeys(next.coreRememberedWords);remembered=next.remembered;
@@ -14277,6 +14278,7 @@ function confirmBackupImport(){
     if(!pendingBackupImport)return showToast(customPinyinMessage("请先检查备份文件","Vui lòng kiểm tra tệp sao lưu trước"));
     const {next,mode}=pendingBackupImport;
     if(mode==="replace"&&!confirm(customPinyinMessage("确定替换本机全部学习数据吗？建议先导出当前备份。","Bạn có chắc muốn thay toàn bộ dữ liệu học tập hiện tại? Hãy sao lưu dữ liệu hiện tại trước.")))return;
+    if(mode==="replace"){const count=window.Amo316ArticleStatus?.().articles||0,incoming=Array.isArray(next.articles)?next.articles.length:0;if(count>incoming&&!confirm("本机有 "+count+" 篇文章，备份仅有 "+incoming+" 篇。继续替换会移除未包含的文章。建议取消并选择合并导入。仍要继续？"))return;}
     try{
         persistBackupRestore(next);resetBackupPreview();
         document.getElementById("backupFile").value="";
@@ -15244,7 +15246,7 @@ function amoConfirmCloudBank(){
 if(!confirm(amoCloudT('确认合并云词库吗？重复词句将以云端版本覆盖，但保留本机学习记录。建议先导出本机备份。','Xác nhận gộp từ vựng đám mây? Mục trùng sẽ dùng bản trên GitHub, tiến độ học trên máy vẫn được giữ. Nên sao lưu dữ liệu hiện tại trước.')))return;
  const btn=document.getElementById('amoCloudConfirmBtn');if(btn)btn.disabled=true;
  try{
-   persistBackupRestore(next);
+   persistBackupRestore(next,{preserveReading:true});
    amoCloudReset();refreshAfterBackupRestore();
    amoCloudStatus(amoCloudT('云词库合并完成：词句新增 '+(summary.wordNew+summary.sentenceNew)+' 条，覆盖 '+(summary.wordUpdated+summary.sentenceUpdated)+' 条；汉越词 '+summary.hanVietTotal+' 个字根 / '+summary.hanVietWords+' 个词族。','Đã gộp: thêm '+(summary.wordNew+summary.sentenceNew)+' mục, ghi đè '+(summary.wordUpdated+summary.sentenceUpdated)+'; Hán-Việt '+summary.hanVietTotal+' gốc / '+summary.hanVietWords+' từ.'));
  }catch(err){console.error('云词库合并失败：',err);
@@ -15779,7 +15781,7 @@ const AmoTextIO=(()=>{
 
 
 <script id="amo-v3118-pos-version">
-window.AMO_BUILD_VERSION="V31.5";
+window.AMO_BUILD_VERSION="V31.6";
 </script>
 
 <script id="amo-v3126-enhancements">
@@ -16214,6 +16216,7 @@ document.addEventListener('DOMContentLoaded',()=>{initAmoSystemTheme();enhanceAm
 <script id="amo-v3131-update-history">
 (function(){
   const AMO_UPDATE_HISTORY = [
+    {version:'V31.6',date:'2026-12-22',items:['修复 V31.5 阅读增强模块与原文章模块的作用域不一致，导致旧文章和重点词汇无法正常加载；继续使用原存储键，不做数据迁移或覆盖。','新建/生成、管理分类、文章更多操作支持点击外部、Esc、切换菜单及页面自动关闭；修复移动端分类输入框过高。','文章列表区分本机总数、分类筛选结果、无数据与存储读取异常；提供查看全部和恢复提示。','增强文章附加功能异常隔离，避免影响原始列表和其他学习页面；阻止异常文章存储被正常编辑流程覆盖。']},
     {version:'V31.5',date:'2026-12-22',items:['文章气泡可直接查看详情；进入词库后支持返回原文章、段落位置及展开状态，保留词库原筛选。','统一显示文章词汇与重点词汇，保留每个来源和释义；新增越南语首字母索引、滑动定位、来源管理。','阅读入口精简，生成、新建、分类及管理操作集中；阅读设置与重点词汇按需展开。','重点词汇支持逐行批量粘贴、冲突预览、修改及确认保存，正文高亮保留。','区分段数、句数及越南语空格单位；减少重复入口，分组分批渲染；兼容V31.4数据与备份。']},
     {version:'V31.4',date:'2026-12-22',items:['新增 Gemini Helium、3.5 Flash-Lite；保留原模型，增强有限重试与可选备用模型。DeepSeek 保留有效 API 名称。','固定分类增至30大类，严格复核多义词、词性及场景；支持定向整理通用词汇，原分类人工确认后才修改。','阅读文章新增折叠、回到标题、独立字体与段落设置、本篇重点词汇（手动增删改、AI建议、朗读及高亮）。','分离 AI 对话短句和连贯阅读文章，增加 A1–C2 参考等级、文体、历史去重及已掌握词汇覆盖率。','加入文章词汇增加语境 AI 翻译；修复段首缩进与 iPhone 键盘遮挡。']},
     {version:'V31.199',date:'2026-11-27',items:['词汇管理新增全词库分类与词性联合检查，现有24类全面扫描，支持候选预览、AI按需辅助、人工确认应用和撤销。','词性管理入口移入AI分类与词性管理区；词汇编辑中可同时判断词性与分类，必须确认才填写建议。','AI词汇助手优化自然高频例句生成，可按场景和难度设置偏好，支持历史例句批量质量扫描、单条评价、单条重生成、人工审核替换与撤销。','减少iPhone搜索输入框的延迟焦点争夺，保留原始词库、学习数据结构与判题规则。']},
@@ -21240,6 +21243,48 @@ body.amo-glass-all #words .amo-related-search-results{isolation:isolate}
 })();
 
 </script>
+<script id="amo-v315-model">
+(()=>{'use strict';
+ const KEY='amo_v315_article_links',letters=Array.from('aăâbcdđeêfghijklmnoôơpqrstuưvwxyz'),order=new Map(letters.map((x,i)=>[x,i]));
+ const norm=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi');
+ const trim=(s,n)=>String(s??'').trim().slice(0,n);
+ const collator=new Intl.Collator('vi',{sensitivity:'variant',numeric:true});
+ function letter(s){const c=Array.from(norm(s))[0]||'#',b=c.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'').normalize('NFC');return order.has(b)?b.toLocaleUpperCase('vi'):'#'}
+ function compare(a,b){const la=letter(a),lb=letter(b),i=order.get(la.toLowerCase())??99,j=order.get(lb.toLowerCase())??99;return i-j||collator.compare(a,b)}
+ function clean(rows){const out=[],seen=new Set();for(const r of Array.isArray(rows)?rows:[]){const vi=trim(r?.vi,120),zh=trim(r?.zh,500),articleId=trim(r?.articleId,200),title=trim(r?.title,180);if(!vi||!zh||!articleId)continue;const id=JSON.stringify([norm(vi),articleId]);if(seen.has(id))continue;seen.add(id);out.push({vi,zh,articleId,title})}return out}
+ function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(_){return []}}
+ function save(rows){const c=clean(rows);localStorage.setItem(KEY,JSON.stringify(c));return c}
+ function merge(a,b){return clean([...clean(a),...clean(b)])}
+ function union(base,links,focus,articles){
+  const titles=new Map((articles||[]).map(a=>[String(a.id),String(a.title||'')])),map=new Map();
+  function add(vi,zh,articleId,title,kind,index){const k=norm(vi);if(!k||!String(zh||'').trim())return;const id=String(articleId||'');let row=map.get(k);if(!row){row={key:k,vi:String(vi),sources:[],focus:false};map.set(k,row)}const src={vi:String(vi),zh:String(zh),articleId:id,title:titles.get(id)||String(title||''),kind,index};row.sources.push(src);if(kind==='focus')row.focus=true}
+  (base||[]).forEach((w,i)=>add(w.vi,w.zh,w.sourceArticleId,w.sourceTitle,'base',i));(links||[]).forEach((w,i)=>add(w.vi,w.zh,w.articleId,w.title,'link',i));
+  for(const [id,items] of Object.entries(focus||{}))for(const [i,w] of (Array.isArray(items)?items:[]).entries())add(w.vi,w.zh,id,titles.get(id),'focus',i);
+  return [...map.values()].sort((a,b)=>compare(a.vi,b.vi));
+ }
+ function parseBulk(text){const rows=[],errors=[];for(const [i,line] of String(text||'').split(/\r?\n/).entries()){const raw=line.trim();if(!raw)continue;const m=raw.match(/^(.+?)[\s\t:=：＝—–-]+(\p{Script=Han}[\s\S]*)$/u);if(!m||!/[\p{Script=Latin}]/u.test(m[1])||/\p{Script=Han}/u.test(m[1])||m[1].trim().length>120||m[2].trim().length>500){errors.push({line:i+1,text:raw});continue}rows.push({line:i+1,vi:m[1].trim(),zh:m[2].trim()})}return {rows,errors}}
+ function mergeFocus(current,rows){const next=current.map(x=>({...x}));for(const r of rows){const i=next.findIndex(x=>norm(x.vi)===norm(r.vi));if(i<0)next.push({vi:r.vi,zh:r.zh});else if(r.action==='update')next[i]={vi:next[i].vi,zh:r.zh}}if(next.length>250)throw Error('每篇最多保存250个重点词汇');return next}
+ function stats(text){const t=String(text||'').trim();const paragraphs=t?t.split(/\n+/).filter(x=>x.trim()).length:0;const sentences=t?t.split(/(?:[.!?…]+(?=\s|$)|\n+)/u).filter(x=>/[\p{L}\p{N}]/u.test(x)).length:0;return {paragraphs,sentences,units:t.split(/\s+/).filter(x=>/[\p{L}\p{N}]/u.test(x)).length}}
+ window.Amo315Model=Object.freeze({KEY,norm,letter,compare,clean,read,save,merge,union,parseBulk,mergeFocus,stats});
+})();
+
+</script>
+<script id="amo-v316-menu">(()=>{'use strict';
+ const selector='details.amo315-menu,details.amo-pos-dropdown,details.quiz-mode-multi';
+ const menus=()=>Array.from(document.querySelectorAll(selector));
+ function closeOthers(target){for(const m of menus())if(m.open&&(!target||!m.contains(target)))m.open=false}
+ function closeAll(){closeOthers(null)}
+ const outside=e=>{const target=e.target;if(target)closeOthers(target)};
+ // Capture before legacy delegated click handlers may preventDefault or stop propagation.
+ document.addEventListener('pointerdown',outside,true);
+ document.addEventListener('click',outside,true);
+ if(!('PointerEvent' in window))document.addEventListener('touchstart',outside,{capture:true,passive:true});
+ document.addEventListener('toggle',e=>{const m=e.target;if(!m?.matches?.(selector)||!m.open)return;for(const other of menus())if(other!==m&&other.open&&!other.contains(m)&&!m.contains(other))other.open=false},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const active=menus().find(m=>m.open&&m.contains(document.activeElement));closeAll();active?.querySelector('summary')?.focus({preventScroll:true})}},true);
+ window.addEventListener('pagehide',closeAll);
+ window.Amo316Menus=Object.freeze({closeAll,closeOthers});
+})();
+</script>
 <script id="amo-v31123-feature-pack">
 (()=>{
 'use strict';
@@ -21258,18 +21303,20 @@ let articleShowAllTranslations=false;
 let amoArticleCloudPending=null;
 
 function readArticleStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v!==null?v:fallback;}catch(_){return fallback;}}
-function writeArticleStore(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function inspectArticleStorage(key=ARTICLE_KEY){try{const raw=localStorage.getItem(key);if(raw===null)return {state:'missing',count:0};const value=JSON.parse(raw);const array=[ARTICLE_KEY,ARTICLE_CATEGORY_KEY,ARTICLE_VOCAB_KEY].includes(key);if(array?!Array.isArray(value):(!value||typeof value!=='object'||Array.isArray(value)))return {state:'invalid',count:0};return {state:'ok',count:array?value.filter(x=>x!=null).length:Object.keys(value).length}}catch(e){return {state:e instanceof SyntaxError?'invalid':'unavailable',count:0}}}
+function writeArticleStore(key,value){const check=inspectArticleStorage(key);if(check.state==='invalid'||check.state==='unavailable'){showToast('文章存储读取异常，已阻止覆盖；请先导出原始数据备份。');throw Error('文章存储读取异常，未写入');}localStorage.setItem(key,JSON.stringify(value));}
+window.Amo316ArticleStatus=function(){const status=inspectArticleStorage();return {...status,articles:articleItems().length,categories:articleCategories().length,collected:articleVocabulary().length};};
 function articleItems(){const rows=readArticleStore(ARTICLE_KEY,[]);return Array.isArray(rows)?rows.filter(x=>x&&typeof x==='object'):[];}
-function articleCategories(){const rows=readArticleStore(ARTICLE_CATEGORY_KEY,[]);return Array.isArray(rows)?rows.map(x=>String(x||'').trim()).filter(Boolean):[];}
+function articleCategories(){const rows=readArticleStore(ARTICLE_CATEGORY_KEY,[]),cats=new Map();for(const raw of [...(Array.isArray(rows)?rows:[]),...articleItems().map(a=>a.category)]){const c=String(raw||'').trim(),k=normalize(c);if(c&&!cats.has(k))cats.set(k,c)}return [...cats.values()];}
 function articleProgress(){const value=readArticleStore(ARTICLE_PROGRESS_KEY,{});return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}
 function articleVocabulary(){
   const rows=readArticleStore(ARTICLE_VOCAB_KEY,[]);if(!Array.isArray(rows))return [];
   const seen=new Set(),out=[];for(const raw of rows){if(!raw||typeof raw!=='object')continue;const vi=articleSelectionClean(raw.vi),zh=String(raw.zh||'').trim();if(!vi||!zh)continue;const key=normalize(vi);if(seen.has(key))continue;seen.add(key);out.push({vi,zh,sourceArticleId:String(raw.sourceArticleId||''),sourceTitle:String(raw.sourceTitle||''),createdAt:Number(raw.createdAt)||Date.now()});}return out;
 }
 function saveArticleVocabulary(rows){writeArticleStore(ARTICLE_VOCAB_KEY,Array.isArray(rows)?rows:[]);window.__amoArticleVocabRevision=Number(window.__amoArticleVocabRevision||0)+1;try{__amoWordHintMatcherCache=null;}catch(_){}updateArticleVocabCount();}
-window.getArticleVocabularyForHints=function(){return window.Amo315?.hintEntries()||articleVocabulary();};
-window.findArticleVocabularyEntry=function(vi){if(window.Amo315)return Amo315.contextual(vi);const key=normalize(vi);return articleVocabulary().find(w=>normalize(w.vi)===key)||null;};
-function updateArticleVocabCount(){if(window.Amo315)return Amo315.count();const count=articleVocabulary().length,el=document.getElementById('articleVocabCountBadge');if(el)el.textContent=String(count);}
+window.getArticleVocabularyForHints=function(){try{if(window.Amo315)return Amo315.hintEntries()}catch(e){console.warn('文章词汇索引读取异常',e.message)}return articleVocabulary();};
+window.findArticleVocabularyEntry=function(vi){try{if(window.Amo315)return Amo315.contextual(vi)}catch(e){console.warn('文章词汇读取异常',e.message)}const key=normalize(vi);return articleVocabulary().find(w=>normalize(w.vi)===key)||null;};
+function updateArticleVocabCount(){try{if(window.Amo315)return Amo315.count()}catch(e){console.warn('文章词汇计数异常',e.message)}const count=articleVocabulary().length,el=document.getElementById('articleVocabCountBadge');if(el)el.textContent=String(count);}
 function articleId(){return 'article-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function articleStableId(value){const raw=String(value||'');let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}return 'cloud-'+(h>>>0).toString(36);}
 function normalizeArticleText(v){return String(v||'').replace(/\r\n?/g,'\n').trim();}
@@ -21477,15 +21524,22 @@ function amo314BindTranslate(modal,vi,context){
 function amo314Hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+':'+s.length}
 
 function renderArticleReader(item){
-  const root=document.getElementById('articleReader');if(!root)return;window.Amo315?.beforeArticleRender(item);const savedView=amo314Capture(item);if(!item){delete root.dataset.amo314Id;root.classList.remove('amo314-collapsed');root.innerHTML='<div class="empty">请选择一篇课文，或新建课文开始阅读。</div>';return;}
+  const root=document.getElementById('articleReader');if(!root)return;try{window.Amo315?.beforeArticleRender(item)}catch(e){console.warn('阅读位置增强异常',e.message)}const savedView=amo314Capture(item);if(!item){delete root.dataset.amo314Id;root.classList.remove('amo314-collapsed');root.innerHTML='<div class="empty">请选择一篇课文，或新建课文开始阅读。</div>';return;}
   const vis=splitArticleText(item.viText,'vi'),zhs=splitArticleText(item.zhText,'zh'),pg=articleProgress()[item.id]||{percent:0},d=window.Amo315?.stats(item.viText)||{...articleDifficulty(item),paragraphs:vis.length,units:articleDifficulty(item).words},percent=Math.max(0,Math.min(100,Number(pg.percent)||0));
   root.innerHTML=`<div class="amo-article-reader-head"><div><h2>${escapeHTML(item.title)}</h2><div class="amo-article-meta"><span class="amo-article-badge">${escapeHTML(item.category||'未分类')}</span><span class="amo-article-badge amo-article-difficulty">难度：</span><span class="amo-article-badge">${d.paragraphs} 段 · ${d.sentences} 句 · ${d.units} 空格单位</span><span class="amo-article-badge">已掌握覆盖率</span></div></div><div class="amo-article-actions"><button class="btn btn-small" onclick="toggleAllArticleTranslations()">${articleShowAllTranslations?'隐藏全部翻译':'显示全部翻译'}</button><button class="btn btn-small" onclick="openArticleEditor('${escapeHTML(item.id)}')">编辑</button><button class="btn btn-small btn-danger" onclick="deleteArticle('${escapeHTML(item.id)}')">删除</button></div></div><div class="amo-article-progress-wrap"><div class="amo-article-progress-track"><div class="amo-article-progress-bar" style="transform:scaleX(${percent/100})"></div></div><div class="amo-article-progress-text">阅读进度 ${percent}% · 整篇阅读模式</div></div><div class="amo-article-sentences ${articleShowAllTranslations?'translations-visible':''}" aria-label="越南语文章正文">${vis.map((vi,i)=>{const zh=zhs[i]||'';return `<span class="amo-article-sentence ${articleShowAllTranslations?'translation-open':''}" data-index="${i}"><span class="amo-article-vi">${sentenceVietnameseWithWordHints(vi)}</span>${zh?`<span class="amo-article-sentence-tools"><button type="button" class="amo-article-translate-btn" onclick="event.stopPropagation();toggleArticleTranslation(${i},this)">${articleShowAllTranslations?'隐藏':'译'}</button></span><span class="amo-article-zh" ${articleShowAllTranslations?'':'hidden'}>${escapeHTML(zh)}</span>`:''}</span>`;}).join('')}</div><div class="amo-article-reader-nav"><button class="btn btn-primary" onclick="completeArticle()">${percent>=100?'已完成阅读':'完成阅读'}</button></div>`;
-  hideArticleSelectionAction();amo314Decorate(root,item,savedView);window.Amo315?.dock(root,item);
+  hideArticleSelectionAction();try{amo314Decorate(root,item,savedView);window.Amo315?.dock(root,item)}catch(e){console.warn('文章附加面板异常',e.message);}
 }
 window.renderArticleModule=function(){
-  window.Amo315?.prepareArticleModule();updateArticleCategoriesUI();updateArticleVocabCount();const filter=document.getElementById('articleCategoryFilter')?.value||'';let rows=articleItems();if(filter)rows=rows.filter(a=>normalize(a.category)===normalize(filter));
-  const count=document.getElementById('articleListCount');if(count)count.textContent=rows.length+' 篇';const list=document.getElementById('articleList');if(list)list.innerHTML=rows.length?rows.map(a=>{const pg=articleProgress()[a.id]?.percent||0;return `<button type="button" class="amo-article-list-item ${a.id===articleCurrentId?'active':''}" onclick="selectArticle('${escapeHTML(a.id)}')"><div class="amo-article-list-title">${escapeHTML(a.title)}</div><div class="amo-article-list-meta">${escapeHTML(a.category||'未分类')} · 进度 ${pg}%</div></button>`;}).join(''):'<div class="empty">当前分类暂无课文</div>';
-  let current=rows.find(a=>a.id===articleCurrentId);if(!current&&rows.length){current=rows[0];articleCurrentId=current.id;}if(!current)articleCurrentId=null;renderArticleReader(current||null);window.Amo315?.listSync(current);
+  try{window.Amo315?.prepareArticleModule()}catch(e){console.warn('阅读回到上次文章失败',e.message)}
+  updateArticleCategoriesUI();updateArticleVocabCount();
+  const filter=document.getElementById('articleCategoryFilter')?.value||'',allRows=articleItems(),rows=filter?allRows.filter(a=>normalize(a.category)===normalize(filter)):allRows,status=inspectArticleStorage(),pg=articleProgress();
+  const count=document.getElementById('articleListCount');if(count)count.textContent=filter?rows.length+' / '+allRows.length+' 篇':allRows.length+' 篇';
+  const list=document.getElementById('articleList');if(list){if(rows.length){list.innerHTML=rows.map(a=>{const percent=pg[a.id]?.percent||0;return `<button type="button" class="amo-article-list-item ${a.id===articleCurrentId?'active':''}" onclick="selectArticle('${escapeHTML(a.id)}')"><div class="amo-article-list-title">${escapeHTML(a.title)}</div><div class="amo-article-list-meta">${escapeHTML(a.category||'未分类')} · 进度 ${percent}%</div></button>`;}).join('');}
+    else if(allRows.length){list.innerHTML=`<div class="amo316-list-note">该分类没有文章，本机仍有 ${allRows.length} 篇文章。<br><button type="button" class="btn btn-small" onclick="document.getElementById('articleCategoryFilter').value='';renderArticleModule()">查看全部文章</button></div>`;}
+    else{const note=status.state==='invalid'||status.state==='unavailable'?'本机文章存储读取异常，未改动原有数据。请先导出原始浏览器存储备份。':status.state==='missing'?'当前浏览器未找到文章存储。请确认使用原网址、原浏览器，并检查之前的完整备份。':'当前浏览器文章存储为空（0 篇）。可检查旧备份或云文章。';list.innerHTML='<div class="amo316-list-note">'+escapeHTML(note)+'<br><button type="button" class="btn btn-small" onclick="renderArticleModule()">重新检查</button></div>';}
+  }
+  let current=rows.find(a=>a.id===articleCurrentId);if(!current&&rows.length){current=rows[0];articleCurrentId=current.id;}if(!current)articleCurrentId=null;
+  renderArticleReader(current||null);try{window.Amo315?.listSync(current)}catch(e){console.warn('文章列表折叠增强异常',e.message)}
 };
 
 // 搜索清空：只清搜索文本，不改其他筛选设置。
@@ -21541,8 +21595,127 @@ window.amoAdminExportArticles=async function(){if(!amoAdminAuthorized){amoAdminM
 const oldAdminRefresh=amoAdminRefresh;amoAdminRefresh=function(){oldAdminRefresh();const el=document.getElementById('amoAdminArticlePreview');if(el)el.textContent=`云文章：${articleItems().length} 篇 · 分类：${articleCategories().length} 个 · 文章词汇：${articleVocabulary().length} 条；不导出阅读进度。`;};
 
 // 页面切换扩展。
-const oldShowPageV31123=showPage;showPage=function(id,btn){oldShowPageV31123(id,btn);if(id==='articleReading')renderArticleModule();if(id==='backup')initializeBackupCollapsibles();window.Amo315?.afterPage(id);};
+const oldShowPageV31123=showPage;showPage=function(id,btn){oldShowPageV31123(id,btn);if(id==='articleReading')renderArticleModule();if(id==='backup')initializeBackupCollapsibles();try{window.Amo315?.afterPage(id)}catch(e){console.warn('阅读导航恢复异常',e.message)}};
 Object.assign(UI_ZH_VI,{'读文章':'Đọc bài','文章词汇':'Từ vựng bài đọc','加入文章词汇':'Thêm vào từ vựng bài đọc','加入正式词汇':'Thêm vào kho từ chính','下载云词库':'Tải kho từ đám mây','下载云文章':'Tải bài đọc đám mây','导出云文章 yuedu.json':'Xuất bài đọc yuedu.json','下载云存档':'Tải dữ liệu đám mây','下载云词库':'Tải kho từ đám mây'});
+
+// V31.6: V31.5 reader UI must run INSIDE this article IIFE.
+
+(()=>{'use strict';
+const M=window.Amo315Model,$=id=>document.getElementById(id),root=()=>$('articleReader'),act=()=>document.querySelector('.page.active')?.id,button=(label,action,cls='btn btn-small')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=action;return b};
+const text=(el,s)=>{el.textContent=String(s??'');return el};
+let stamp='',grouped=[],map=new Map(),route=null,returning=false,navToken=0,lastListId=null,selectionMode='all',search='',modalDirty=false,lastRenderedCount=0,checkedAt=-Infinity,detailBookmark=null;
+function snapshot(force=false){const now=performance.now();if(!force&&stamp&&now-checkedAt<120)return grouped;checkedAt=now;const s=[ARTICLE_VOCAB_KEY,ARTICLE_KEY,'amo_v314_reading',M.KEY].map(k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}}).join('\u001e');if(stamp!==s){stamp=s;grouped=M.union(articleVocabulary(),M.read(),amo314Read().focus,articleItems());map=new Map(grouped.map(w=>[w.key,w]));}return grouped}
+function changed(){stamp='';window.__amoArticleVocabRevision=Number(window.__amoArticleVocabRevision||0)+1;try{__amoWordHintMatcherCache=null}catch(_){}count();modalDirty=true}
+function count(){const n=snapshot(true).length;if($('articleVocabCountBadge'))$('articleVocabCountBadge').textContent=n;return n}
+function contextual(vi,id=act()==='articleReading'?articleCurrentId:''){const r=(snapshot(),map.get(M.norm(vi)));if(!r)return null;const s=r.sources.find(x=>x.articleId===String(id)&&x.kind==='focus')||r.sources.find(x=>x.articleId===String(id))||r.sources[0];return {...s,vi:r.vi,sourceArticleId:s.articleId,sourceTitle:s.title}}
+function hintEntries(){return snapshot().map(w=>{const s=w.sources[0];return {vi:w.vi,zh:s.zh,sourceArticleId:s.articleId,sourceTitle:s.title}})}
+function hasCollected(vi,id){const k=M.norm(vi);return articleVocabulary().some(w=>M.norm(w.vi)===k&&String(w.sourceArticleId)===String(id||''))||M.read().some(w=>M.norm(w.vi)===k&&w.articleId===String(id||''))}
+function saveCollected(vi,zh,item){const rows=articleVocabulary(),key=M.norm(vi),id=String(item?.id||'');if(hasCollected(vi,id))return false;
+ if(rows.some(w=>M.norm(w.vi)===key)&&id){M.save([...M.read(),{vi,zh,articleId:id,title:item?.title||''}]);changed();return true}
+ saveArticleVocabulary([{vi,zh,sourceArticleId:id,sourceTitle:item?.title||'',createdAt:Date.now()},...rows]);changed();return true
+}
+const BM='amo_v315_reading_session';let bookmarks=Object.create(null);
+try{const v=JSON.parse(sessionStorage.getItem(BM)||'{}');if(v&&typeof v==='object')for(const [id,b] of Object.entries(v))if(id&&b&&typeof b==='object'&&b.id===id&&b.view&&Array.isArray(b.view.translations)&&Number.isFinite(Number(b.y)))bookmarks[id]=b}catch(_){}
+function capture(){const r=root(),id=r?.dataset.amo314Id;if(!id||act()!=='articleReading')return null;const header=document.querySelector('.header'),top=Math.max(0,header?.getBoundingClientRect().bottom||0)+8,y=scrollY||0;let anchor=null;
+ if(!r.classList.contains('amo314-collapsed'))for(const e of r.querySelectorAll('.amo-article-sentence')){const b=e.getBoundingClientRect();if(b.bottom>=top&&b.top<innerHeight){anchor={index:e.dataset.index,offset:b.top-top};break}}
+ const view={collapsed:r.classList.contains('amo314-collapsed'),focusOpen:!!$('amo314Focus')?.open,settingsOpen:!!$('amo314ReaderSettings')?.open,translations:[...r.querySelectorAll('.translation-open[data-index]')].map(e=>e.dataset.index),all:!!r.querySelector('.amo-article-sentences.translations-visible')};
+ const b={id,y,anchor,view,filter:$('articleCategoryFilter')?.value||'',signature:amo314Signature(articleItems().find(x=>String(x.id)===id)||{})};
+ amo314Views.set(id,view);delete bookmarks[id];bookmarks[id]=b;try{sessionStorage.setItem(BM,JSON.stringify(Object.fromEntries(Object.entries(bookmarks).slice(-80))))}catch(_){}return b
+}
+function restore(b){if(!b)return;const token=++navToken;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token!==navToken||act()!=='articleReading'||root()?.dataset.amo314Id!==b.id)return;
+ const r=root(),item=articleItems().find(x=>String(x.id)===b.id),same=item&&amo314Signature(item)===b.signature,el=same&&b.anchor?r.querySelector('.amo-article-sentence[data-index="'+Number(b.anchor.index)+'"]'):null;const top=Math.max(0,document.querySelector('.header')?.getBoundingClientRect().bottom||0)+8;const pos=el&&el.getClientRects().length?scrollY+el.getBoundingClientRect().top-top-Number(b.anchor.offset||0):Number(b.y)||0;window.scrollTo({top:Math.max(0,pos),left:0,behavior:'auto'});
+ })))}
+function prepareArticleModule(){if(act()!=='articleReading'||articleCurrentId)return;const ids=Object.keys(bookmarks).reverse(),items=articleItems();const item=ids.map(id=>items.find(x=>String(x.id)===id)).find(Boolean);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter'),b=bookmarks[String(item.id)];if(f&&b?.filter&&[...f.options].some(o=>o.value===b.filter))f.value=b.filter}}
+function beforeArticleRender(item){const id=String(item?.id||'');if(id&&root()?.dataset.amo314Id!==id){const b=bookmarks[id];if(b?.signature===amo314Signature(item)&&!amo314Views.has(id))amo314Views.set(id,b.view);articleShowAllTranslations=!!amo314Views.get(id)?.all}}
+function saveBeforeSelect(id){if(act()!=='articleReading')return;const previous=root()?.dataset.amo314Id;if(previous&&previous!==String(id))capture()}
+function selected(id){if(matchMedia('(max-width:700px)').matches)setList(false);const b=bookmarks[String(id)];if(b&&b.signature===amo314Signature(articleItems().find(x=>String(x.id)===String(id))||{}))restore(b);else requestAnimationFrame(()=>{if(act()==='articleReading'&&root()?.dataset.amo314Id===String(id)){const h=root()?.querySelector('.amo-article-reader-head');if(h){const y=scrollY+h.getBoundingClientRect().top-(document.querySelector('.header')?.getBoundingClientRect().bottom||0)-8;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}}})}
+function beforePage(id){window.Amo316Menus?.closeAll();if(act()==='articleReading'&&id!=='articleReading')capture();if(id!=='articleReading')navToken++}
+function beforeFocus(){if(act()!=='articleReading'||route)return;const b=capture();if(!b)return;route={article:b,word:captureWordNavigationState(),history:amoWordNavigationHistory.slice(),wordScroll:Number(pageScrollPositions.words)||0};renderReturn()}
+function renderReturn(){let b=$('amo315ReturnArticle');if(!b){b=button('← 返回当前文章',back,'btn btn-primary');b.id='amo315ReturnArticle';document.body.append(b)}b.hidden=!route||act()!=='words'}
+function restoreWordState(st){if(!st)return;for(const [id,k] of [['wordSearch','search'],['wordFilter','filter'],['wordCategory','category'],['wordSort','sort'],['wordPageSize','pageSize']]){const e=$(id);if(e)e.value=st[k]}currentWordPage=st.page||1}
+function back(){if(!route)return;const r=route;returning=true;closeWordHintPopover();closeWordDetail();if($('wordActionModal')?.classList.contains('show'))closeWordActionModal();closeArticleVocabulary();restoreWordState(r.word);amoWordNavigationHistory.splice(0,amoWordNavigationHistory.length,...r.history);updateWordNavigationBackButton();
+ route=null;const item=articleItems().find(x=>String(x.id)===r.article.id);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter');if(f)f.value=r.article.filter;amo314Views.set(r.article.id,r.article.view);articleShowAllTranslations=!!r.article.view.all;}
+ const nav=[...document.querySelectorAll('.nav button')].find(b=>String(b.getAttribute('onclick')||'').includes("'articleReading'"));showPage('articleReading',nav||null);pageScrollPositions.words=r.wordScroll;try{saveJSON(KEY_PAGE_SCROLL_POSITIONS,pageScrollPositions)}catch(_){}returning=false;if(item){applyView(r.article);restore(r.article)}else showToast('原文章已不存在，已返回文章列表');renderReturn();
+}
+function applyView(b){const r=root();if(!r||!b||r.dataset.amo314Id!==b.id)return;articleShowAllTranslations=!!b.view.all;r.classList.toggle('amo314-collapsed',!!b.view.collapsed);if($('amo314Focus'))$('amo314Focus').open=!!b.view.focusOpen;if($('amo314ReaderSettings'))$('amo314ReaderSettings').open=!!b.view.settingsOpen;
+ const tr=r.querySelector('.amo-article-sentences');tr?.classList.toggle('translations-visible',articleShowAllTranslations);
+ for(const row of r.querySelectorAll('.amo-article-sentence')){const z=row.querySelector('.amo-article-zh');if(!z)continue;const show=articleShowAllTranslations||b.view.translations.includes(row.dataset.index);z.hidden=!show;row.classList.toggle('translation-open',show);const bt=row.querySelector('.amo-article-translate-btn');if(bt)bt.textContent=show?'隐藏':'译'}const all=r.querySelector('[onclick="toggleAllArticleTranslations()"]');if(all)all.textContent=articleShowAllTranslations?'隐藏全部翻译':'全部翻译';
+ const fold=r.querySelector('[data-amo315-fold]');if(fold){fold.textContent=b.view.collapsed?'展开文章':'折叠文章';fold.setAttribute('aria-expanded',String(!b.view.collapsed))}
+}
+function afterPage(id){renderReturn();if(id==='articleReading'&&!returning){if(route){const r=route;route=null;restoreWordState(r.word);amoWordNavigationHistory.splice(0,amoWordNavigationHistory.length,...r.history);pageScrollPositions.words=r.wordScroll;renderReturn()}const b=bookmarks[String(articleCurrentId||'')],item=articleItems().find(x=>x.id===articleCurrentId);if(b&&item&&b.signature===amo314Signature(item)){applyView(b);restore(b)}}}
+function refreshCurrent(){if(act()!=='articleReading')return;const b=capture(),item=articleItems().find(x=>x.id===articleCurrentId);if(item){renderArticleReader(item);if(b)restore(b)}}
+function speak(vi,ev,b){if(typeof window.playDirectStudySpeech==='function')window.playDirectStudySpeech(ev,'vi',vi,false,b);else if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(vi);u.lang='vi-VN';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function detail(vi,zh){closeWordHintPopover();detailBookmark=act()==='articleReading'?capture():null;if(openWordDetail(vi))return;detailBookmark=null;openRelatedWord(vi,zh)}
+function afterDetailClose(){const b=detailBookmark;detailBookmark=null;if(b&&act()==='articleReading')restore(b)}
+function addFocusFromHint(vi,zh){const item=articleItems().find(x=>x.id===articleCurrentId);if(!item)return;const list=amo314Read().focus[item.id]||[];if(list.some(x=>M.norm(x.vi)===M.norm(vi)))return showToast('已是本篇重点词汇');if(list.length>=250)return showToast('本篇重点词汇已达250条');
+ if(!zh){closeWordHintPopover();const f=$('amo314Focus');if(f){f.open=true;$('amo314FocusVi').value=vi;$('amo314FocusZh').focus();f.scrollIntoView({block:'nearest'})}return}
+ if(amo314Change(s=>{s.focus[item.id]=[...(s.focus[item.id]||[]),{vi,zh}]})){changed();closeWordHintPopover();refreshCurrent();showToast('已加入本篇重点词汇')}
+}
+function hint(el){const pop=$('wordHintPopover');if(!pop)return;pop.querySelector('.amo315-hint-actions')?.remove();const reading=!!el.closest('#articleReader');pop.classList.toggle('amo315-article-hint',reading);if(!reading)return;const vi=el.dataset.word||el.textContent||'',entry=contextual(vi),zh=entry?.zh||el.dataset.tip||'';if(entry?.zh)$('wordHintPopoverMeaning').textContent=entry.zh;
+ const p=document.createElement('div');p.className='amo315-hint-actions';const snd=button('朗读',(e)=>speak(vi,e,snd));p.append(snd,button('查看词汇详情',()=>detail(vi,zh)),button(getRelationRuntimeCache().wordMap.has(coreVocabularyKey(vi))?'前往词汇界面':'查看 / 加入词库',()=>{closeWordHintPopover();if(!focusVocabularyWord(vi))openRelatedWord(vi,zh)}),button('加入重点词汇',()=>addFocusFromHint(vi,zh)),button('继续阅读',closeWordHintPopover));$('wordHintPopoverMeaning')?.after(p)
+}
+function focusHint(el,vi,zh){el.dataset.word=vi;el.dataset.tip=zh;openWordHintPopover(el)}
+function setList(open){const panel=document.querySelector('#articleReading .amo-article-list-panel'),b=$('amo315ArticleListToggle');if(!panel||!b)return;panel.classList.toggle('amo315-list-collapsed',!open);b.setAttribute('aria-expanded',String(open));$('amo315ListArrow').textContent=open?'▾':'▸'}
+function listSync(item){const id=String(item?.id||'');const title=$('amo315ListTitle');if(title)title.textContent=item?.title||'选择课文';if(lastListId===null){setList(!id||!matchMedia('(max-width:700px)').matches)}else if(!id)setList(true);lastListId=id}
+function dock(root,item){const actions=root.querySelector('.amo-article-actions'),focus=$('amo314Focus'),prefs=$('amo314ReaderSettings');if(!actions||!focus||!prefs)return;focus.classList.add('amo315-docked');prefs.classList.add('amo315-docked');const children=[...actions.children],all=children.find(b=>b.getAttribute('onclick')==='toggleAllArticleTranslations()'),fold=children[0];if(fold)fold.dataset.amo315Fold='1';
+ if(all)all.textContent=articleShowAllTranslations?'隐藏全部翻译':'全部翻译';
+ const f=button('重点词汇 '+(amo314Read().focus[item.id]||[]).length,()=>{if(root.classList.contains('amo314-collapsed'))fold?.click();focus.open=!focus.open;if(focus.open)prefs.open=false});f.id='amo315FocusToggle';
+ const menu=document.createElement('details');menu.className='amo315-menu';const sm=document.createElement('summary');sm.className='btn btn-small';sm.textContent='···';sm.setAttribute('aria-label','文章操作');const panel=document.createElement('div');panel.className='amo315-menu-panel';menu.append(sm,panel);
+ panel.append(button('阅读设置',()=>{if(root.classList.contains('amo314-collapsed'))fold?.click();prefs.open=!prefs.open;if(prefs.open)focus.open=false;menu.open=false}));
+ for(const b of children)if(b!==all){panel.append(b);b.addEventListener('click',()=>{menu.open=false})}
+ if(all)actions.append(all);actions.append(f,menu);
+}
+function focusChanged(root,item){const before=stamp;snapshot(true);if(before!==stamp){window.__amoArticleVocabRevision=Number(window.__amoArticleVocabRevision||0)+1;try{__amoWordHintMatcherCache=null}catch(_){}modalDirty=true}count();const b=$('amo315FocusToggle');if(b)b.textContent='重点词汇 '+(amo314Read().focus[item.id]||[]).length}
+function bulk(details,item,draw){if(details.querySelector('.amo315-focus-batch'))return;const box=document.createElement('div');box.className='amo315-focus-batch';const toggle=button('批量添加',()=>{form.hidden=!form.hidden;toggle.setAttribute('aria-expanded',String(!form.hidden))});toggle.setAttribute('aria-expanded','false');
+ const form=document.createElement('div');form.hidden=true;const area=document.createElement('textarea');area.className='input';area.placeholder='每行：越南语 中文释义\n例如：Thức dậy 起床';area.setAttribute('aria-label','批量重点词汇');const status=document.createElement('div');status.setAttribute('role','status');const preview=document.createElement('div');const errors=document.createElement('div');errors.className='amo315-bulk-errors';let candidates=[],unparsed=[];
+ const apply=button('确认添加',()=>{const chosen=candidates.filter(x=>x.select.value!=='skip').map(x=>({vi:x.vi,zh:x.input.value.trim(),action:x.select.value}));if(!chosen.length)return text(status,'没有选中的词汇');if(chosen.some(x=>!x.zh||x.zh.length>500))return text(status,'请检查中文释义');try{const old=amo314Read().focus[item.id]||[],next=M.mergeFocus(old,chosen);if(amo314Change(s=>{s.focus[item.id]=next})){changed();draw();text(status,'已处理 '+chosen.length+' 条；当前 '+next.length+' 条');preview.replaceChildren();candidates=[];apply.disabled=true;area.value=unparsed.map(x=>x.text).join('\n');errors.textContent=unparsed.length?'未识别的 '+unparsed.length+' 行已保留，请修正后再次预览。':''}}catch(e){text(status,e.message)}} ,'btn btn-primary btn-small');apply.disabled=true;
+ const check=button('预览检查',()=>{const parsed=M.parseBulk(area.value);unparsed=parsed.errors;preview.replaceChildren();candidates=[];apply.disabled=true;errors.textContent=parsed.errors.map(x=>'第 '+x.line+' 行无法识别：'+x.text).join('\n');if(parsed.rows.length>250){text(status,'单次最多250条，请分批');return}const seen=new Map((amo314Read().focus[item.id]||[]).map(w=>[M.norm(w.vi),w.zh]));for(const row of parsed.rows){const key=M.norm(row.vi),prev=seen.get(key),conflict=prev!==undefined&&prev!==row.zh;const wrap=document.createElement('div');wrap.className='amo315-bulk-row';const left=document.createElement('span');left.append(text(document.createElement('strong'),row.vi));const inp=document.createElement('input');inp.className='input';inp.value=row.zh;inp.maxLength=500;inp.setAttribute('aria-label',row.vi+' 中文释义');left.append(inp);if(prev!==undefined)left.append(text(document.createElement('small'),conflict?'已有：'+prev:'重复词条'));const sel=document.createElement('select');sel.className='select';if(prev===undefined){sel.add(new Option('添加','add'));sel.add(new Option('跳过','skip'))}else{sel.add(new Option('保留/跳过','skip'));if(conflict)sel.add(new Option('更新释义','update'))}wrap.append(left,sel);preview.append(wrap);candidates.push({vi:row.vi,input:inp,select:sel});if(prev===undefined)seen.set(key,row.zh)}text(status,'识别 '+parsed.rows.length+' 条；无法识别 '+parsed.errors.length+' 行');apply.disabled=!candidates.length});
+ area.addEventListener('input',()=>{apply.disabled=true;candidates=[];preview.replaceChildren();errors.textContent='';text(status,'请重新预览')});
+ form.append(area,check,apply,status,errors,preview);box.append(toggle,form);details.append(box)
+}
+function matchesMode(row){if(selectionMode==='focus')return row.focus;if(selectionMode==='current')return row.sources.some(s=>s.articleId===String(articleCurrentId));return true}
+function sourceKey(s){return JSON.stringify([s.kind,M.norm(s.vi),s.articleId,s.zh])}
+function modifySource(source,vi,zh,remove=false){const key=M.norm(source.vi);if(!remove&&(!vi||!zh||vi.length>120||zh.length>500))return showToast('请检查词汇和中文释义');try{
+ if(source.kind==='focus'){const list=amo314Read().focus[source.articleId]||[],i=list.findIndex(w=>M.norm(w.vi)===key&&w.zh===source.zh);if(i<0)throw Error('词条已变化，请重试');if(!remove&&list.some((w,j)=>j!==i&&M.norm(w.vi)===M.norm(vi)))throw Error('本篇已有该词');if(!amo314Change(x=>{const a=[...(x.focus[source.articleId]||[])];if(remove)a.splice(i,1);else a[i]={vi,zh};x.focus[source.articleId]=a}))return}
+ else if(source.kind==='link'){const list=M.read(),i=list.findIndex(w=>M.norm(w.vi)===key&&w.articleId===source.articleId&&w.zh===source.zh);if(i<0)throw Error('词条已变化，请重试');if(!remove&&list.some((w,j)=>j!==i&&w.articleId===source.articleId&&M.norm(w.vi)===M.norm(vi)))throw Error('该来源已有该词');if(remove)list.splice(i,1);else list[i]={...list[i],vi,zh};M.save(list)}
+ else{const list=articleVocabulary(),i=list.findIndex(w=>M.norm(w.vi)===key&&String(w.sourceArticleId)===source.articleId&&w.zh===source.zh);if(i<0)throw Error('词条已变化，请重试');if(!remove&&list.some((w,j)=>j!==i&&M.norm(w.vi)===M.norm(vi)))throw Error('文章词汇已有该词');if(remove)list.splice(i,1);else list[i]={...list[i],vi,zh};saveArticleVocabulary(list)}
+ changed();renderVocab(true);showToast(remove?'已移除此来源':'已保存修改')
+ }catch(e){showToast(e.message)}
+}
+function formal(vi,zh){if(typeof window.addArticleVocabToFormal==='function'){window.addArticleVocabToFormal({vi,zh});changed();renderVocab(true)}}
+function rowNode(row,formalSet){const elem=document.createElement('div');elem.className='amo-article-vocab-item';const main=document.createElement('div');main.className='amo-article-vocab-main';const vi=text(document.createElement('div'),row.vi);vi.className='amo-article-vocab-vi';if(row.focus){const star=text(document.createElement('span'),' ★');star.className='amo315-star';vi.append(star)}
+ const source=row.sources.find(x=>x.articleId===String(articleCurrentId)&&x.kind==='focus')||row.sources.find(x=>x.articleId===String(articleCurrentId))||row.sources[0],zh=text(document.createElement('div'),source.zh);zh.className='amo-article-vocab-zh';
+ const src=text(document.createElement('div'),[...new Set(row.sources.map(s=>s.title||'文章词汇'))].slice(0,2).join(' · ')+(row.sources.length>2?' / '+row.sources.length+' 个来源':''));src.className='amo-article-vocab-source';main.append(vi,zh,src);main.setAttribute('role','button');main.tabIndex=0;main.setAttribute('aria-label','查看 '+row.vi+' 详情');const view=()=>{closeArticleVocabulary();detail(row.vi,source.zh)};main.onclick=view;main.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();view()}};const snd=button('♪',e=>speak(row.vi,e,snd),'btn btn-small amo315-icon-btn');snd.setAttribute('aria-label','朗读 '+row.vi);
+ const d=document.createElement('details');d.className='amo315-vocab-detail';const summary=text(document.createElement('summary'),'词汇来源');d.append(summary);const more=button('···',()=>{if(!d.open&&!d.dataset.loaded){buildSources();d.dataset.loaded='1'}d.open=!d.open;more.setAttribute('aria-expanded',String(d.open))},'btn btn-small amo315-icon-btn');more.setAttribute('aria-label','查看词汇来源及操作');more.setAttribute('aria-expanded','false');
+ function buildSources(){d.append(button('查看详情',()=>{closeArticleVocabulary();detail(row.vi,source.zh)}),button(formalSet.has(M.norm(row.vi))?'已在正式词库':'加入正式词汇',()=>formal(row.vi,source.zh)));
+ for(const s of row.sources){const block=document.createElement('div');block.className='amo315-source';const lab=text(document.createElement('span'),(s.kind==='focus'?'★ 重点 · ':'文章词汇 · ')+(s.title||'未指定文章')+'：'+s.zh);block.append(lab);const edit=button('修改',()=>{if(block.querySelector('input'))return;const a=document.createElement('input'),b=document.createElement('input');a.className=b.className='input';a.value=s.vi;b.value=s.zh;a.maxLength=120;b.maxLength=500;a.setAttribute('aria-label','越南语');b.setAttribute('aria-label','中文释义');block.append(a,b,button('保存',()=>modifySource(s,a.value.trim(),b.value.trim())),button('取消',()=>renderVocab()))});block.append(edit,button('移除',()=>{if(confirm('仅移除此来源，不删除其他文章或正式词库，继续？'))modifySource(s,'','',true)},'btn btn-small btn-danger'));d.append(block)}}
+ elem.append(main,snd,more,d);return elem
+}
+function railHighlight(letter){for(const b of $('amo315Rail')?.querySelectorAll('button')||[])b.setAttribute('aria-current',String(b.dataset.letter===letter))}
+function renderVocab(keepPosition=false){const list=$('articleVocabList'),rail=$('amo315Rail');if(!list||!rail)return;const oldScroll=keepPosition?list.scrollTop:0;count();const q=M.norm(search),filtered=snapshot().filter(matchesMode).filter(w=>!q||w.key.includes(q)||w.sources.some(s=>M.norm(s.zh).includes(q)||M.norm(s.title).includes(q)));const known=new Set(allWords().map(w=>M.norm(w.vi)));list.replaceChildren();rail.replaceChildren();const groups=new Map();for(const row of filtered){const letter=M.letter(row.vi);if(!groups.has(letter))groups.set(letter,[]);groups.get(letter).push(row)}
+ if($('amo315VocabCount'))$('amo315VocabCount').textContent=filtered.length+' 词';
+ for(const [letter,rows] of groups){const sec=document.createElement('section');sec.dataset.letter=letter;const h=text(document.createElement('div'),letter+' · '+rows.length);h.className='amo315-group-title';sec.append(h);const body=document.createElement('div');sec.append(body);let n=0;const load=button('显示更多 '+letter,()=>append());function append(){const fragment=document.createDocumentFragment();for(const w of rows.slice(n,n+40))fragment.append(rowNode(w,known));body.append(fragment);n=Math.min(rows.length,n+40);load.hidden=n>=rows.length;load.textContent='显示更多 '+letter+'（剩余 '+(rows.length-n)+'）'}sec.append(load);append();list.append(sec);
+ const b=button(letter,()=>jump(letter));b.dataset.letter=letter;b.setAttribute('aria-label','定位 '+letter);rail.append(b)}
+ if(!filtered.length)list.append(text(document.createElement('div'),'没有匹配的文章词汇'));list.scrollTop=oldScroll;railHighlight(groups.keys().next().value);lastRenderedCount=filtered.length;
+ for(const b of $('articleVocabModal')?.querySelectorAll('[data-amo315-mode]')||[]){const selected=b.dataset.amo315Mode===selectionMode;b.classList.toggle('is-selected',selected);b.setAttribute('aria-pressed',String(selected))}
+}
+function jump(letter){const list=$('articleVocabList'),sec=[...list.querySelectorAll('section[data-letter]')].find(s=>s.dataset.letter===letter);if(!sec)return;list.scrollTop+=sec.getBoundingClientRect().top-list.getBoundingClientRect().top;railHighlight(letter)}
+function vocabInit(modal){const list=$('articleVocabList');if(!list||$('amo315Rail'))return;const head=modal.querySelector('.amo-article-vocab-head');head.querySelector('.amo-setting-hint')?.remove();const cnt=text(document.createElement('small'),'');cnt.id='amo315VocabCount';head.firstElementChild.append(cnt);
+ const tools=document.createElement('div');tools.className='amo315-vocab-tools';const input=document.createElement('input');input.className='input';input.placeholder='搜索越南语或中文';input.setAttribute('aria-label','搜索文章词汇');let timer;input.addEventListener('input',()=>{search=input.value;clearTimeout(timer);timer=setTimeout(renderVocab,120)});tools.append(input);for(const [key,label] of [['all','全部词汇'],['focus','重点词汇'],['current','本篇文章']]){const b=button(label,()=>{selectionMode=key;renderVocab()});b.dataset.amo315Mode=key;tools.append(b)}head.after(tools);
+ const wrap=document.createElement('div');wrap.className='amo315-vocab-main';const rail=document.createElement('div');rail.id='amo315Rail';rail.setAttribute('aria-label','越南语首字母索引');list.replaceWith(wrap);wrap.append(list,rail);
+ let pid=null,last='',raf=0;function slide(e){const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('#amo315Rail button');if(b&&b.dataset.letter!==last){last=b.dataset.letter;jump(last)}}
+ rail.addEventListener('pointerdown',e=>{pid=e.pointerId;last='';rail.setPointerCapture(pid);slide(e);e.preventDefault()});rail.addEventListener('pointermove',e=>{if(e.pointerId===pid)slide(e)});for(const type of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(type,e=>{if(e.pointerId===pid){pid=null;last=''}});
+ list.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const top=list.getBoundingClientRect().top+10;let cur;for(const s of list.querySelectorAll('section[data-letter]')){if(s.getBoundingClientRect().top<=top)cur=s.dataset.letter;else break}if(cur)railHighlight(cur)})},{passive:true});
+}
+function openVocab(modal){vocabInit(modal);renderVocab();modalDirty=false}
+function closedVocab(){if(modalDirty){modalDirty=false;refreshCurrent()}}
+function clearArticleState(id){delete bookmarks[String(id)];const list=M.read();if(list.some(w=>w.articleId===String(id))){/* manual vocabulary is retained even after its source article is deleted */}changed()}
+window.Amo315=Object.freeze({count,changed,contextual,hintEntries,hasCollected,saveCollected,beforePage,afterPage,beforeFocus,renderReturn,prepareArticleModule,beforeArticleRender,afterDetailClose,saveBeforeSelect,selected,listSync,setList,hint,focusHint,dock,bulk,focusChanged,openVocab,renderVocab,closedVocab,clearArticleState,refreshCurrent,stats:M.stats});
+function init(){count();renderReturn();$('amo315ArticleListToggle')?.addEventListener('click',()=>setList($('amo315ArticleListToggle').getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('articleVocabModal')?.classList.contains('show'))closeArticleVocabulary()});window.addEventListener('pagehide',capture);document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+
+if(typeof UI_ZH_VI!=='undefined')Object.assign(UI_ZH_VI,{"返回当前文章": "Quay lại bài đọc", "查看词汇详情": "Xem chi tiết từ", "前往词汇界面": "Đến kho từ vựng", "加入重点词汇": "Thêm từ trọng tâm", "继续阅读": "Đọc tiếp", "＋ 新建 / 生成": "＋ Tạo bài", "管理分类": "Quản lý nhóm", "选择课文": "Chọn bài", "全部翻译": "Hiện bản dịch", "全部词汇": "Tất cả từ", "重点词汇": "Từ trọng tâm", "本篇文章": "Bài hiện tại", "批量添加": "Thêm hàng loạt", "预览检查": "Xem trước", "确认添加": "Xác nhận thêm", "查看更早的更新记录": "Xem lịch sử cũ", "词性与分类联合检查（预览）": "Kiểm tra từ loại và nhóm (xem trước)"});
 
 function initV31123(){initializeBackupCollapsibles();updateArticleCategoriesUI();updateArticleVocabCount();updateQuizModeUI();initArticleTextSelection();const articleModal=document.getElementById('articleEditorModal');articleModal?.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticleEditor();});document.addEventListener('click',e=>{const box=document.getElementById('quizModeMulti');if(box?.open&&!box.contains(e.target))box.removeAttribute('open');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initV31123,{once:true});else initV31123();
@@ -24986,7 +25159,7 @@ guard('goNextQuizBatchItem');guard('nextSentenceReading');
 // On mobile an intentional input tap is required; no repeated IME submissions from composing or held Enter.
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!(e.isComposing||e.keyCode===229||e.repeat))return;if(e.target.closest?.('#quizOptions input,#sentenceReadingInput')){if(e.repeat)e.preventDefault();e.stopImmediatePropagation();}},true);
 // Generic outside-click folding for settings only. Exclude learning expansions and navigation portal controlled by existing code.
-const foldSel='details[open]:not(#amoV177NavMore):not(#amo183HomeCats):not(#amo314Focus):not(#amo314ReaderSettings),.backup-card[data-fold-ready="1"][data-collapsed="false"]';
+const foldSel='details[open]:not(#amoV177NavMore):not(#amo183HomeCats):not(#amo314Focus):not(#amo314ReaderSettings):not(.amo315-menu):not(.amo-pos-dropdown):not(.quiz-mode-multi),.backup-card[data-fold-ready="1"][data-collapsed="false"]';
 let gesture=null;
 document.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),moved:false};},true);
 document.addEventListener('pointermove',e=>{if(gesture?.id===e.pointerId&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>10)gesture.moved=true;}, {capture:true,passive:true});
@@ -27210,149 +27383,18 @@ body.amo-detail-open #amo315ReturnArticle{display:none!important}
 #articleVocabModal .amo-article-vocab-main[role=button]{cursor:pointer}
 
 </style>
-<script id="amo-v315-model">
-(()=>{'use strict';
- const KEY='amo_v315_article_links',letters=Array.from('aăâbcdđeêfghijklmnoôơpqrstuưvwxyz'),order=new Map(letters.map((x,i)=>[x,i]));
- const norm=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi');
- const trim=(s,n)=>String(s??'').trim().slice(0,n);
- const collator=new Intl.Collator('vi',{sensitivity:'variant',numeric:true});
- function letter(s){const c=Array.from(norm(s))[0]||'#',b=c.normalize('NFD').replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'').normalize('NFC');return order.has(b)?b.toLocaleUpperCase('vi'):'#'}
- function compare(a,b){const la=letter(a),lb=letter(b),i=order.get(la.toLowerCase())??99,j=order.get(lb.toLowerCase())??99;return i-j||collator.compare(a,b)}
- function clean(rows){const out=[],seen=new Set();for(const r of Array.isArray(rows)?rows:[]){const vi=trim(r?.vi,120),zh=trim(r?.zh,500),articleId=trim(r?.articleId,200),title=trim(r?.title,180);if(!vi||!zh||!articleId)continue;const id=JSON.stringify([norm(vi),articleId]);if(seen.has(id))continue;seen.add(id);out.push({vi,zh,articleId,title})}return out}
- function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(_){return []}}
- function save(rows){const c=clean(rows);localStorage.setItem(KEY,JSON.stringify(c));return c}
- function merge(a,b){return clean([...clean(a),...clean(b)])}
- function union(base,links,focus,articles){
-  const titles=new Map((articles||[]).map(a=>[String(a.id),String(a.title||'')])),map=new Map();
-  function add(vi,zh,articleId,title,kind,index){const k=norm(vi);if(!k||!String(zh||'').trim())return;const id=String(articleId||'');let row=map.get(k);if(!row){row={key:k,vi:String(vi),sources:[],focus:false};map.set(k,row)}const src={vi:String(vi),zh:String(zh),articleId:id,title:titles.get(id)||String(title||''),kind,index};row.sources.push(src);if(kind==='focus')row.focus=true}
-  (base||[]).forEach((w,i)=>add(w.vi,w.zh,w.sourceArticleId,w.sourceTitle,'base',i));(links||[]).forEach((w,i)=>add(w.vi,w.zh,w.articleId,w.title,'link',i));
-  for(const [id,items] of Object.entries(focus||{}))for(const [i,w] of (Array.isArray(items)?items:[]).entries())add(w.vi,w.zh,id,titles.get(id),'focus',i);
-  return [...map.values()].sort((a,b)=>compare(a.vi,b.vi));
- }
- function parseBulk(text){const rows=[],errors=[];for(const [i,line] of String(text||'').split(/\r?\n/).entries()){const raw=line.trim();if(!raw)continue;const m=raw.match(/^(.+?)[\s\t:=：＝—–-]+(\p{Script=Han}[\s\S]*)$/u);if(!m||!/[\p{Script=Latin}]/u.test(m[1])||/\p{Script=Han}/u.test(m[1])||m[1].trim().length>120||m[2].trim().length>500){errors.push({line:i+1,text:raw});continue}rows.push({line:i+1,vi:m[1].trim(),zh:m[2].trim()})}return {rows,errors}}
- function mergeFocus(current,rows){const next=current.map(x=>({...x}));for(const r of rows){const i=next.findIndex(x=>norm(x.vi)===norm(r.vi));if(i<0)next.push({vi:r.vi,zh:r.zh});else if(r.action==='update')next[i]={vi:next[i].vi,zh:r.zh}}if(next.length>250)throw Error('每篇最多保存250个重点词汇');return next}
- function stats(text){const t=String(text||'').trim();const paragraphs=t?t.split(/\n+/).filter(x=>x.trim()).length:0;const sentences=t?t.split(/(?:[.!?…]+(?=\s|$)|\n+)/u).filter(x=>/[\p{L}\p{N}]/u.test(x)).length:0;return {paragraphs,sentences,units:t.split(/\s+/).filter(x=>/[\p{L}\p{N}]/u.test(x)).length}}
- window.Amo315Model=Object.freeze({KEY,norm,letter,compare,clean,read,save,merge,union,parseBulk,mergeFocus,stats});
-})();
 
-</script>
-<script id="amo-v315-ui">
-(()=>{'use strict';
-const M=window.Amo315Model,$=id=>document.getElementById(id),root=()=>$('articleReader'),act=()=>document.querySelector('.page.active')?.id,button=(label,action,cls='btn btn-small')=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=action;return b};
-const text=(el,s)=>{el.textContent=String(s??'');return el};
-let stamp='',grouped=[],map=new Map(),route=null,returning=false,navToken=0,lastListId=null,selectionMode='all',search='',modalDirty=false,lastRenderedCount=0,checkedAt=-Infinity,detailBookmark=null;
-function snapshot(force=false){const now=performance.now();if(!force&&stamp&&now-checkedAt<120)return grouped;checkedAt=now;const s=[ARTICLE_VOCAB_KEY,ARTICLE_KEY,'amo_v314_reading',M.KEY].map(k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}}).join('\u001e');if(stamp!==s){stamp=s;grouped=M.union(articleVocabulary(),M.read(),amo314Read().focus,articleItems());map=new Map(grouped.map(w=>[w.key,w]));}return grouped}
-function changed(){stamp='';window.__amoArticleVocabRevision=Number(window.__amoArticleVocabRevision||0)+1;try{__amoWordHintMatcherCache=null}catch(_){}count();modalDirty=true}
-function count(){const n=snapshot(true).length;if($('articleVocabCountBadge'))$('articleVocabCountBadge').textContent=n;return n}
-function contextual(vi,id=act()==='articleReading'?articleCurrentId:''){const r=(snapshot(),map.get(M.norm(vi)));if(!r)return null;const s=r.sources.find(x=>x.articleId===String(id)&&x.kind==='focus')||r.sources.find(x=>x.articleId===String(id))||r.sources[0];return {...s,vi:r.vi,sourceArticleId:s.articleId,sourceTitle:s.title}}
-function hintEntries(){return snapshot().map(w=>{const s=w.sources[0];return {vi:w.vi,zh:s.zh,sourceArticleId:s.articleId,sourceTitle:s.title}})}
-function hasCollected(vi,id){const k=M.norm(vi);return articleVocabulary().some(w=>M.norm(w.vi)===k&&String(w.sourceArticleId)===String(id||''))||M.read().some(w=>M.norm(w.vi)===k&&w.articleId===String(id||''))}
-function saveCollected(vi,zh,item){const rows=articleVocabulary(),key=M.norm(vi),id=String(item?.id||'');if(hasCollected(vi,id))return false;
- if(rows.some(w=>M.norm(w.vi)===key)&&id){M.save([...M.read(),{vi,zh,articleId:id,title:item?.title||''}]);changed();return true}
- saveArticleVocabulary([{vi,zh,sourceArticleId:id,sourceTitle:item?.title||'',createdAt:Date.now()},...rows]);changed();return true
-}
-const BM='amo_v315_reading_session';let bookmarks=Object.create(null);
-try{const v=JSON.parse(sessionStorage.getItem(BM)||'{}');if(v&&typeof v==='object')for(const [id,b] of Object.entries(v))if(id&&b&&typeof b==='object'&&b.id===id&&b.view&&Array.isArray(b.view.translations)&&Number.isFinite(Number(b.y)))bookmarks[id]=b}catch(_){}
-function capture(){const r=root(),id=r?.dataset.amo314Id;if(!id||act()!=='articleReading')return null;const header=document.querySelector('.header'),top=Math.max(0,header?.getBoundingClientRect().bottom||0)+8,y=scrollY||0;let anchor=null;
- if(!r.classList.contains('amo314-collapsed'))for(const e of r.querySelectorAll('.amo-article-sentence')){const b=e.getBoundingClientRect();if(b.bottom>=top&&b.top<innerHeight){anchor={index:e.dataset.index,offset:b.top-top};break}}
- const view={collapsed:r.classList.contains('amo314-collapsed'),focusOpen:!!$('amo314Focus')?.open,settingsOpen:!!$('amo314ReaderSettings')?.open,translations:[...r.querySelectorAll('.translation-open[data-index]')].map(e=>e.dataset.index),all:!!r.querySelector('.amo-article-sentences.translations-visible')};
- const b={id,y,anchor,view,filter:$('articleCategoryFilter')?.value||'',signature:amo314Signature(articleItems().find(x=>String(x.id)===id)||{})};
- amo314Views.set(id,view);delete bookmarks[id];bookmarks[id]=b;try{sessionStorage.setItem(BM,JSON.stringify(Object.fromEntries(Object.entries(bookmarks).slice(-80))))}catch(_){}return b
-}
-function restore(b){if(!b)return;const token=++navToken;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token!==navToken||act()!=='articleReading'||root()?.dataset.amo314Id!==b.id)return;
- const r=root(),item=articleItems().find(x=>String(x.id)===b.id),same=item&&amo314Signature(item)===b.signature,el=same&&b.anchor?r.querySelector('.amo-article-sentence[data-index="'+Number(b.anchor.index)+'"]'):null;const top=Math.max(0,document.querySelector('.header')?.getBoundingClientRect().bottom||0)+8;const pos=el&&el.getClientRects().length?scrollY+el.getBoundingClientRect().top-top-Number(b.anchor.offset||0):Number(b.y)||0;window.scrollTo({top:Math.max(0,pos),left:0,behavior:'auto'});
- })))}
-function prepareArticleModule(){if(act()!=='articleReading'||articleCurrentId)return;const ids=Object.keys(bookmarks).reverse(),items=articleItems();const item=ids.map(id=>items.find(x=>String(x.id)===id)).find(Boolean);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter'),b=bookmarks[String(item.id)];if(f&&b?.filter&&[...f.options].some(o=>o.value===b.filter))f.value=b.filter}}
-function beforeArticleRender(item){const id=String(item?.id||'');if(id&&root()?.dataset.amo314Id!==id){const b=bookmarks[id];if(b?.signature===amo314Signature(item)&&!amo314Views.has(id))amo314Views.set(id,b.view);articleShowAllTranslations=!!amo314Views.get(id)?.all}}
-function saveBeforeSelect(id){if(act()!=='articleReading')return;const previous=root()?.dataset.amo314Id;if(previous&&previous!==String(id))capture()}
-function selected(id){if(matchMedia('(max-width:700px)').matches)setList(false);const b=bookmarks[String(id)];if(b&&b.signature===amo314Signature(articleItems().find(x=>String(x.id)===String(id))||{}))restore(b);else requestAnimationFrame(()=>{if(act()==='articleReading'&&root()?.dataset.amo314Id===String(id)){const h=root()?.querySelector('.amo-article-reader-head');if(h){const y=scrollY+h.getBoundingClientRect().top-(document.querySelector('.header')?.getBoundingClientRect().bottom||0)-8;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}}})}
-function beforePage(id){if(act()==='articleReading'&&id!=='articleReading')capture();if(id!=='articleReading')navToken++}
-function beforeFocus(){if(act()!=='articleReading'||route)return;const b=capture();if(!b)return;route={article:b,word:captureWordNavigationState(),history:amoWordNavigationHistory.slice(),wordScroll:Number(pageScrollPositions.words)||0};renderReturn()}
-function renderReturn(){let b=$('amo315ReturnArticle');if(!b){b=button('← 返回当前文章',back,'btn btn-primary');b.id='amo315ReturnArticle';document.body.append(b)}b.hidden=!route||act()!=='words'}
-function restoreWordState(st){if(!st)return;for(const [id,k] of [['wordSearch','search'],['wordFilter','filter'],['wordCategory','category'],['wordSort','sort'],['wordPageSize','pageSize']]){const e=$(id);if(e)e.value=st[k]}currentWordPage=st.page||1}
-function back(){if(!route)return;const r=route;returning=true;closeWordHintPopover();closeWordDetail();if($('wordActionModal')?.classList.contains('show'))closeWordActionModal();closeArticleVocabulary();restoreWordState(r.word);amoWordNavigationHistory.splice(0,amoWordNavigationHistory.length,...r.history);updateWordNavigationBackButton();
- route=null;const item=articleItems().find(x=>String(x.id)===r.article.id);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter');if(f)f.value=r.article.filter;amo314Views.set(r.article.id,r.article.view);articleShowAllTranslations=!!r.article.view.all;}
- const nav=[...document.querySelectorAll('.nav button')].find(b=>String(b.getAttribute('onclick')||'').includes("'articleReading'"));showPage('articleReading',nav||null);pageScrollPositions.words=r.wordScroll;try{saveJSON(KEY_PAGE_SCROLL_POSITIONS,pageScrollPositions)}catch(_){}returning=false;if(item){applyView(r.article);restore(r.article)}else showToast('原文章已不存在，已返回文章列表');renderReturn();
-}
-function applyView(b){const r=root();if(!r||!b||r.dataset.amo314Id!==b.id)return;articleShowAllTranslations=!!b.view.all;r.classList.toggle('amo314-collapsed',!!b.view.collapsed);if($('amo314Focus'))$('amo314Focus').open=!!b.view.focusOpen;if($('amo314ReaderSettings'))$('amo314ReaderSettings').open=!!b.view.settingsOpen;
- const tr=r.querySelector('.amo-article-sentences');tr?.classList.toggle('translations-visible',articleShowAllTranslations);
- for(const row of r.querySelectorAll('.amo-article-sentence')){const z=row.querySelector('.amo-article-zh');if(!z)continue;const show=articleShowAllTranslations||b.view.translations.includes(row.dataset.index);z.hidden=!show;row.classList.toggle('translation-open',show);const bt=row.querySelector('.amo-article-translate-btn');if(bt)bt.textContent=show?'隐藏':'译'}const all=r.querySelector('[onclick="toggleAllArticleTranslations()"]');if(all)all.textContent=articleShowAllTranslations?'隐藏全部翻译':'全部翻译';
- const fold=r.querySelector('[data-amo315-fold]');if(fold){fold.textContent=b.view.collapsed?'展开文章':'折叠文章';fold.setAttribute('aria-expanded',String(!b.view.collapsed))}
-}
-function afterPage(id){renderReturn();if(id==='articleReading'&&!returning){if(route){const r=route;route=null;restoreWordState(r.word);amoWordNavigationHistory.splice(0,amoWordNavigationHistory.length,...r.history);pageScrollPositions.words=r.wordScroll;renderReturn()}const b=bookmarks[String(articleCurrentId||'')],item=articleItems().find(x=>x.id===articleCurrentId);if(b&&item&&b.signature===amo314Signature(item)){applyView(b);restore(b)}}}
-function refreshCurrent(){if(act()!=='articleReading')return;const b=capture(),item=articleItems().find(x=>x.id===articleCurrentId);if(item){renderArticleReader(item);if(b)restore(b)}}
-function speak(vi,ev,b){if(typeof window.playDirectStudySpeech==='function')window.playDirectStudySpeech(ev,'vi',vi,false,b);else if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(vi);u.lang='vi-VN';speechSynthesis.cancel();speechSynthesis.speak(u)}}
-function detail(vi,zh){closeWordHintPopover();detailBookmark=act()==='articleReading'?capture():null;if(openWordDetail(vi))return;detailBookmark=null;openRelatedWord(vi,zh)}
-function afterDetailClose(){const b=detailBookmark;detailBookmark=null;if(b&&act()==='articleReading')restore(b)}
-function addFocusFromHint(vi,zh){const item=articleItems().find(x=>x.id===articleCurrentId);if(!item)return;const list=amo314Read().focus[item.id]||[];if(list.some(x=>M.norm(x.vi)===M.norm(vi)))return showToast('已是本篇重点词汇');if(list.length>=250)return showToast('本篇重点词汇已达250条');
- if(!zh){closeWordHintPopover();const f=$('amo314Focus');if(f){f.open=true;$('amo314FocusVi').value=vi;$('amo314FocusZh').focus();f.scrollIntoView({block:'nearest'})}return}
- if(amo314Change(s=>{s.focus[item.id]=[...(s.focus[item.id]||[]),{vi,zh}]})){changed();closeWordHintPopover();refreshCurrent();showToast('已加入本篇重点词汇')}
-}
-function hint(el){const pop=$('wordHintPopover');if(!pop)return;pop.querySelector('.amo315-hint-actions')?.remove();const reading=!!el.closest('#articleReader');pop.classList.toggle('amo315-article-hint',reading);if(!reading)return;const vi=el.dataset.word||el.textContent||'',entry=contextual(vi),zh=entry?.zh||el.dataset.tip||'';if(entry?.zh)$('wordHintPopoverMeaning').textContent=entry.zh;
- const p=document.createElement('div');p.className='amo315-hint-actions';const snd=button('朗读',(e)=>speak(vi,e,snd));p.append(snd,button('查看词汇详情',()=>detail(vi,zh)),button(getRelationRuntimeCache().wordMap.has(coreVocabularyKey(vi))?'前往词汇界面':'查看 / 加入词库',()=>{closeWordHintPopover();if(!focusVocabularyWord(vi))openRelatedWord(vi,zh)}),button('加入重点词汇',()=>addFocusFromHint(vi,zh)),button('继续阅读',closeWordHintPopover));$('wordHintPopoverMeaning')?.after(p)
-}
-function focusHint(el,vi,zh){el.dataset.word=vi;el.dataset.tip=zh;openWordHintPopover(el)}
-function setList(open){const panel=document.querySelector('#articleReading .amo-article-list-panel'),b=$('amo315ArticleListToggle');if(!panel||!b)return;panel.classList.toggle('amo315-list-collapsed',!open);b.setAttribute('aria-expanded',String(open));$('amo315ListArrow').textContent=open?'▾':'▸'}
-function listSync(item){const id=String(item?.id||'');const title=$('amo315ListTitle');if(title)title.textContent=item?.title||'选择课文';if(lastListId===null){setList(!id||!matchMedia('(max-width:700px)').matches)}else if(!id)setList(true);lastListId=id}
-function dock(root,item){const actions=root.querySelector('.amo-article-actions'),focus=$('amo314Focus'),prefs=$('amo314ReaderSettings');if(!actions||!focus||!prefs)return;focus.classList.add('amo315-docked');prefs.classList.add('amo315-docked');const children=[...actions.children],all=children.find(b=>b.getAttribute('onclick')==='toggleAllArticleTranslations()'),fold=children[0];if(fold)fold.dataset.amo315Fold='1';
- if(all)all.textContent=articleShowAllTranslations?'隐藏全部翻译':'全部翻译';
- const f=button('重点词汇 '+(amo314Read().focus[item.id]||[]).length,()=>{if(root.classList.contains('amo314-collapsed'))fold?.click();focus.open=!focus.open;if(focus.open)prefs.open=false});f.id='amo315FocusToggle';
- const menu=document.createElement('details');menu.className='amo315-menu';const sm=document.createElement('summary');sm.className='btn btn-small';sm.textContent='···';sm.setAttribute('aria-label','文章操作');const panel=document.createElement('div');panel.className='amo315-menu-panel';menu.append(sm,panel);
- panel.append(button('阅读设置',()=>{if(root.classList.contains('amo314-collapsed'))fold?.click();prefs.open=!prefs.open;if(prefs.open)focus.open=false;menu.open=false}));
- for(const b of children)if(b!==all){panel.append(b);b.addEventListener('click',()=>{menu.open=false})}
- if(all)actions.append(all);actions.append(f,menu);
-}
-function focusChanged(root,item){const before=stamp;snapshot(true);if(before!==stamp){window.__amoArticleVocabRevision=Number(window.__amoArticleVocabRevision||0)+1;try{__amoWordHintMatcherCache=null}catch(_){}modalDirty=true}count();const b=$('amo315FocusToggle');if(b)b.textContent='重点词汇 '+(amo314Read().focus[item.id]||[]).length}
-function bulk(details,item,draw){if(details.querySelector('.amo315-focus-batch'))return;const box=document.createElement('div');box.className='amo315-focus-batch';const toggle=button('批量添加',()=>{form.hidden=!form.hidden;toggle.setAttribute('aria-expanded',String(!form.hidden))});toggle.setAttribute('aria-expanded','false');
- const form=document.createElement('div');form.hidden=true;const area=document.createElement('textarea');area.className='input';area.placeholder='每行：越南语 中文释义\n例如：Thức dậy 起床';area.setAttribute('aria-label','批量重点词汇');const status=document.createElement('div');status.setAttribute('role','status');const preview=document.createElement('div');const errors=document.createElement('div');errors.className='amo315-bulk-errors';let candidates=[],unparsed=[];
- const apply=button('确认添加',()=>{const chosen=candidates.filter(x=>x.select.value!=='skip').map(x=>({vi:x.vi,zh:x.input.value.trim(),action:x.select.value}));if(!chosen.length)return text(status,'没有选中的词汇');if(chosen.some(x=>!x.zh||x.zh.length>500))return text(status,'请检查中文释义');try{const old=amo314Read().focus[item.id]||[],next=M.mergeFocus(old,chosen);if(amo314Change(s=>{s.focus[item.id]=next})){changed();draw();text(status,'已处理 '+chosen.length+' 条；当前 '+next.length+' 条');preview.replaceChildren();candidates=[];apply.disabled=true;area.value=unparsed.map(x=>x.text).join('\n');errors.textContent=unparsed.length?'未识别的 '+unparsed.length+' 行已保留，请修正后再次预览。':''}}catch(e){text(status,e.message)}} ,'btn btn-primary btn-small');apply.disabled=true;
- const check=button('预览检查',()=>{const parsed=M.parseBulk(area.value);unparsed=parsed.errors;preview.replaceChildren();candidates=[];apply.disabled=true;errors.textContent=parsed.errors.map(x=>'第 '+x.line+' 行无法识别：'+x.text).join('\n');if(parsed.rows.length>250){text(status,'单次最多250条，请分批');return}const seen=new Map((amo314Read().focus[item.id]||[]).map(w=>[M.norm(w.vi),w.zh]));for(const row of parsed.rows){const key=M.norm(row.vi),prev=seen.get(key),conflict=prev!==undefined&&prev!==row.zh;const wrap=document.createElement('div');wrap.className='amo315-bulk-row';const left=document.createElement('span');left.append(text(document.createElement('strong'),row.vi));const inp=document.createElement('input');inp.className='input';inp.value=row.zh;inp.maxLength=500;inp.setAttribute('aria-label',row.vi+' 中文释义');left.append(inp);if(prev!==undefined)left.append(text(document.createElement('small'),conflict?'已有：'+prev:'重复词条'));const sel=document.createElement('select');sel.className='select';if(prev===undefined){sel.add(new Option('添加','add'));sel.add(new Option('跳过','skip'))}else{sel.add(new Option('保留/跳过','skip'));if(conflict)sel.add(new Option('更新释义','update'))}wrap.append(left,sel);preview.append(wrap);candidates.push({vi:row.vi,input:inp,select:sel});if(prev===undefined)seen.set(key,row.zh)}text(status,'识别 '+parsed.rows.length+' 条；无法识别 '+parsed.errors.length+' 行');apply.disabled=!candidates.length});
- area.addEventListener('input',()=>{apply.disabled=true;candidates=[];preview.replaceChildren();errors.textContent='';text(status,'请重新预览')});
- form.append(area,check,apply,status,errors,preview);box.append(toggle,form);details.append(box)
-}
-function matchesMode(row){if(selectionMode==='focus')return row.focus;if(selectionMode==='current')return row.sources.some(s=>s.articleId===String(articleCurrentId));return true}
-function sourceKey(s){return JSON.stringify([s.kind,M.norm(s.vi),s.articleId,s.zh])}
-function modifySource(source,vi,zh,remove=false){const key=M.norm(source.vi);if(!remove&&(!vi||!zh||vi.length>120||zh.length>500))return showToast('请检查词汇和中文释义');try{
- if(source.kind==='focus'){const list=amo314Read().focus[source.articleId]||[],i=list.findIndex(w=>M.norm(w.vi)===key&&w.zh===source.zh);if(i<0)throw Error('词条已变化，请重试');if(!remove&&list.some((w,j)=>j!==i&&M.norm(w.vi)===M.norm(vi)))throw Error('本篇已有该词');if(!amo314Change(x=>{const a=[...(x.focus[source.articleId]||[])];if(remove)a.splice(i,1);else a[i]={vi,zh};x.focus[source.articleId]=a}))return}
- else if(source.kind==='link'){const list=M.read(),i=list.findIndex(w=>M.norm(w.vi)===key&&w.articleId===source.articleId&&w.zh===source.zh);if(i<0)throw Error('词条已变化，请重试');if(!remove&&list.some((w,j)=>j!==i&&w.articleId===source.articleId&&M.norm(w.vi)===M.norm(vi)))throw Error('该来源已有该词');if(remove)list.splice(i,1);else list[i]={...list[i],vi,zh};M.save(list)}
- else{const list=articleVocabulary(),i=list.findIndex(w=>M.norm(w.vi)===key&&String(w.sourceArticleId)===source.articleId&&w.zh===source.zh);if(i<0)throw Error('词条已变化，请重试');if(!remove&&list.some((w,j)=>j!==i&&M.norm(w.vi)===M.norm(vi)))throw Error('文章词汇已有该词');if(remove)list.splice(i,1);else list[i]={...list[i],vi,zh};saveArticleVocabulary(list)}
- changed();renderVocab(true);showToast(remove?'已移除此来源':'已保存修改')
- }catch(e){showToast(e.message)}
-}
-function formal(vi,zh){if(typeof window.addArticleVocabToFormal==='function'){window.addArticleVocabToFormal({vi,zh});changed();renderVocab(true)}}
-function rowNode(row,formalSet){const elem=document.createElement('div');elem.className='amo-article-vocab-item';const main=document.createElement('div');main.className='amo-article-vocab-main';const vi=text(document.createElement('div'),row.vi);vi.className='amo-article-vocab-vi';if(row.focus){const star=text(document.createElement('span'),' ★');star.className='amo315-star';vi.append(star)}
- const source=row.sources.find(x=>x.articleId===String(articleCurrentId)&&x.kind==='focus')||row.sources.find(x=>x.articleId===String(articleCurrentId))||row.sources[0],zh=text(document.createElement('div'),source.zh);zh.className='amo-article-vocab-zh';
- const src=text(document.createElement('div'),[...new Set(row.sources.map(s=>s.title||'文章词汇'))].slice(0,2).join(' · ')+(row.sources.length>2?' / '+row.sources.length+' 个来源':''));src.className='amo-article-vocab-source';main.append(vi,zh,src);main.setAttribute('role','button');main.tabIndex=0;main.setAttribute('aria-label','查看 '+row.vi+' 详情');const view=()=>{closeArticleVocabulary();detail(row.vi,source.zh)};main.onclick=view;main.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();view()}};const snd=button('♪',e=>speak(row.vi,e,snd),'btn btn-small amo315-icon-btn');snd.setAttribute('aria-label','朗读 '+row.vi);
- const d=document.createElement('details');d.className='amo315-vocab-detail';const summary=text(document.createElement('summary'),'词汇来源');d.append(summary);const more=button('···',()=>{if(!d.open&&!d.dataset.loaded){buildSources();d.dataset.loaded='1'}d.open=!d.open;more.setAttribute('aria-expanded',String(d.open))},'btn btn-small amo315-icon-btn');more.setAttribute('aria-label','查看词汇来源及操作');more.setAttribute('aria-expanded','false');
- function buildSources(){d.append(button('查看详情',()=>{closeArticleVocabulary();detail(row.vi,source.zh)}),button(formalSet.has(M.norm(row.vi))?'已在正式词库':'加入正式词汇',()=>formal(row.vi,source.zh)));
- for(const s of row.sources){const block=document.createElement('div');block.className='amo315-source';const lab=text(document.createElement('span'),(s.kind==='focus'?'★ 重点 · ':'文章词汇 · ')+(s.title||'未指定文章')+'：'+s.zh);block.append(lab);const edit=button('修改',()=>{if(block.querySelector('input'))return;const a=document.createElement('input'),b=document.createElement('input');a.className=b.className='input';a.value=s.vi;b.value=s.zh;a.maxLength=120;b.maxLength=500;a.setAttribute('aria-label','越南语');b.setAttribute('aria-label','中文释义');block.append(a,b,button('保存',()=>modifySource(s,a.value.trim(),b.value.trim())),button('取消',()=>renderVocab()))});block.append(edit,button('移除',()=>{if(confirm('仅移除此来源，不删除其他文章或正式词库，继续？'))modifySource(s,'','',true)},'btn btn-small btn-danger'));d.append(block)}}
- elem.append(main,snd,more,d);return elem
-}
-function railHighlight(letter){for(const b of $('amo315Rail')?.querySelectorAll('button')||[])b.setAttribute('aria-current',String(b.dataset.letter===letter))}
-function renderVocab(keepPosition=false){const list=$('articleVocabList'),rail=$('amo315Rail');if(!list||!rail)return;const oldScroll=keepPosition?list.scrollTop:0;count();const q=M.norm(search),filtered=snapshot().filter(matchesMode).filter(w=>!q||w.key.includes(q)||w.sources.some(s=>M.norm(s.zh).includes(q)||M.norm(s.title).includes(q)));const known=new Set(allWords().map(w=>M.norm(w.vi)));list.replaceChildren();rail.replaceChildren();const groups=new Map();for(const row of filtered){const letter=M.letter(row.vi);if(!groups.has(letter))groups.set(letter,[]);groups.get(letter).push(row)}
- if($('amo315VocabCount'))$('amo315VocabCount').textContent=filtered.length+' 词';
- for(const [letter,rows] of groups){const sec=document.createElement('section');sec.dataset.letter=letter;const h=text(document.createElement('div'),letter+' · '+rows.length);h.className='amo315-group-title';sec.append(h);const body=document.createElement('div');sec.append(body);let n=0;const load=button('显示更多 '+letter,()=>append());function append(){const fragment=document.createDocumentFragment();for(const w of rows.slice(n,n+40))fragment.append(rowNode(w,known));body.append(fragment);n=Math.min(rows.length,n+40);load.hidden=n>=rows.length;load.textContent='显示更多 '+letter+'（剩余 '+(rows.length-n)+'）'}sec.append(load);append();list.append(sec);
- const b=button(letter,()=>jump(letter));b.dataset.letter=letter;b.setAttribute('aria-label','定位 '+letter);rail.append(b)}
- if(!filtered.length)list.append(text(document.createElement('div'),'没有匹配的文章词汇'));list.scrollTop=oldScroll;railHighlight(groups.keys().next().value);lastRenderedCount=filtered.length;
- for(const b of $('articleVocabModal')?.querySelectorAll('[data-amo315-mode]')||[]){const selected=b.dataset.amo315Mode===selectionMode;b.classList.toggle('is-selected',selected);b.setAttribute('aria-pressed',String(selected))}
-}
-function jump(letter){const list=$('articleVocabList'),sec=[...list.querySelectorAll('section[data-letter]')].find(s=>s.dataset.letter===letter);if(!sec)return;list.scrollTop+=sec.getBoundingClientRect().top-list.getBoundingClientRect().top;railHighlight(letter)}
-function vocabInit(modal){const list=$('articleVocabList');if(!list||$('amo315Rail'))return;const head=modal.querySelector('.amo-article-vocab-head');head.querySelector('.amo-setting-hint')?.remove();const cnt=text(document.createElement('small'),'');cnt.id='amo315VocabCount';head.firstElementChild.append(cnt);
- const tools=document.createElement('div');tools.className='amo315-vocab-tools';const input=document.createElement('input');input.className='input';input.placeholder='搜索越南语或中文';input.setAttribute('aria-label','搜索文章词汇');let timer;input.addEventListener('input',()=>{search=input.value;clearTimeout(timer);timer=setTimeout(renderVocab,120)});tools.append(input);for(const [key,label] of [['all','全部词汇'],['focus','重点词汇'],['current','本篇文章']]){const b=button(label,()=>{selectionMode=key;renderVocab()});b.dataset.amo315Mode=key;tools.append(b)}head.after(tools);
- const wrap=document.createElement('div');wrap.className='amo315-vocab-main';const rail=document.createElement('div');rail.id='amo315Rail';rail.setAttribute('aria-label','越南语首字母索引');list.replaceWith(wrap);wrap.append(list,rail);
- let pid=null,last='',raf=0;function slide(e){const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('#amo315Rail button');if(b&&b.dataset.letter!==last){last=b.dataset.letter;jump(last)}}
- rail.addEventListener('pointerdown',e=>{pid=e.pointerId;last='';rail.setPointerCapture(pid);slide(e);e.preventDefault()});rail.addEventListener('pointermove',e=>{if(e.pointerId===pid)slide(e)});for(const type of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(type,e=>{if(e.pointerId===pid){pid=null;last=''}});
- list.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const top=list.getBoundingClientRect().top+10;let cur;for(const s of list.querySelectorAll('section[data-letter]')){if(s.getBoundingClientRect().top<=top)cur=s.dataset.letter;else break}if(cur)railHighlight(cur)})},{passive:true});
-}
-function openVocab(modal){vocabInit(modal);renderVocab();modalDirty=false}
-function closedVocab(){if(modalDirty){modalDirty=false;refreshCurrent()}}
-function clearArticleState(id){delete bookmarks[String(id)];const list=M.read();if(list.some(w=>w.articleId===String(id))){/* manual vocabulary is retained even after its source article is deleted */}changed()}
-window.Amo315=Object.freeze({count,changed,contextual,hintEntries,hasCollected,saveCollected,beforePage,afterPage,beforeFocus,renderReturn,prepareArticleModule,beforeArticleRender,afterDetailClose,saveBeforeSelect,selected,listSync,setList,hint,focusHint,dock,bulk,focusChanged,openVocab,renderVocab,closedVocab,clearArticleState,refreshCurrent,stats:M.stats});
-function init(){count();renderReturn();$('amo315ArticleListToggle')?.addEventListener('click',()=>setList($('amo315ArticleListToggle').getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('articleVocabModal')?.classList.contains('show'))closeArticleVocabulary()});window.addEventListener('pagehide',capture);document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
 
-if(typeof UI_ZH_VI!=='undefined')Object.assign(UI_ZH_VI,{"返回当前文章": "Quay lại bài đọc", "查看词汇详情": "Xem chi tiết từ", "前往词汇界面": "Đến kho từ vựng", "加入重点词汇": "Thêm từ trọng tâm", "继续阅读": "Đọc tiếp", "＋ 新建 / 生成": "＋ Tạo bài", "管理分类": "Quản lý nhóm", "选择课文": "Chọn bài", "全部翻译": "Hiện bản dịch", "全部词汇": "Tất cả từ", "重点词汇": "Từ trọng tâm", "本篇文章": "Bài hiện tại", "批量添加": "Thêm hàng loạt", "预览检查": "Xem trước", "确认添加": "Xác nhận thêm", "查看更早的更新记录": "Xem lịch sử cũ", "词性与分类联合检查（预览）": "Kiểm tra từ loại và nhóm (xem trước)"});
-</script>
+<style id="amo-v316-fix-style">
+#articleReading .amo315-menu-panel{max-width:calc(100vw - 28px);width:max-content;min-width:165px;z-index:60;background:var(--popup-surface,var(--solid-surface,var(--card)))}
+#articleReading .amo-article-category-bar .amo315-menu-panel{width:min(248px,calc(100vw - 28px));min-width:0}
+#articleReading .amo-article-category-bar #articleNewCategory{flex:0 0 auto!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:42px!important;max-height:52px!important;padding:8px 10px!important}
+#articleReading .amo315-menu-panel>.btn{flex:0 0 auto!important;min-height:40px}
+#articleReading .amo315-menu[open]{z-index:60}
+#articleReading .amo316-list-note{padding:10px 12px;color:var(--muted);line-height:1.5;font-size:13px;overflow-wrap:anywhere}
+#articleReading .amo316-list-note .btn{margin-top:6px}
+#articleReading .amo316-list-note .btn+ .btn{margin-left:6px}
+</style>
+<script id="amo-v316-translations">if(typeof UI_ZH_VI!=='undefined')Object.assign(UI_ZH_VI,{'查看全部文章':'Xem tất cả bài đọc','重新检查':'Kiểm tra lại','该分类没有文章':'Nhóm này chưa có bài đọc'});</script>
 </body>
 </html>
