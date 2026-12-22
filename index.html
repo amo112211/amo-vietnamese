@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.6</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.7</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -6117,7 +6117,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.6">V31.6</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.7">V31.7</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -6241,7 +6241,7 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
       </div>
       <button type="button" class="amo-reset-fonts" id="amo194ResetDetail">↺ 恢复词汇详情推荐设置</button>
     </details>
-    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.6</strong></div>
+    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.7</strong></div>
 </section>
 </div>
 
@@ -6950,7 +6950,7 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 </div>
 <div class="card backup-card amo-update-history-card">
   <h3>🕘 历史更新记录</h3>
-  <p>当前版本：<strong data-amo-release-version>V31.6</strong></p>
+  <p>当前版本：<strong data-amo-release-version>V31.7</strong></p>
   <p>查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。</p>
   <button type="button" class="btn" onclick="openAmoUpdateHistory()">查看历史更新记录</button>
 </div>
@@ -7047,12 +7047,12 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
  */
 /* V31.183 fixed taxonomy; migration is explicit. */
 const AmoCategories182=(()=>{
- const names=Object.freeze(['日常生活','家庭','工作','社交','城市相关','餐饮','购物','交通旅行','健康','教育学习','自然环境','情感心理','动作行为','性质状态','时间数量','金融经济','科技网络','日常口语','通用词汇','动物','水果','家居用品','服饰穿戴','工具设备','语法功能词','运动健身','文化娱乐','法律政务','建筑房产','植物蔬菜']);
+ const names=Object.freeze(['日常生活','家庭','工作','社交','城市相关','餐饮','购物','交通旅行','健康','教育学习','自然环境','情感心理','动作行为','性质状态','时间数量','金融经济','科技网络','日常口语','通用词汇','动物','植物果蔬','家居用品','服饰穿戴','工具设备','语法功能词','运动健身','文化娱乐','法律政务','建筑房产','社会民生']);
  const set=new Set(names), activeKey='amo_cat182_active',draftKey='amo_cat182_draft',undoKey='amo_cat182_undo';
  const aliases=[
- ['语法功能词',/^(语法功能词|语法|代词|介词|连词|助词|语气词|疑问词|副词|助动词)/],['运动健身',/^(运动健身|运动|体育|健身)/],['文化娱乐',/^(文化娱乐|娱乐|文化|音乐|电影|节日|艺术)/],['法律政务',/^(法律政务|法律|政务|证件|行政手续)/],['建筑房产',/^(建筑房产|房地产|房产|建筑|施工|工程)/],['植物蔬菜',/^(植物蔬菜|植物|蔬菜|花卉)/],
+ ['语法功能词',/^(语法功能词|语法|代词|介词|连词|助词|语气词|疑问词|副词|助动词)/],['运动健身',/^(运动健身|运动|体育|健身)/],['文化娱乐',/^(文化娱乐|娱乐|文化|音乐|电影|节日|艺术)/],['法律政务',/^(法律政务|法律|政务|证件|行政手续)/],['建筑房产',/^(建筑房产|房地产|房产|建筑|施工|工程)/],['植物果蔬',/^(植物果蔬|植物蔬菜|植物|蔬菜|花卉|水果|果品)/],['社会民生',/^(社会民生|民生|社会福利|社会保障|人口|慈善|社会问题)/],
  ['家居用品',/^(家居用品|家具|家电|家用电器|厨具|日用品)/],['服饰穿戴',/^(服饰|衣物|服装|鞋帽|穿搭|饰品)/],['工具设备',/^(工具|设备|机械|五金)/],
- ['动物',/^(动物|鸟类|宠物|昆虫|野生动物|家畜)/], ['水果',/^(水果|果品)/], ['城市相关',/^(城市相关|市政|公共服务|城市建设|城市管理|行政|政府|治安)/],
+ ['动物',/^(动物|鸟类|宠物|昆虫|野生动物|家畜)/], ['城市相关',/^(城市相关|市政|公共服务|城市建设|城市管理|行政|政府|治安)/],
  ['日常口语',/^(日常口语|常用口语|口语|口头禅|口语表达|应答|回答|感叹)/],
  ['情感心理',/^(情感|情绪|心理|心情|恋爱|性格|感情)/],
  ['动作行为',/^(动作|行为|常用动词|基本动作)/],
@@ -7082,7 +7082,7 @@ const AmoCategories182=(()=>{
  function objectCategory(w={}){const vi=String(w.vi||'').normalize('NFC').trim().toLowerCase();const senses=String(w.zh||'').trim().split(/[，,、/；;]+/).map(t=>t.trim()).filter(Boolean);const hits=new Set(senses.map(z=>objectZh.find(x=>x[1].test(z))?.[0]).filter(Boolean));if(hits.size===1&&senses.every(z=>objectZh.some(x=>x[0]===[...hits][0]&&x[1].test(z))))return [...hits][0];if(senses.length&&hits.size===1&&objectExact.get(vi)===[...hits][0])return [...hits][0];if(!senses.length)return objectExact.get(vi)||'';return '';}
  const semantic=[
  ['动物',/动物|宠物|小狗|狗$|猫$|老虎|狮子|大象|猴子|兔子|熊猫|蝴蝶|蚊子|蜜蜂|老鼠|野生动物|động vật|con chó|con mèo|con voi|con hổ|con khỉ/i],
- ['水果',/水果|苹果|香蕉|芒果|榴莲|荔枝|龙眼|西瓜|菠萝|火龙果|山竹|椰子|葡萄|草莓|橙子|柚子|木瓜|百香果|trái cây|hoa quả|dưa hấu|sầu riêng|thanh long|măng cụt/i],
+ ['植物果蔬',/水果|苹果|香蕉|芒果|榴莲|荔枝|龙眼|西瓜|菠萝|火龙果|山竹|椰子|葡萄|草莓|橙子|柚子|木瓜|百香果|trái cây|hoa quả|dưa hấu|sầu riêng|thanh long|măng cụt/i],
  ['城市相关',/市政|公共服务|城市建设|城市管理|城市规划|市政府|供水|排水|污水处理|垃圾处理|户籍|行政手续|quy hoạch đô thị|dịch vụ công|ủy ban nhân dân|cấp nước|thoát nước/i],
  ['金融经济',/银行|贷款|利率|存款|投资|股票|证券|货币|汇率|资金|基金|利润|债务|保险|税收|经济|ngân hàng|đầu tư|lãi suất|chứng khoán|tỷ giá|khoản vay/i],
  ['科技网络',/手机|电脑|计算机|软件|网络|电子邮件|密码|屏幕|充电|下载|上传|人工智能|互联网|điện thoại|máy tính|phần mềm|mật khẩu|mạng internet/i],
@@ -7093,7 +7093,7 @@ const AmoCategories182=(()=>{
 const clean=v=>String(v??'').trim().normalize('NFC');
  const exactGroups={
  '动物':'chó|mèo|voi|hổ|sư tử|khỉ|thỏ|gấu|gấu trúc|chuột|chim|bướm|ong|muỗi|rắn|cá sấu|hươu|ngựa|bò|dê|cừu|lợn|heo|gà|vịt|động vật',
- '水果':'trái cây|hoa quả|táo|chuối|xoài|cam|quýt|bưởi|nho|dưa hấu|dâu tây|dứa|thơm|sầu riêng|mít|đu đủ|nhãn|vải|chôm chôm|thanh long|măng cụt|ổi|dừa|chanh dây',
+ '植物果蔬':'trái cây|hoa quả|táo|chuối|xoài|cam|quýt|bưởi|nho|dưa hấu|dâu tây|dứa|thơm|sầu riêng|mít|đu đủ|nhãn|vải|chôm chôm|thanh long|măng cụt|ổi|dừa|chanh dây',
  '城市相关':'quy hoạch đô thị|dịch vụ công|cấp nước|thoát nước|xử lý rác thải|ủy ban nhân dân|hộ khẩu|thủ tục hành chính',
  '日常口语':'vậy à|thế hả|thôi nào|có gì đâu|sao vậy|tùy anh|tùy em|không sao đâu|không sao|đúng rồi|biết rồi|được rồi|trời ơi|ôi trời ơi|khoan đã|từ từ|vâng|dạ|ờ|ừ|thật à|thật không|cố lên|không có gì|đừng lo|yên tâm|cũng được|sao cũng được|được chứ|nhanh lên|chờ một chút',
  '通用词汇':'tôi|mình|bạn|chúng tôi|chúng ta|họ|nó|anh ấy|cô ấy|không|có|có thể|đang|sẽ|đã|rồi|chưa|vừa|lại|cũng|rất|quá|hơi|và|hoặc|nhưng|vì|bởi vì|nếu|thì|để|của|với|cho|ở|tại|gì|ai|đây|đó|này|tại sao|như thế nào',
@@ -7103,26 +7103,31 @@ const clean=v=>String(v??'').trim().normalize('NFC');
  '时间数量':'một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|sáng|trưa|chiều|tối|đêm|mấy giờ|bao nhiêu|khi nào|hôm nay|ngày mai|hôm qua|bây giờ|luôn luôn',
  '餐饮':'ăn|uống|cơm|nước|đói|no|ngon|món ăn', '日常生活':'ngủ|tắm|thức dậy|nhà|phòng|cửa|bàn|ghế', '购物':'mua|bán|giá|đắt|rẻ','金融经济':'tiền|ngân hàng|đầu tư|lãi suất|thu nhập','社交':'xin chào|cảm ơn|xin lỗi|tạm biệt'};
  const exact=new Map(Object.entries(exactGroups).flatMap(([c,vs])=>vs.split('|').map(v=>[v,c])));
- function byName(v){v=clean(v);if(v==='城市')return '城市相关';if(set.has(v))return v;if(!v||/^(待整理|待确认|未分类|无分类|其他|其它|综合|我的词)/.test(v))return '';return aliases.find(x=>x[1].test(v))?.[0]||'';}
+ function legacyName(v){v=clean(v);return v==='水果'||v==='植物蔬菜'?'植物果蔬':v==='城市'?'城市相关':v;}
+ function byName(v){v=legacyName(v);if(v==='城市')return '城市相关';if(set.has(v))return v;if(!v||/^(待整理|待确认|未分类|无分类|其他|其它|综合|我的词)/.test(v))return '';return aliases.find(x=>x[1].test(v))?.[0]||'';}
  const specific314=[
  ['语法功能词',/^(vì|bởi vì|nếu|nhưng|hoặc|và|tuy nhiên|mặc dù|tuy|để|của|với|đã|đang|sẽ|chưa|cũng|rất|tôi|chúng tôi|chúng ta|họ|ai|gì)$/u,/^(因为|由于|如果|但是|然而|或者|和|尽管|虽然|为了|的|与|已经|正在|将要|尚未|也|很|我|我们|他们|谁|什么)$/],
  ['运动健身',/^(tập gym|phòng gym|máy tập gym|bóng đá|bóng rổ|bơi lội|cầu lông|tập thể dục|thể thao|chạy bộ)$/u,/健身|足球|篮球|游泳|羽毛球|体育|跑步/],
  ['文化娱乐',/^(âm nhạc|lễ hội|điện ảnh|rạp chiếu phim|nghệ thuật|ca sĩ|hòa nhạc|phim ảnh)$/u,/音乐|节日|电影|艺术|歌手|演唱会/],
  ['法律政务',/^(pháp luật|hộ chiếu|luật sư|tòa án|thủ tục hành chính|giấy phép|quốc tịch)$/u,/法律|护照|律师|法院|行政手续|许可证|国籍/],
  ['建筑房产',/^(căn hộ|bất động sản|xây dựng|công trình|chung cư|nhà thầu|mặt bằng|kiến trúc)$/u,/公寓|房地产|建筑|施工|工程|承包商|建筑设计/],
- ['植物蔬菜',/^(rau cải|hoa hồng|cây cối|cây xanh|rau xanh|cà rốt|bắp cải|hoa sen|thực vật)$/u,/青菜|玫瑰|植物|树木|蔬菜|胡萝卜|卷心菜|莲花/]
+
  ];
- function strict314(w,vi,zh){const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);const hits=specific314.filter(x=>x[1].test(vi)&&senses.length&&senses.every(z=>x[2].test(z)));if(hits.length===1)return {category:hits[0][0],uncertain:false};if(specific314.some(x=>x[1].test(vi)))return {category:hits[0]?.[0]||byName(w.category||w.old)||'通用词汇',uncertain:true};const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|语气词|助动词|疑问词)$/.test(pos)&&vi.split(/\s+/).length<=3&&senses.length)return {category:'语法功能词',uncertain:true};return null;}
- function semanticOnly(w={}){const vi=clean(w.vi).toLowerCase().replace(/[?!。！？,.…]+$/,'').trim(), zh=clean(w.zh);const strict=strict314(w,vi,zh);if(strict)return strict;const obj=objectCategory(w);if(obj)return {category:obj,uncertain:false};if(exact.has(vi))return {category:exact.get(vi),uncertain:!!zh&&(zh.split(/[，,、/；;]+/).filter(Boolean).length>1||!semantic.some(x=>x[0]===exact.get(vi)&&x[1].test(zh)))};if(/^(?:tùy (?:anh|em|bạn)|sao (?:vậy|thế)|thật (?:à|hả|không)|không sao(?: đâu)?|được rồi|thôi nào)[?!]?$/.test(vi))return {category:'日常口语',uncertain:false};const hits=[...new Map(semantic.filter(x=>x[1].test(zh+' '+vi)).map(x=>[x[0],x])).values()];const specific=hits.filter(x=>['动物','水果','城市相关'].includes(x[0]));if(specific.length===1&&vi.split(/\s+/).length<=4)return {category:specific[0][0],uncertain:true};if(hits.length===1)return {category:hits[0][0],uncertain:true};if(!hits.length){const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|副词|语气词|助动词|疑问词)$/.test(pos))return {category:'通用词汇',uncertain:false};if(/^(数词|量词)$/.test(pos))return {category:'时间数量',uncertain:false};}return {category:hits[0]?.[0]||'通用词汇',uncertain:true};}
+ const strict317Pairs=new Map([
+ ...Object.entries({'dân số':'人口','dư luận':'舆论|社会舆论','cộng đồng':'社区|共同体|社群','an sinh xã hội':'社会保障','phúc lợi':'福利|社会福利','phúc lợi xã hội':'社会福利','từ thiện':'慈善|公益','bình đẳng':'平等','nghèo đói':'贫穷|贫困','hộ nghèo':'贫困户','bất bình đẳng':'不平等','già hóa dân số':'人口老龄化','người vô gia cư':'无家可归者','trợ cấp xã hội':'社会补助','dân cư':'居民|居住人口'}).map(([vi,zh])=>[vi,['社会民生',zh.split('|')]]),
+ ...Object.entries({'trái cây':'水果','hoa quả':'水果','táo':'苹果','chuối':'香蕉','xoài':'芒果','cam':'橙子|橙','quýt':'橘子|橘|柑橘','bưởi':'柚子','nho':'葡萄','dưa hấu':'西瓜','dâu tây':'草莓','dứa':'菠萝|凤梨','thơm':'菠萝|凤梨','sầu riêng':'榴莲','mít':'菠萝蜜','đu đủ':'木瓜','nhãn':'龙眼','vải':'荔枝','chôm chôm':'红毛丹','thanh long':'火龙果','măng cụt':'山竹','ổi':'番石榴|芭乐','dừa':'椰子','chanh dây':'百香果','rau củ':'蔬菜','hạt giống':'种子','rau muống':'空心菜','khoai tây':'土豆|马铃薯','cà chua':'番茄|西红柿','dưa chuột':'黄瓜','cà tím':'茄子','hành tây':'洋葱','tỏi':'大蒜','ớt':'辣椒','rau cải':'青菜|芥菜','hoa hồng':'玫瑰|玫瑰花','cây cối':'树木|植物','cây xanh':'绿植|绿色植物|树木','rau xanh':'蔬菜|青菜','cà rốt':'胡萝卜','bắp cải':'卷心菜|包菜','hoa sen':'莲花|荷花','thực vật':'植物'}).map(([vi,zh])=>[vi,['植物果蔬',zh.split('|')]])
+ ]);
+ function strict314(w,vi,zh){const pair=strict317Pairs.get(vi);if(pair){const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);if(senses.length&&senses.every(z=>pair[1].includes(z)))return {category:pair[0],uncertain:false};return {category:byName(w.category||w.old)||'通用词汇',uncertain:true};}const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);const hits=specific314.filter(x=>x[1].test(vi)&&senses.length&&senses.every(z=>x[2].test(z)));if(hits.length===1)return {category:hits[0][0],uncertain:false};if(specific314.some(x=>x[1].test(vi)))return {category:hits[0]?.[0]||byName(w.category||w.old)||'通用词汇',uncertain:true};const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|语气词|助动词|疑问词)$/.test(pos)&&vi.split(/\s+/).length<=3&&senses.length)return {category:'语法功能词',uncertain:true};return null;}
+ function semanticOnly(w={}){const vi=clean(w.vi).toLowerCase().replace(/[?!。！？,.…]+$/,'').trim(), zh=clean(w.zh);const strict=strict314(w,vi,zh);if(strict)return strict;const obj=objectCategory(w);if(obj)return {category:obj,uncertain:false};if(exact.has(vi))return {category:exact.get(vi),uncertain:!!zh&&(zh.split(/[，,、/；;]+/).filter(Boolean).length>1||!semantic.some(x=>x[0]===exact.get(vi)&&x[1].test(zh)))};if(/^(?:tùy (?:anh|em|bạn)|sao (?:vậy|thế)|thật (?:à|hả|không)|không sao(?: đâu)?|được rồi|thôi nào)[?!]?$/.test(vi))return {category:'日常口语',uncertain:false};const hits=[...new Map(semantic.filter(x=>x[1].test(zh+' '+vi)).map(x=>[x[0],x])).values()];const specific=hits.filter(x=>['动物','植物果蔬','城市相关'].includes(x[0]));if(specific.length===1&&vi.split(/\s+/).length<=4)return {category:specific[0][0],uncertain:true};if(hits.length===1)return {category:hits[0][0],uncertain:true};if(!hits.length){const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|副词|语气词|助动词|疑问词)$/.test(pos))return {category:'通用词汇',uncertain:false};if(/^(数词|量词)$/.test(pos))return {category:'时间数量',uncertain:false};}return {category:hits[0]?.[0]||'通用词汇',uncertain:true};}
  function decide(w={},name=w.category){const direct=byName(name);if(direct)return {category:direct,uncertain:false};return semanticOnly(w);}
  function refine(w={},name=w.category){const sem=semanticOnly(w),direct=byName(name);if(!sem.uncertain)return sem;return {category:direct&&direct!=='通用词汇'?direct:sem.category||direct||'通用词汇',uncertain:true};}
  function fixed(name,w={}){return decide(w,name).category;}
  function active(){try{return localStorage.getItem(activeKey)==='true'}catch(_){return false}}
- return {names,set,byName,decide,refine,fixed,active,activeKey,draftKey,undoKey,objectCategory};
+ return {names,set,byName,legacyName,decide,refine,fixed,active,activeKey,draftKey,undoKey,objectCategory};
 })();
 
 const AMO183_ICON_PATHS=["M3 10 12 3l9 7v11h-6v-7H9v7H3z", "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M16 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4", "M3 7h18v14H3z M9 7V3h6v4 M3 12h18", "M3 4h18v13H9l-6 4z M7 9h10 M7 13h6", "M3 21V3h12v18 M15 9h6v12 M1 21h22 M7 7h4 M7 11h4 M7 15h4", "M4 3v8a3 3 0 0 0 6 0V3 M7 3v18 M16 3v18 M16 3c4 3 4 8 0 10", "M3 7h18l-1 14H4z M8 7V5a4 4 0 0 1 8 0v2", "M22 2 2 9l8 4 4 9z M10 13 22 2", "M3 12h4l3-7 4 14 3-7h4", "M2 9l10-5 10 5-10 5z M6 11v6l6 3 6-3v-6", "M12 2 4 12h4l-5 6h18l-5-6h4z M12 18v4", "M12 21 3 12a5 5 0 0 1 9-6 5 5 0 0 1 9 6z", "M4 18 12 10l4 4 5-9 M15 5h6v6", "M3 3h8v8H3z M16 3l5 8h-10z M7 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M16 16h5v5h-5z", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2", "M2 8l10-5 10 5z M4 10v8 M10 10v8 M14 10v8 M20 10v8 M2 21h20", "M5 5h14v14H5z M9 9h6v6H9z M9 1v4 M15 1v4 M9 19v4 M15 19v4 M1 9h4 M1 15h4 M19 9h4 M19 15h4", "M3 3h18v14H9l-6 4z M7 10h1 M12 10h1 M17 10h1", "M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15", "M7 11a2 3 0 1 0 0-6 2 3 0 0 0 0 6 M12 8a2 3 0 1 0 0-6 2 3 0 0 0 0 6 M17 11a2 3 0 1 0 0-6 2 3 0 0 0 0 6 M4 16c0-3 4-5 8-5s8 2 8 5c0 5-5 5-8 3-3 2-8 2-8-3z", "M12 7c-6-6-12 0-9 8 2 7 5 8 9 5 4 3 7 2 9-5 3-8-3-14-9-8z M12 7c0-4 3-5 6-5 M12 7V3", "M4 12V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5 M4 12a2 2 0 0 0-2 2v5h20v-5a2 2 0 0 0-4 0v1H6v-1a2 2 0 0 0-2-2 M5 19v2 M19 19v2", "M8 3 3 6l2 5 4-2v12h10V9l3 2 2-5-5-3 M8 3q4 6 8 0", "M14 6a6 6 0 0 0-7 8l-5 5 3 3 6-6a6 6 0 0 0 8-7l-4 4-4-4z"];
-function amo183Icon(c){const i=AmoCategories182.names.indexOf(c);if(i<0)return '';return `<svg class="amo183-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${(AMO183_ICON_PATHS[i]||["M5 4h14v16H5z M8 8h8 M8 12h8","M4 9v6 M20 9v6 M4 12h16 M8 7v10 M16 7v10","M9 18V5l11-2v13 M9 18a3 3 0 1 1-6 0 M20 16a3 3 0 1 1-6 0","M12 3v18 M4 7h16 M4 7l-3 6h6z M20 7l-3 6h6z","M3 21V5h12v16 M15 10h6v11 M7 9h4 M7 13h4","M12 21v-9 M12 16C2 15 2 4 4 4c6 0 8 8 8 8 0-6 4-9 8-9 0 8-4 12-8 13"][i-24]||"M4 4h16v16H4z")}"/></svg>`;}
+function amo183Icon(c){if(c==='社会民生')return '<svg class="amo183-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20 3 11a5 5 0 0 1 9-4 5 5 0 0 1 9 4z M5 12h4l2-3 2 6 2-3h4"/></svg>';const i=AmoCategories182.names.indexOf(c);if(i<0)return '';return `<svg class="amo183-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${(AMO183_ICON_PATHS[i]||["M5 4h14v16H5z M8 8h8 M8 12h8","M4 9v6 M20 9v6 M4 12h16 M8 7v10 M16 7v10","M9 18V5l11-2v13 M9 18a3 3 0 1 1-6 0 M20 16a3 3 0 1 1-6 0","M12 3v18 M4 7h16 M4 7l-3 6h6z M20 7l-3 6h6z","M3 21V5h12v16 M15 10h6v11 M7 9h4 M7 13h4","M12 21v-9 M12 16C2 15 2 4 4 4c6 0 8 8 8 8 0-6 4-9 8-9 0 8-4 12-8 13"][i-24]||"M4 4h16v16H4z")}"/></svg>`;}
 const AmoCore = (() => {
     const malformed = new Map();
     const storage = {
@@ -8509,7 +8514,7 @@ function syncSentenceWordHintSettingUI(){
 <script>
 /* V30 单文件兼容拆分。依赖顺序见 index.html；勿单独加载。 */
 function sentenceKey(s){ return normalize(s && s.vi ? s.vi : s); }
-function sentenceCategoryOf(s){ const c=sentenceCategoryMap[sentenceKey(s)] || s.category || "";return c==="城市"?"城市相关":typeof AmoCategories182!=="undefined"&&AmoCategories182.active()?AmoCategories182.fixed(c,s):c; }
+function sentenceCategoryOf(s){ const c=sentenceCategoryMap[sentenceKey(s)] || s.category || "";return AmoCategories182.active()?AmoCategories182.fixed(c,s):AmoCategories182.legacyName(c); }
 function activePracticeSentences(){
     const remembered = new Set(rememberedSentences.map(normalize));
     return allSentences().filter(s => !remembered.has(sentenceKey(s)));
@@ -8532,7 +8537,7 @@ function getSentenceReadingCategories(){
     if(typeof AmoCategories182!=="undefined"&&AmoCategories182.active())return [...AmoCategories182.names];
     const names = new Map();
     const add = value => {
-        const name=String(value||"").trim().replace(/^城市$/, "城市相关");
+        const name=AmoCategories182.legacyName(value);
         if(name && !names.has(normalize(name))) names.set(normalize(name),name);
     };
     AmoCategories182.names.forEach(add);
@@ -8656,14 +8661,14 @@ function renderSentenceCategoryControls(){
     ];
     configs.forEach(([id,label])=>{
         const el=document.getElementById(id); if(!el) return;
-        const old=el.value;
-        el.innerHTML=`<option value="">${label}</option>`+(AmoCategories182.active()?AmoCategories182.names:[...new Set([...AmoCategories182.names,...sentenceCategories].map(c=>c==="城市"?"城市相关":c))]).map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-        if(AmoCategories182.set.has(old)||sentenceCategories.includes(old)) el.value=old;
+        const old=AmoCategories182.legacyName(el.value);
+        el.innerHTML=`<option value="">${label}</option>`+(AmoCategories182.active()?AmoCategories182.names:[...new Set([...AmoCategories182.names,...sentenceCategories].map(AmoCategories182.legacyName))]).map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+        if([...el.options].some(o=>o.value===old)) el.value=old;
     });
     const practice=document.getElementById("sentenceReadingCategory");
     if(practice){
         const options=getSentenceReadingCategories();
-        const previous=practice.value || settings.sentenceReadingCategory || "";
+        const previous=AmoCategories182.legacyName(practice.value || settings.sentenceReadingCategory || "");
         practice.replaceChildren();
         const option=(value,label)=>{
             const el=document.createElement("option");
@@ -8835,7 +8840,7 @@ function allWords(){
             w.pos = wordPosMap[k];
         }
     }
-    for(const w of map.values()){if(w.category==='城市')w.category='城市相关';if(AmoCategories182.active())w.category=AmoCategories182.fixed(w.category,w);}
+    for(const w of map.values()){w.category=AmoCategories182.legacyName(w.category);if(AmoCategories182.active())w.category=AmoCategories182.fixed(w.category,w);}
     return sortRecentlyAdded(Array.from(map.values()),customWords);
 }
 /* ====================== V31.7 相关词：存储一次、查询双向 ====================== */
@@ -10390,7 +10395,7 @@ function getAllCategories(){
         if(c && (!deleted.has(c) || active.has(c))) set.add(c);
     });
     const hidden=new Set(loadJSON('amo_v31175_hidden_word_categories',[]));
-    return [...new Set(Array.from(set).filter(c=>active.has(c)||!hidden.has(c)).map(c=>c==="城市"?"城市相关":c))];
+    return [...new Set(Array.from(set).filter(c=>active.has(c)||!hidden.has(c)).map(AmoCategories182.legacyName))];
 }
 /* V31.116：场景/分类内容未变时复用原节点，避免进入批量增加时重建隐藏页和分类管理区。 */
 const categoryRenderedMarkup=new WeakMap();
@@ -10404,7 +10409,7 @@ function renderCategoryControls(){
     const wordSel = document.getElementById("wordCategory");
     const quizSel = document.getElementById("quizCategory");
     const batchSel = document.getElementById("batchWordCategory");
-    const wv = wordSel.value, qv = quizSel.value, bv = batchSel.value || "我的词";
+    const wv = AmoCategories182.legacyName(wordSel.value), qv = AmoCategories182.legacyName(quizSel.value), bv = AmoCategories182.legacyName(batchSel.value || "我的词");
     const opts = '<option value="">全部分类</option><option value="__pending_category__">待确认分类</option>' + cats.filter(c=>c!=='待确认分类').map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
     renderCategoryMarkup(wordSel,opts);
     renderCategoryMarkup(quizSel,'<option value="">全部分类</option>'+
@@ -10536,7 +10541,7 @@ const AmoSceneCategory=(()=>{
     return {vi:String(word?.vi||'').trim().toLocaleLowerCase('vi-VN'),zh:String(word?.zh||'').trim(),extra:(examples+' '+collocations+' '+related).trim().toLocaleLowerCase('vi-VN')};
   }
   function detect(word){
-    const manual=window.Amo188Class?.learned(word);if(manual&&!word.category)return {category:manual,confidence:1,scores:[]};
+    const manual=window.Amo188Class?.learned(word);if(manual&&!word.category)return {category:AmoCategories182.legacyName(manual),confidence:1,scores:[]};
     const quick=AmoCategories182.refine(word);if(!quick.uncertain)return {category:quick.category,confidence:.98,scores:[]};
     const {vi,zh,extra}=textContext(word);if(!vi&&!zh)return {category:'通用词汇',confidence:0,scores:[]};
     const scores=new Map();const add=(cat,n)=>{cat=AmoCategories182.fixed(cat);scores.set(cat,Math.max(scores.get(cat)||0,n));};
@@ -10549,6 +10554,7 @@ const AmoSceneCategory=(()=>{
     const ranked=[...scores.entries()].sort((a,b)=>b[1]-a[1]);
     if(!ranked.length){const legacy=fallbackLegacy[current];return legacy?{category:AmoCategories182.fixed(legacy),confidence:.58,scores:[[AmoCategories182.fixed(legacy),5]]}:{category:PENDING,confidence:.22,scores:[]};}
     const top=ranked[0],second=ranked[1];
+    if(['植物果蔬','社会民生'].includes(top[0])&&quick.uncertain)return {category:AmoCategories182.byName(word?.category)||PENDING,confidence:.48,scores:ranked.slice(0,3)};
     if(top[1]<7)return {category:PENDING,confidence:.32,scores:ranked.slice(0,3)};
     const margin=second?top[1]-second[1]:top[1];
     if(second&&margin<=2&&top[1]<15)return {category:PENDING,confidence:.48,scores:ranked.slice(0,3)};
@@ -14139,7 +14145,9 @@ function persistBackupRestore(next,options={}){
     if(next.amoV174){writes.push(["amo_v31174_category_groups",next.amoV174.groups||{}],["amo_v31174_category_selection",next.amoV174.selection||{}],["amo_v31174_ai_history",next.amoV174.history||{}]);if(next.amoV174.rootHistory&&typeof next.amoV174.rootHistory==='object'&&!Array.isArray(next.amoV174.rootHistory))writes.push(["amo_ai_root_generation_history_v31173",next.amoV174.rootHistory]);if(next.amoV174.sentenceHistory&&typeof next.amoV174.sentenceHistory==='object'&&!Array.isArray(next.amoV174.sentenceHistory))writes.push(["amo_v31175_sentence_history",next.amoV174.sentenceHistory]);if(next.amoV174.undo&&typeof next.amoV174.undo==='object'&&!Array.isArray(next.amoV174.undo))writes.push(["amo_v31175_category_undo",next.amoV174.undo]);if(Array.isArray(next.amoV174.hiddenWordCategories))writes.push(["amo_v31175_hidden_word_categories",next.amoV174.hiddenWordCategories]);}
     // 保留原始 V30 键名与空答题会话时删除 key 的行为。
     const readingKeys=new Set(["amo_reading_vocab_v1","amo_reading_articles_v1","amo_reading_categories_v1","amo_reading_progress_v1","amo_v314_reading","amo_v315_article_links"]);
-    AmoCore.storage.commit(options.preserveReading?writes.filter(([key])=>!readingKeys.has(key)):writes);
+    const selectedWrites=options.preserveReading?writes.filter(([key])=>!readingKeys.has(key)):writes;
+    for(const [key] of selectedWrites){if(!readingKeys.has(key))continue;const raw=localStorage.getItem(key);if(raw===null)continue;try{const value=JSON.parse(raw),arr=['amo_reading_vocab_v1','amo_reading_articles_v1','amo_reading_categories_v1','amo_v315_article_links'].includes(key);if(arr?!Array.isArray(value):(!value||typeof value!=='object'||Array.isArray(value)))throw Error('类型不匹配')}catch(e){throw Error('阅读数据 '+key+' 读取异常，已阻止覆盖；请先导出原始存储备份。')}}
+    AmoCore.storage.commit(selectedWrites);
     customWords=next.customWords;customSentences=next.customSentences;
     favorites=next.favorites;progress=next.progress;wrongWords=next.wrongWords;
     examples=next.examples;coreRememberedWords=dedupeWordKeys(next.coreRememberedWords);remembered=next.remembered;
@@ -14300,7 +14308,7 @@ function clearAllData(){
     localStorage.removeItem(KEY_EXAMPLES);
     localStorage.removeItem("amo_reading_vocab_v1");
     localStorage.removeItem("amo_v314_reading");
-    localStorage.removeItem("amo_v315_article_links");try{sessionStorage.removeItem("amo_v315_reading_session")}catch(_){}
+    localStorage.removeItem("amo_v315_article_links");localStorage.removeItem("amo_v317_reading_bookmarks");try{sessionStorage.removeItem("amo_v315_reading_session")}catch(_){}
     localStorage.removeItem("amo_custom_grammar_v1");
     localStorage.removeItem("amo_han_viet_v1");
     localStorage.removeItem(KEY_REMEMBERED);
@@ -15781,7 +15789,7 @@ const AmoTextIO=(()=>{
 
 
 <script id="amo-v3118-pos-version">
-window.AMO_BUILD_VERSION="V31.6";
+window.AMO_BUILD_VERSION="V31.7";
 </script>
 
 <script id="amo-v3126-enhancements">
@@ -16216,6 +16224,8 @@ document.addEventListener('DOMContentLoaded',()=>{initAmoSystemTheme();enhanceAm
 <script id="amo-v3131-update-history">
 (function(){
   const AMO_UPDATE_HISTORY = [
+    {version:'V31.7',date:'2026-12-23',items:['修复手机竖屏练习短句切换下一题、上一题、随机题目的滚动定位，缩减空白并兼容键盘与可视视口变化；保留判题、统计和错题逻辑。','读文章的收起/展开正文按钮移至常用操作栏；修复当前课文高亮及列表内定位，保留原有阅读设置和菜单关闭机制。','增加按可见阅读位置更新进度与本机阅读书签，保留已有进度，完成阅读按钮仍负责100%。','合并水果与植物蔬菜为植物果蔬，新增社会民生，保持30大类；旧分类读取兼容，不批量重写词库或手工分类。','增强旧数据异常时的备份写入保护，减少重复定位、进度保存和文章列表渲染。']},
+
     {version:'V31.6',date:'2026-12-22',items:['修复 V31.5 阅读增强模块与原文章模块的作用域不一致，导致旧文章和重点词汇无法正常加载；继续使用原存储键，不做数据迁移或覆盖。','新建/生成、管理分类、文章更多操作支持点击外部、Esc、切换菜单及页面自动关闭；修复移动端分类输入框过高。','文章列表区分本机总数、分类筛选结果、无数据与存储读取异常；提供查看全部和恢复提示。','增强文章附加功能异常隔离，避免影响原始列表和其他学习页面；阻止异常文章存储被正常编辑流程覆盖。']},
     {version:'V31.5',date:'2026-12-22',items:['文章气泡可直接查看详情；进入词库后支持返回原文章、段落位置及展开状态，保留词库原筛选。','统一显示文章词汇与重点词汇，保留每个来源和释义；新增越南语首字母索引、滑动定位、来源管理。','阅读入口精简，生成、新建、分类及管理操作集中；阅读设置与重点词汇按需展开。','重点词汇支持逐行批量粘贴、冲突预览、修改及确认保存，正文高亮保留。','区分段数、句数及越南语空格单位；减少重复入口，分组分批渲染；兼容V31.4数据与备份。']},
     {version:'V31.4',date:'2026-12-22',items:['新增 Gemini Helium、3.5 Flash-Lite；保留原模型，增强有限重试与可选备用模型。DeepSeek 保留有效 API 名称。','固定分类增至30大类，严格复核多义词、词性及场景；支持定向整理通用词汇，原分类人工确认后才修改。','阅读文章新增折叠、回到标题、独立字体与段落设置、本篇重点词汇（手动增删改、AI建议、朗读及高亮）。','分离 AI 对话短句和连贯阅读文章，增加 A1–C2 参考等级、文体、历史去重及已掌握词汇覆盖率。','加入文章词汇增加语境 AI 翻译；修复段首缩进与 iPhone 键盘遮挡。']},
@@ -21236,7 +21246,7 @@ body.amo-glass-all #words .amo-related-search-results{isolation:isolate}
   return {prefs:{vi:bound(p.vi,16,36,23),zh:bound(p.zh,12,26,15),line:bound(p.line,1.3,2,1.6),gap:bound(p.gap,0,30,12),indent:bound(p.indent,0,2,1),weight:[400,500,700].includes(Number(p.weight))?Number(p.weight):500,highlight:p.highlight!==false},focus,levels,history,cache};
  }
  function snapshot(){const raw=localStorage.getItem(KEY);return clean(raw?JSON.parse(raw):{});}
- function save(x){const next=clean(x);localStorage.setItem(KEY,JSON.stringify(next));return next;}
+ function save(x){const raw=localStorage.getItem(KEY);if(raw!==null){const old=JSON.parse(raw);if(!old||typeof old!=='object'||Array.isArray(old))throw Error('阅读设置读取异常，已阻止覆盖')}const next=clean(x);localStorage.setItem(KEY,JSON.stringify(next));return next;}
  function change(fn){const x=snapshot();fn(x);return save(x);}
  function merge(local,remote){const a=clean(local),b=clean(remote),focus=Object.assign(Object.create(null),b.focus,a.focus);for(const id of Object.keys(b.focus)){if(a.focus[id])focus[id]=[...a.focus[id],...b.focus[id]];}return clean({...b,prefs:a.prefs,focus,levels:{...b.levels,...a.levels},cache:{...b.cache,...a.cache},history:[...b.history,...a.history]});}
  window.Amo314ReadingStore=Object.freeze({snapshot,save,change,clean,merge,norm,levelNames});
@@ -21253,7 +21263,7 @@ body.amo-glass-all #words .amo-related-search-results{isolation:isolate}
  function compare(a,b){const la=letter(a),lb=letter(b),i=order.get(la.toLowerCase())??99,j=order.get(lb.toLowerCase())??99;return i-j||collator.compare(a,b)}
  function clean(rows){const out=[],seen=new Set();for(const r of Array.isArray(rows)?rows:[]){const vi=trim(r?.vi,120),zh=trim(r?.zh,500),articleId=trim(r?.articleId,200),title=trim(r?.title,180);if(!vi||!zh||!articleId)continue;const id=JSON.stringify([norm(vi),articleId]);if(seen.has(id))continue;seen.add(id);out.push({vi,zh,articleId,title})}return out}
  function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(_){return []}}
- function save(rows){const c=clean(rows);localStorage.setItem(KEY,JSON.stringify(c));return c}
+ function save(rows){const raw=localStorage.getItem(KEY);if(raw!==null&&!Array.isArray(JSON.parse(raw)))throw Error('文章词汇关联读取异常，已阻止覆盖');const c=clean(rows);localStorage.setItem(KEY,JSON.stringify(c));return c}
  function merge(a,b){return clean([...clean(a),...clean(b)])}
  function union(base,links,focus,articles){
   const titles=new Map((articles||[]).map(a=>[String(a.id),String(a.title||'')])),map=new Map();
@@ -21370,7 +21380,7 @@ function articleSaveCompletion(id,complete){
   pg[id]={...old,percent:complete?100:Math.max(0,Math.min(99,Number(old.percent)||0)),completed:!!complete,updatedAt:Date.now()};
   writeArticleStore(ARTICLE_PROGRESS_KEY,pg);
 }
-window.completeArticle=function(){const item=articleItems().find(x=>x.id===articleCurrentId);if(!item)return;articleSaveCompletion(item.id,true);renderArticleReader(item);showToast('已完成本篇阅读');};
+window.completeArticle=function(){const item=articleItems().find(x=>x.id===articleCurrentId);if(!item)return;articleSaveCompletion(item.id,true);renderArticleReader(item);const row=[...document.querySelectorAll('#articleList .amo-article-list-item')].find(b=>b.dataset.amo317Id===String(item.id));const meta=row?.querySelector('.amo-article-list-meta');if(meta)meta.textContent=(item.category||'未分类')+' · 进度 100%';showToast('已完成本篇阅读');};
 window.toggleArticleTranslation=function(index,button){const row=document.querySelector(`#articleReader .amo-article-sentence[data-index="${index}"]`),zh=row?.querySelector('.amo-article-zh');if(!zh)return;zh.hidden=!zh.hidden;row?.classList.toggle('translation-open',!zh.hidden);if(button)button.textContent=zh.hidden?'译':'隐藏';};
 window.toggleAllArticleTranslations=function(){articleShowAllTranslations=!articleShowAllTranslations;for(const row of document.querySelectorAll('#articleReader .amo-article-sentence.translation-open'))row.classList.remove('translation-open');const item=articleItems().find(x=>x.id===articleCurrentId);if(item)renderArticleReader(item);};
 function articleSelectionClean(text){
@@ -21505,7 +21515,7 @@ function amo314Decorate(root,item,view){
  root.dataset.amo314Id=String(item.id);root.classList.toggle('amo314-collapsed',!!view.collapsed);const settings=amo314Read(),head=root.querySelector('.amo-article-reader-head'),actions=head.querySelector('.amo-article-actions');
  const level=amo314Level(item);const badge=root.querySelector('.amo-article-difficulty');if(badge){badge.textContent='难度：'+level.level+'（'+level.source+'）';}
  const cov=head.querySelector('.amo-article-meta')?.lastElementChild;if(cov)cov.textContent='已掌握覆盖约 '+amo314Coverage(item);
- const collapse=document.createElement('button');collapse.type='button';collapse.className='btn btn-small';function update(){collapse.textContent=root.classList.contains('amo314-collapsed')?'展开文章':'折叠文章';collapse.setAttribute('aria-expanded',String(!root.classList.contains('amo314-collapsed')))}collapse.onclick=()=>{root.classList.toggle('amo314-collapsed');update()};update();actions.prepend(collapse);
+ const collapse=document.createElement('button');collapse.type='button';collapse.className='btn btn-small';function update(){collapse.textContent=root.classList.contains('amo314-collapsed')?'展开正文':'收起正文';collapse.setAttribute('aria-expanded',String(!root.classList.contains('amo314-collapsed')))}collapse.onclick=()=>{root.classList.toggle('amo314-collapsed');update()};update();actions.prepend(collapse);
  const assess=document.createElement('button');assess.type='button';assess.className='btn btn-small';assess.textContent='AI复核等级';assess.onclick=async()=>{if(!AmoAIService.ready())return showToast('请配置 AI');assess.disabled=true;try{const res=await AmoAIService.json('按外国人越南语六级能力框架和CEFR阅读要求分析实际越南语正文的词汇、语法、抽象程度和语篇复杂度，只输出JSON {"level":"A1/A2/B1/B2/C1/C2中的一个"}。',String(item.viText).slice(0,22000),{maxTokens:128,timeout:25000});if(!amo314Store.levelNames.includes(res.level))throw Error('无效等级');if(amo314Change(x=>{x.levels[item.id]={level:res.level,source:'AI',signature:amo314Signature(item)}})&&root.dataset.amo314Id===String(item.id))badge.textContent='难度：'+res.level+'（AI参考）';}catch(e){showToast('等级复核失败：'+e.message)}finally{assess.disabled=false}};actions.append(assess);
  const prefs=document.createElement('details');prefs.id='amo314ReaderSettings';prefs.className='amo314-reader-settings';prefs.open=!!view.settingsOpen;prefs.innerHTML='<summary>阅读设置</summary>';for(const [key,label,min,max,step] of [['vi','越南语字号',16,36,1],['zh','中文字号',12,26,1],['line','行距',1.3,2,.1],['gap','段距',0,30,2],['indent','段首缩进',0,2,.5]]){const lab=document.createElement('label');lab.innerHTML='<span></span><input type="range"><output></output>';lab.firstChild.textContent=label;const input=lab.querySelector('input'),out=lab.querySelector('output');Object.assign(input,{min,max,step,value:settings.prefs[key]});out.textContent=input.value;input.oninput=()=>{out.textContent=input.value;amo314SetPrefs(root,{...amo314Read().prefs,[key]:Number(input.value)})};input.onchange=()=>amo314Change(x=>{x.prefs[key]=Number(input.value)});prefs.append(lab);}
  const weight=document.createElement('label');weight.innerHTML='<span>字重</span><select class="select"><option value="400">正常</option><option value="500">适中</option><option value="700">加粗</option></select>';const select=weight.querySelector('select');select.value=settings.prefs.weight;select.onchange=()=>{const x=amo314Change(s=>s.prefs.weight=Number(select.value));if(x)amo314SetPrefs(root,x.prefs)};prefs.append(weight);
@@ -21533,12 +21543,12 @@ window.renderArticleModule=function(){
   try{window.Amo315?.prepareArticleModule()}catch(e){console.warn('阅读回到上次文章失败',e.message)}
   updateArticleCategoriesUI();updateArticleVocabCount();
   const filter=document.getElementById('articleCategoryFilter')?.value||'',allRows=articleItems(),rows=filter?allRows.filter(a=>normalize(a.category)===normalize(filter)):allRows,status=inspectArticleStorage(),pg=articleProgress();
+  let current=rows.find(a=>String(a.id)===String(articleCurrentId));if(!current&&rows.length)current=rows[0];articleCurrentId=current?.id??null;
   const count=document.getElementById('articleListCount');if(count)count.textContent=filter?rows.length+' / '+allRows.length+' 篇':allRows.length+' 篇';
-  const list=document.getElementById('articleList');if(list){if(rows.length){list.innerHTML=rows.map(a=>{const percent=pg[a.id]?.percent||0;return `<button type="button" class="amo-article-list-item ${a.id===articleCurrentId?'active':''}" onclick="selectArticle('${escapeHTML(a.id)}')"><div class="amo-article-list-title">${escapeHTML(a.title)}</div><div class="amo-article-list-meta">${escapeHTML(a.category||'未分类')} · 进度 ${percent}%</div></button>`;}).join('');}
+  const list=document.getElementById('articleList');if(list){if(rows.length){list.innerHTML=rows.map(a=>{const percent=pg[a.id]?.percent||0;return `<button type="button" class="amo-article-list-item ${String(a.id)===String(articleCurrentId)?'active':''}" data-amo317-id="${escapeHTML(String(a.id))}" ${String(a.id)===String(articleCurrentId)?'aria-current="true"':''} onclick="selectArticle('${escapeHTML(a.id)}')"><div class="amo-article-list-title">${escapeHTML(a.title)}</div><div class="amo-article-list-meta">${escapeHTML(a.category||'未分类')} · 进度 ${percent}%</div></button>`;}).join('');}
     else if(allRows.length){list.innerHTML=`<div class="amo316-list-note">该分类没有文章，本机仍有 ${allRows.length} 篇文章。<br><button type="button" class="btn btn-small" onclick="document.getElementById('articleCategoryFilter').value='';renderArticleModule()">查看全部文章</button></div>`;}
     else{const note=status.state==='invalid'||status.state==='unavailable'?'本机文章存储读取异常，未改动原有数据。请先导出原始浏览器存储备份。':status.state==='missing'?'当前浏览器未找到文章存储。请确认使用原网址、原浏览器，并检查之前的完整备份。':'当前浏览器文章存储为空（0 篇）。可检查旧备份或云文章。';list.innerHTML='<div class="amo316-list-note">'+escapeHTML(note)+'<br><button type="button" class="btn btn-small" onclick="renderArticleModule()">重新检查</button></div>';}
   }
-  let current=rows.find(a=>a.id===articleCurrentId);if(!current&&rows.length){current=rows[0];articleCurrentId=current.id;}if(!current)articleCurrentId=null;
   renderArticleReader(current||null);try{window.Amo315?.listSync(current)}catch(e){console.warn('文章列表折叠增强异常',e.message)}
 };
 
@@ -21615,17 +21625,84 @@ function saveCollected(vi,zh,item){const rows=articleVocabulary(),key=M.norm(vi)
  saveArticleVocabulary([{vi,zh,sourceArticleId:id,sourceTitle:item?.title||'',createdAt:Date.now()},...rows]);changed();return true
 }
 const BM='amo_v315_reading_session';let bookmarks=Object.create(null);
+// V31.7: additional bookmark persistence and monotonic reading progress.
+// Existing article keys are untouched except for ordinary progress updates.
+const BM317='amo_v317_reading_bookmarks';
+function readBookmarks317(){
+ try{
+   const v=JSON.parse(localStorage.getItem(BM317)||'{}');
+   if(v&&typeof v==='object'&&!Array.isArray(v))for(const [id,b] of Object.entries(v)){
+     if(id&&b&&b.id===id&&b.view&&Array.isArray(b.view.translations)&&Number.isFinite(Number(b.y)))bookmarks[id]=b;
+   }
+ }catch(_){}
+}
+function writeBookmarks317(){
+ try{
+   // Preserve a malformed record rather than overwrite it. Keep the session fallback alive.
+   const raw=localStorage.getItem(BM317);
+   if(raw!==null){const old=JSON.parse(raw);if(!old||typeof old!=='object'||Array.isArray(old))return}
+   localStorage.setItem(BM317,JSON.stringify(Object.fromEntries(Object.entries(bookmarks).slice(-80))));
+ }catch(_){}
+}
+let readingTimer317=0,readingMotion317=0,readingMotionId317='';
+function markReadingMotion317(){if(act()==='articleReading'){readingMotion317=Date.now();readingMotionId317=root()?.dataset.amo314Id||'';}}
+function updateReading317(){
+ if(act()!=='articleReading'||document.hidden||document.querySelector('.modal.show, .amo315-menu[open]'))return;
+ const r=root(),id=r?.dataset.amo314Id,body=r?.querySelector('.amo-article-sentences');
+ if(!id||readingMotionId317!==id||Date.now()-readingMotion317>7000||!body||r.classList.contains('amo314-collapsed')||!body.getClientRects().length)return;
+ const rect=body.getBoundingClientRect(),vv=window.visualViewport,top=Math.max(vv?.offsetTop||0,document.querySelector('.header')?.getBoundingClientRect().bottom||0),bottom=(vv?.offsetTop||0)+(vv?.height||innerHeight);
+ if(rect.height<=0||rect.top>=bottom||rect.bottom<=top)return;
+ // Only advances when the visible viewport reaches a new reading position.
+ // 100% is deliberately reserved for the existing "完成阅读" button.
+ const percent=Math.max(0,Math.min(99,Math.floor((bottom-rect.top)/rect.height*100)));
+ const state=inspectArticleStorage(ARTICLE_PROGRESS_KEY).state;if(state==='invalid'||state==='unavailable')return;
+ const pg=articleProgress(),old=pg[id]&&typeof pg[id]==='object'?pg[id]:{};
+ const previous=Math.max(0,Math.min(100,Number(old.percent)||0));
+ if(old.completed||percent<=previous)return;
+ try{
+   pg[id]={...old,percent,completed:false,updatedAt:Date.now()};
+   writeArticleStore(ARTICLE_PROGRESS_KEY,pg);
+   const bar=r.querySelector('.amo-article-progress-bar'),label=r.querySelector('.amo-article-progress-text');
+   if(bar)bar.style.transform='scaleX('+percent/100+')';
+   if(label)label.textContent='阅读进度 '+percent+'% · 整篇阅读模式';
+   const row=[...$('articleList').querySelectorAll('.amo-article-list-item')].find(b=>b.dataset.amo317Id===id);
+   const meta=row?.querySelector('.amo-article-list-meta');
+   if(meta){const category=articleItems().find(a=>String(a.id)===id)?.category||'未分类';meta.textContent=category+' · 进度 '+percent+'%'}
+ }catch(e){console.warn('阅读进度保存失败，原数据保留',e.message)}
+}
+function queueReading317(){
+ if(act()!=='articleReading')return;
+ clearTimeout(readingTimer317);
+ const id=root()?.dataset.amo314Id;
+ readingTimer317=setTimeout(()=>{
+   if(act()!=='articleReading'||root()?.dataset.amo314Id!==id||document.hidden)return;
+   try{if(!document.querySelector('.modal.show, .amo315-menu[open]')){updateReading317();capture()}}catch(e){console.warn('阅读位置保存失败',e.message)}
+ },650);
+}
+function highlight317(item,locate=false){
+ const list=$('articleList');if(!list)return;
+ const id=item?String(item.id):String(articleCurrentId??'');
+ const rows=[...list.querySelectorAll('.amo-article-list-item')];let current=null;
+ for(const b of rows){const on=!!id&&b.dataset.amo317Id===id;b.classList.toggle('active',on);if(on){b.setAttribute('aria-current','true');current=b}else b.removeAttribute('aria-current')}
+ if(locate&&current&&list.getClientRects().length&&list.scrollHeight>list.clientHeight){
+   const a=current.getBoundingClientRect(),l=list.getBoundingClientRect();
+   if(a.top<l.top)list.scrollTop+=a.top-l.top;
+   else if(a.bottom>l.bottom)list.scrollTop+=a.bottom-l.bottom;
+ }
+}
+
+readBookmarks317();
 try{const v=JSON.parse(sessionStorage.getItem(BM)||'{}');if(v&&typeof v==='object')for(const [id,b] of Object.entries(v))if(id&&b&&typeof b==='object'&&b.id===id&&b.view&&Array.isArray(b.view.translations)&&Number.isFinite(Number(b.y)))bookmarks[id]=b}catch(_){}
 function capture(){const r=root(),id=r?.dataset.amo314Id;if(!id||act()!=='articleReading')return null;const header=document.querySelector('.header'),top=Math.max(0,header?.getBoundingClientRect().bottom||0)+8,y=scrollY||0;let anchor=null;
  if(!r.classList.contains('amo314-collapsed'))for(const e of r.querySelectorAll('.amo-article-sentence')){const b=e.getBoundingClientRect();if(b.bottom>=top&&b.top<innerHeight){anchor={index:e.dataset.index,offset:b.top-top};break}}
  const view={collapsed:r.classList.contains('amo314-collapsed'),focusOpen:!!$('amo314Focus')?.open,settingsOpen:!!$('amo314ReaderSettings')?.open,translations:[...r.querySelectorAll('.translation-open[data-index]')].map(e=>e.dataset.index),all:!!r.querySelector('.amo-article-sentences.translations-visible')};
- const b={id,y,anchor,view,filter:$('articleCategoryFilter')?.value||'',signature:amo314Signature(articleItems().find(x=>String(x.id)===id)||{})};
- amo314Views.set(id,view);delete bookmarks[id];bookmarks[id]=b;try{sessionStorage.setItem(BM,JSON.stringify(Object.fromEntries(Object.entries(bookmarks).slice(-80))))}catch(_){}return b
+ const b={id,y,anchor,view,at:Date.now(),filter:$('articleCategoryFilter')?.value||'',signature:amo314Signature(articleItems().find(x=>String(x.id)===id)||{})};
+ amo314Views.set(id,view);delete bookmarks[id];bookmarks[id]=b;try{sessionStorage.setItem(BM,JSON.stringify(Object.fromEntries(Object.entries(bookmarks).slice(-80))))}catch(_){}writeBookmarks317();return b
 }
 function restore(b){if(!b)return;const token=++navToken;requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token!==navToken||act()!=='articleReading'||root()?.dataset.amo314Id!==b.id)return;
  const r=root(),item=articleItems().find(x=>String(x.id)===b.id),same=item&&amo314Signature(item)===b.signature,el=same&&b.anchor?r.querySelector('.amo-article-sentence[data-index="'+Number(b.anchor.index)+'"]'):null;const top=Math.max(0,document.querySelector('.header')?.getBoundingClientRect().bottom||0)+8;const pos=el&&el.getClientRects().length?scrollY+el.getBoundingClientRect().top-top-Number(b.anchor.offset||0):Number(b.y)||0;window.scrollTo({top:Math.max(0,pos),left:0,behavior:'auto'});
  })))}
-function prepareArticleModule(){if(act()!=='articleReading'||articleCurrentId)return;const ids=Object.keys(bookmarks).reverse(),items=articleItems();const item=ids.map(id=>items.find(x=>String(x.id)===id)).find(Boolean);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter'),b=bookmarks[String(item.id)];if(f&&b?.filter&&[...f.options].some(o=>o.value===b.filter))f.value=b.filter}}
+function prepareArticleModule(){if(act()!=='articleReading'||articleCurrentId)return;const ids=Object.keys(bookmarks).reverse().sort((a,b)=>(Number(bookmarks[b]?.at)||0)-(Number(bookmarks[a]?.at)||0)),items=articleItems();const item=ids.map(id=>items.find(x=>String(x.id)===id)).find(Boolean);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter'),b=bookmarks[String(item.id)];if(f&&b?.filter&&[...f.options].some(o=>o.value===b.filter))f.value=b.filter}}
 function beforeArticleRender(item){const id=String(item?.id||'');if(id&&root()?.dataset.amo314Id!==id){const b=bookmarks[id];if(b?.signature===amo314Signature(item)&&!amo314Views.has(id))amo314Views.set(id,b.view);articleShowAllTranslations=!!amo314Views.get(id)?.all}}
 function saveBeforeSelect(id){if(act()!=='articleReading')return;const previous=root()?.dataset.amo314Id;if(previous&&previous!==String(id))capture()}
 function selected(id){if(matchMedia('(max-width:700px)').matches)setList(false);const b=bookmarks[String(id)];if(b&&b.signature===amo314Signature(articleItems().find(x=>String(x.id)===String(id))||{}))restore(b);else requestAnimationFrame(()=>{if(act()==='articleReading'&&root()?.dataset.amo314Id===String(id)){const h=root()?.querySelector('.amo-article-reader-head');if(h){const y=scrollY+h.getBoundingClientRect().top-(document.querySelector('.header')?.getBoundingClientRect().bottom||0)-8;window.scrollTo({top:Math.max(0,y),behavior:'auto'})}}})}
@@ -21640,7 +21717,7 @@ function back(){if(!route)return;const r=route;returning=true;closeWordHintPopov
 function applyView(b){const r=root();if(!r||!b||r.dataset.amo314Id!==b.id)return;articleShowAllTranslations=!!b.view.all;r.classList.toggle('amo314-collapsed',!!b.view.collapsed);if($('amo314Focus'))$('amo314Focus').open=!!b.view.focusOpen;if($('amo314ReaderSettings'))$('amo314ReaderSettings').open=!!b.view.settingsOpen;
  const tr=r.querySelector('.amo-article-sentences');tr?.classList.toggle('translations-visible',articleShowAllTranslations);
  for(const row of r.querySelectorAll('.amo-article-sentence')){const z=row.querySelector('.amo-article-zh');if(!z)continue;const show=articleShowAllTranslations||b.view.translations.includes(row.dataset.index);z.hidden=!show;row.classList.toggle('translation-open',show);const bt=row.querySelector('.amo-article-translate-btn');if(bt)bt.textContent=show?'隐藏':'译'}const all=r.querySelector('[onclick="toggleAllArticleTranslations()"]');if(all)all.textContent=articleShowAllTranslations?'隐藏全部翻译':'全部翻译';
- const fold=r.querySelector('[data-amo315-fold]');if(fold){fold.textContent=b.view.collapsed?'展开文章':'折叠文章';fold.setAttribute('aria-expanded',String(!b.view.collapsed))}
+ const fold=r.querySelector('[data-amo315-fold]');if(fold){fold.textContent=b.view.collapsed?'展开正文':'收起正文';fold.setAttribute('aria-expanded',String(!b.view.collapsed))}
 }
 function afterPage(id){renderReturn();if(id==='articleReading'&&!returning){if(route){const r=route;route=null;restoreWordState(r.word);amoWordNavigationHistory.splice(0,amoWordNavigationHistory.length,...r.history);pageScrollPositions.words=r.wordScroll;renderReturn()}const b=bookmarks[String(articleCurrentId||'')],item=articleItems().find(x=>x.id===articleCurrentId);if(b&&item&&b.signature===amo314Signature(item)){applyView(b);restore(b)}}}
 function refreshCurrent(){if(act()!=='articleReading')return;const b=capture(),item=articleItems().find(x=>x.id===articleCurrentId);if(item){renderArticleReader(item);if(b)restore(b)}}
@@ -21655,15 +21732,15 @@ function hint(el){const pop=$('wordHintPopover');if(!pop)return;pop.querySelecto
  const p=document.createElement('div');p.className='amo315-hint-actions';const snd=button('朗读',(e)=>speak(vi,e,snd));p.append(snd,button('查看词汇详情',()=>detail(vi,zh)),button(getRelationRuntimeCache().wordMap.has(coreVocabularyKey(vi))?'前往词汇界面':'查看 / 加入词库',()=>{closeWordHintPopover();if(!focusVocabularyWord(vi))openRelatedWord(vi,zh)}),button('加入重点词汇',()=>addFocusFromHint(vi,zh)),button('继续阅读',closeWordHintPopover));$('wordHintPopoverMeaning')?.after(p)
 }
 function focusHint(el,vi,zh){el.dataset.word=vi;el.dataset.tip=zh;openWordHintPopover(el)}
-function setList(open){const panel=document.querySelector('#articleReading .amo-article-list-panel'),b=$('amo315ArticleListToggle');if(!panel||!b)return;panel.classList.toggle('amo315-list-collapsed',!open);b.setAttribute('aria-expanded',String(open));$('amo315ListArrow').textContent=open?'▾':'▸'}
-function listSync(item){const id=String(item?.id||'');const title=$('amo315ListTitle');if(title)title.textContent=item?.title||'选择课文';if(lastListId===null){setList(!id||!matchMedia('(max-width:700px)').matches)}else if(!id)setList(true);lastListId=id}
+function setList(open){const panel=document.querySelector('#articleReading .amo-article-list-panel'),b=$('amo315ArticleListToggle');if(!panel||!b)return;panel.classList.toggle('amo315-list-collapsed',!open);b.setAttribute('aria-expanded',String(open));$('amo315ListArrow').textContent=open?'▾':'▸';if(open)requestAnimationFrame(()=>highlight317(null,true))}
+function listSync(item){const id=String(item?.id||'');const title=$('amo315ListTitle');if(title)title.textContent=item?.title||'选择课文';if(lastListId===null){setList(!id||!matchMedia('(max-width:700px)').matches)}else if(!id)setList(true);lastListId=id;highlight317(item,!document.querySelector('#articleReading .amo-article-list-panel')?.classList.contains('amo315-list-collapsed'));queueReading317()}
 function dock(root,item){const actions=root.querySelector('.amo-article-actions'),focus=$('amo314Focus'),prefs=$('amo314ReaderSettings');if(!actions||!focus||!prefs)return;focus.classList.add('amo315-docked');prefs.classList.add('amo315-docked');const children=[...actions.children],all=children.find(b=>b.getAttribute('onclick')==='toggleAllArticleTranslations()'),fold=children[0];if(fold)fold.dataset.amo315Fold='1';
  if(all)all.textContent=articleShowAllTranslations?'隐藏全部翻译':'全部翻译';
  const f=button('重点词汇 '+(amo314Read().focus[item.id]||[]).length,()=>{if(root.classList.contains('amo314-collapsed'))fold?.click();focus.open=!focus.open;if(focus.open)prefs.open=false});f.id='amo315FocusToggle';
  const menu=document.createElement('details');menu.className='amo315-menu';const sm=document.createElement('summary');sm.className='btn btn-small';sm.textContent='···';sm.setAttribute('aria-label','文章操作');const panel=document.createElement('div');panel.className='amo315-menu-panel';menu.append(sm,panel);
  panel.append(button('阅读设置',()=>{if(root.classList.contains('amo314-collapsed'))fold?.click();prefs.open=!prefs.open;if(prefs.open)focus.open=false;menu.open=false}));
- for(const b of children)if(b!==all){panel.append(b);b.addEventListener('click',()=>{menu.open=false})}
- if(all)actions.append(all);actions.append(f,menu);
+ for(const b of children)if(b!==all&&b!==fold){panel.append(b);b.addEventListener('click',()=>{menu.open=false})}
+ if(all)actions.append(all);actions.append(f);if(fold)actions.append(fold);actions.append(menu);
 }
 function focusChanged(root,item){const before=stamp;snapshot(true);if(before!==stamp){window.__amoArticleVocabRevision=Number(window.__amoArticleVocabRevision||0)+1;try{__amoWordHintMatcherCache=null}catch(_){}modalDirty=true}count();const b=$('amo315FocusToggle');if(b)b.textContent='重点词汇 '+(amo314Read().focus[item.id]||[]).length}
 function bulk(details,item,draw){if(details.querySelector('.amo315-focus-batch'))return;const box=document.createElement('div');box.className='amo315-focus-batch';const toggle=button('批量添加',()=>{form.hidden=!form.hidden;toggle.setAttribute('aria-expanded',String(!form.hidden))});toggle.setAttribute('aria-expanded','false');
@@ -21709,9 +21786,9 @@ function vocabInit(modal){const list=$('articleVocabList');if(!list||$('amo315Ra
 }
 function openVocab(modal){vocabInit(modal);renderVocab();modalDirty=false}
 function closedVocab(){if(modalDirty){modalDirty=false;refreshCurrent()}}
-function clearArticleState(id){delete bookmarks[String(id)];const list=M.read();if(list.some(w=>w.articleId===String(id))){/* manual vocabulary is retained even after its source article is deleted */}changed()}
+function clearArticleState(id){delete bookmarks[String(id)];try{sessionStorage.setItem(BM,JSON.stringify(bookmarks))}catch(_){}writeBookmarks317();const list=M.read();if(list.some(w=>w.articleId===String(id))){/* manual vocabulary is retained even after its source article is deleted */}changed()}
 window.Amo315=Object.freeze({count,changed,contextual,hintEntries,hasCollected,saveCollected,beforePage,afterPage,beforeFocus,renderReturn,prepareArticleModule,beforeArticleRender,afterDetailClose,saveBeforeSelect,selected,listSync,setList,hint,focusHint,dock,bulk,focusChanged,openVocab,renderVocab,closedVocab,clearArticleState,refreshCurrent,stats:M.stats});
-function init(){count();renderReturn();$('amo315ArticleListToggle')?.addEventListener('click',()=>setList($('amo315ArticleListToggle').getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('articleVocabModal')?.classList.contains('show'))closeArticleVocabulary()});window.addEventListener('pagehide',capture);document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});}
+function init(){count();renderReturn();window.addEventListener('scroll',queueReading317,{passive:true});for(const type of ['touchmove','wheel'])window.addEventListener(type,markReadingMotion317,{passive:true});document.addEventListener('keydown',e=>{if(['PageDown','PageUp','ArrowDown','ArrowUp','End','Home',' '].includes(e.key)&&!e.target?.matches?.('textarea,input,select,[contenteditable=true]'))markReadingMotion317()});$('amo315ArticleListToggle')?.addEventListener('click',()=>setList($('amo315ArticleListToggle').getAttribute('aria-expanded')!=='true'));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('articleVocabModal')?.classList.contains('show'))closeArticleVocabulary()});window.addEventListener('pagehide',capture);document.addEventListener('visibilitychange',()=>{if(document.hidden)capture()});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 
@@ -24975,7 +25052,7 @@ async function usage(){try{let n=0;for(let i=0;i<localStorage.length;i++){const 
 async function cleanCache(){if(busy||running||!storageOK)return;if(!confirm('仅清理未使用的旧版分析缓存？当前预览、撤销备份及学习记录保留。'))return;try{await del('legacyPreview');legacyPreview=null;status('已清理旧分析缓存，未删除学习数据或撤销备份。');usage();}catch(e){status('缓存清理失败：'+e.message);}}
 
 async function run(){if(running||busy)return;busy=true;render();await init();const fresh=rows(),scope=$('amo188Scope').value;if(scope&&!C.active()){busy=false;render();status('请先确认一次全库固定分类归并，再定向整理。');return;}let reuse=new Map();for(const r of [...(legacyPreview?.rows||[]),...(draft?.rows||[])])if(r.target&&C.set.has(r.target==='城市'?'城市相关':r.target))reuse.set(JSON.stringify([r.type,r.key,r.zh,r.old==='城市'?'城市相关':r.old]),{...r,target:r.target==='城市'?'城市相关':r.target});if(!draft||draft.done===draft.rows.length||signature(draft.rows)!==signature(fresh)||(draft.scope||'')!==scope){if(draft&&draft.done<draft.rows.length&&!confirm('词库已变更，重新分析？')){busy=false;render();return;}checked188.clear();draft={taxonomy:30,scope,rows:fresh.map((r,idx)=>({...r,idx})),done:0};checkpoint=0;await persist(true);}running=true;busy=false;stop=false;let useAI=$('amo182AI').checked&&window.AmoAIService?.ready?.();render();try{while(!stop&&draft.done<draft.rows.length){const batch=draft.rows.slice(draft.done,draft.done+20),pending=[];for(const r of batch){const lock=lockFor(r);if(lock){r.target=lock;r.source='人工锁定';r.uncertain=false;continue;}if(draft.scope&&(C.fixed(r.old,r)!==draft.scope||(draft.scope==='通用词汇'&&r.type!=='word'))){r.target=C.fixed(r.old,r);r.source='保留原分类';r.uncertain=false;continue;}const prev=reuse.get(JSON.stringify([r.type,r.key,r.zh,r.old==='城市'?'城市相关':r.old])),local=C.refine(r,r.old);if(prev?.source==='人工'){r.target=prev.target;r.uncertain=false;r.source='人工';continue;}const result=local.uncertain?AmoSceneCategory.detect({vi:r.vi,zh:r.zh,pos:r.pos}):{category:local.category,confidence:.98};r.target=C.set.has(result.category)?result.category:local.category;r.uncertain=local.uncertain||Number(result.confidence||0)<.78;r.source='本地';if(local.uncertain&&draft.taxonomy===30&&prev?.taxonomy===30&&prev.source==='AI'&&!prev.uncertain&&prev.target!=='通用词汇'){r.target=prev.target;r.uncertain=false;r.source='AI';}if(r.uncertain)pending.push(r);}
-if(useAI&&pending.length){try{const data=await window.AmoAIService.json('你是越南语词库分类助手。只能从以下30大类选择一个：'+names.join('、')+'。家居用品包括家具家电厨具；服饰穿戴包括衣服鞋帽饰品；工具设备包括工具机械；动物与水果优先独立分类；城市相关包括市政、行政、城市服务、地点、建筑、街道；日常口语仅限固定口语表达、应答和口头禅；情绪、动作、性质、数量、金融、科技分开；语法功能词为语法工具词；运动健身、文化娱乐、法律政务、建筑房产、植物蔬菜单独归类；通用只在无明确场景时使用。禁止新增分类。只输出 JSON {"items":[{"id":"0","category":"家庭","confidence":0.9}]}。',JSON.stringify(pending.map(r=>({id:String(r.idx),vi:r.vi,zh:r.zh,pos:r.pos,oldCategory:r.old,examples:typeof amoWordPosContext==='function'?amoWordPosContext({vi:r.vi,zh:r.zh}).examples.slice(0,3):[]}))),{maxTokens:2000,timeout:45000});const ids=new Set(pending.map(r=>String(r.idx)));for(const x of Array.isArray(data?.items)?data.items:[]){if(!ids.has(String(x.id))||!C.set.has(x.category))continue;const r=draft.rows[Number(x.id)],confidence=Number(x.confidence)||0;if(!Number.isFinite(confidence)||confidence<.65||confidence>1)continue;r.target=x.category;r.source='AI';r.taxonomy=30;r.uncertain=confidence<.85;ids.delete(String(x.id));}}catch(e){status('AI 暂不可用，已保留本地建议；疑难项可人工调整。');useAI=false;}}
+if(useAI&&pending.length){try{const data=await window.AmoAIService.json('你是越南语词库分类助手。只能从以下30大类选择一个：'+names.join('、')+'。家居用品包括家具家电厨具；服饰穿戴包括衣服鞋帽饰品；工具设备包括工具机械；动物与水果优先独立分类；城市相关包括市政、行政、城市服务、地点、建筑、街道；日常口语仅限固定口语表达、应答和口头禅；情绪、动作、性质、数量、金融、科技分开；语法功能词为语法工具词；运动健身、文化娱乐、法律政务、建筑房产、植物果蔬、社会民生单独归类；社会民生限人口、社区、社会保障、福利、慈善及社会问题；交通、金融、政务仍按原类；通用只在无明确场景时使用。禁止新增分类。只输出 JSON {"items":[{"id":"0","category":"家庭","confidence":0.9}]}。',JSON.stringify(pending.map(r=>({id:String(r.idx),vi:r.vi,zh:r.zh,pos:r.pos,oldCategory:r.old,examples:typeof amoWordPosContext==='function'?amoWordPosContext({vi:r.vi,zh:r.zh}).examples.slice(0,3):[]}))),{maxTokens:2000,timeout:45000});const ids=new Set(pending.map(r=>String(r.idx)));for(const x of Array.isArray(data?.items)?data.items:[]){if(!ids.has(String(x.id))||!C.set.has(x.category))continue;const r=draft.rows[Number(x.id)],confidence=Number(x.confidence)||0;if(!Number.isFinite(confidence)||confidence<.65||confidence>1)continue;r.target=x.category;r.source='AI';r.taxonomy=30;r.uncertain=confidence<.85;ids.delete(String(x.id));}}catch(e){status('AI 暂不可用，已保留本地建议；疑难项可人工调整。');useAI=false;}}
 draft.done+=batch.length;await persist();if(draft.done%100===0||draft.done===draft.rows.length||stop)render();await new Promise(r=>setTimeout(r,0));}const saved=await persist(true);status((draft.done===draft.rows.length?'分析完成，请检查预览，确认后才修改分类。':'分析已暂停。')+(saved?' 进度已保存。':' 进度暂存在当前页面。'));}catch(e){status('分析中断：'+e.message)}finally{running=false;render();}}
 
 function refresh(){try{invalidateRelationRuntimeCache();renderCategoryControls();renderSentenceCategoryControls();renderWords();renderSentences();updateStats();window.AmoV174?.refresh?.();}catch(e){console.warn('分类界面刷新',e)}}
@@ -27396,5 +27473,76 @@ body.amo-detail-open #amo315ReturnArticle{display:none!important}
 #articleReading .amo316-list-note .btn+ .btn{margin-left:6px}
 </style>
 <script id="amo-v316-translations">if(typeof UI_ZH_VI!=='undefined')Object.assign(UI_ZH_VI,{'查看全部文章':'Xem tất cả bài đọc','重新检查':'Kiểm tra lại','该分类没有文章':'Nhóm này chưa có bài đọc'});</script>
+<style id="amo-v317-style">
+/* V31.7: mobile portrait only; immersive landscape layout remains unchanged. */
+@media(max-width:700px) and (orientation:portrait){
+ html body:not(.amo200-immersive) .app #sentenceReading.amo195-answering .quiz-box > .quiz-question{
+   height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+ }
+ html body:not(.amo200-immersive) .app #sentenceReading.amo195-answering .quiz-question > .amo195-sentence-actions{
+   margin-top:14px!important;margin-bottom:0!important;flex:0 0 auto!important;
+ }
+ html body:not(.amo200-immersive) .app #sentenceReading.amo195-answering #sentenceReadingAnswer:empty{display:none!important}
+ html body:not(.amo200-immersive) .app #sentenceReading.amo195-answering .quiz-question #amo195SentenceEntry{flex:0 0 auto!important;min-height:0!important}
+}
+#articleReading #articleList .amo-article-list-item[aria-current="true"]{
+ background:var(--primary-light,#e4f2ee)!important;color:var(--primary-dark,var(--primary))!important;
+ box-shadow:inset 4px 0 0 var(--primary)!important;
+}
+#articleReading #articleList .amo-article-list-item[aria-current="true"] .amo-article-list-title{
+ color:var(--primary-dark,var(--primary))!important;font-weight:850!important;
+}
+#articleReading #articleList .amo-article-list-item[aria-current="true"] .amo-article-list-title::after{content:' ✓';color:var(--primary);font-weight:850}
+#articleReading #articleReader .amo-article-actions{flex-wrap:wrap!important}
+#articleReading #articleReader .amo-article-actions>[data-amo315-fold]{white-space:nowrap;flex:0 0 auto}
+</style>
+<script id="amo-v317-sentence-layout">
+// V31.7: align only explicit short-sentence navigation, not typing or answer rendering.
+(()=>{'use strict';
+ const selectors='#amo195Next,#sentenceReadingPrevBtn,#amo195Random';
+ const page=()=>document.getElementById('sentenceReading');
+ const mobile=()=>matchMedia('(max-width:700px) and (orientation:portrait)').matches&&!document.body.classList.contains('amo200-immersive');
+ let generation=0,until=0,timer=0,frame=0,intent=false;
+ function cancel(){generation++;until=0;intent=false;clearTimeout(timer);cancelAnimationFrame(frame);frame=0;}
+ function delta(rect,top,bottom){
+   if(rect.bottom>bottom)return rect.bottom-bottom;
+   if(rect.top<top)return rect.top-top;
+   return 0;
+ }
+ function align(token){
+   if(token!==generation||!intent||!mobile()||!page()?.classList.contains('active')||Date.now()>until)return;
+   if(window.AmoKeyboardRestore?.busy()||page().contains(document.activeElement)&&document.activeElement.matches('textarea,input:not([type=checkbox]):not([type=radio])')){schedule();return;}
+   const visual=window.visualViewport,offset=visual?.offsetTop||0,height=visual?.height||innerHeight;
+   // While iOS keyboard is open, wait for the viewport to settle instead of moving the caret.
+   if(height<Math.min(innerHeight*.76,470)){schedule();return;}
+   const actions=page().querySelector('.amo195-sentence-actions');
+   if(!actions||!actions.getClientRects().length)return;
+   const header=document.querySelector('.header'),top=Math.max(offset,header?.getBoundingClientRect().bottom||0)+8,bottom=offset+height-16;
+   const r=actions.getBoundingClientRect(),d=delta(r,top,bottom);
+   if(bottom>top&&r.height<=bottom-top&&Math.abs(d)>2){
+     window.scrollTo({top:Math.max(0,scrollY+d),left:scrollX,behavior:'auto'});
+   }
+ }
+ function schedule(){
+   if(!intent||Date.now()>until)return;
+   const token=generation;clearTimeout(timer);cancelAnimationFrame(frame);
+   timer=setTimeout(()=>{frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(()=>{frame=0;align(token)})})},90);
+ }
+ // Capture the navigation button before it changes the card. Keep existing onclick handlers untouched.
+ document.addEventListener('click',e=>{
+   if(!page()?.classList.contains('active')||!mobile())return;
+   const b=e.target.closest?.(selectors);
+   if(!b||!page().contains(b)||b.disabled)return;
+   cancel();intent=true;until=Date.now()+1800;
+   schedule();
+ },true);
+ // Layout/keyboard changes can occur after DOM updates on Mobile Safari.
+ window.visualViewport?.addEventListener('resize',schedule,{passive:true});
+ document.addEventListener('focusout',e=>{if(page()?.contains(e.target))schedule()},true);
+ for(const event of ['touchstart','wheel','pointerdown','keydown'])document.addEventListener(event,()=>{if(intent)cancel()},{passive:true,capture:true});
+ window.Amo317SentenceLayout={delta}; // pure geometry helper for regression checks
+})();
+</script>
+<script id="amo-v317-i18n">if(typeof UI_ZH_VI!=='undefined')Object.assign(UI_ZH_VI,{"植物果蔬":"Thực vật, rau củ và trái cây","社会民生":"Xã hội và dân sinh","收起正文":"Thu gọn bài đọc","展开正文":"Mở rộng bài đọc"});</script>
 </body>
 </html>
