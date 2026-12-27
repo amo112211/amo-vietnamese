@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.9</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.10</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -2194,7 +2194,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.9">V31.9</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.10">V31.10</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -2318,7 +2318,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
       </div>
       <button type="button" class="amo-reset-fonts" id="amo194ResetDetail">↺ 恢复词汇详情推荐设置</button>
     </details>
-    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.9</strong></div>
+    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.10</strong></div>
 </section>
 </div>
 
@@ -3052,7 +3052,7 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 </div>
 <div class="card backup-card amo-update-history-card">
   <h3>🕘 历史更新记录</h3>
-  <p>当前版本：<strong data-amo-release-version>V31.9</strong></p>
+  <p>当前版本：<strong data-amo-release-version>V31.10</strong></p>
   <p>查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。</p>
   <button type="button" class="btn" onclick="openAmoUpdateHistory()">查看历史更新记录</button>
 </div>
@@ -11358,7 +11358,7 @@ window.addEventListener('scroll',e=>{if(e.target===document||e.target===document
 
 
 <script id="amo-v3118-pos-version">
-window.AMO_BUILD_VERSION="V31.9";
+window.AMO_BUILD_VERSION="V31.10";
 </script>
 
 <script id="amo-v3126-enhancements">
@@ -11774,6 +11774,7 @@ document.addEventListener('keydown',e=>{if(!$('exam')?.classList.contains('activ
 <script id="amo-v3131-update-history">
 (function(){
 const AMO_UPDATE_HISTORY=[
+{version:'V31.10',date:'2026-12-27',items:['横屏答题和短句练习合并顶部操作栏，练习设置移至退出沉浸左侧，可点空白处收起。','调整横屏答题的中越文、判分提示和底部操作区，长题可局部滚动。','调整键盘弹出时的题目、输入框和提交位置，兼顾听写、跟读和词汇编辑。旋转屏幕时重新计算可用高度。']},
 {version:'V31.9',date:'2026-12-27',items:["新增简洁布局。手机竖屏采用五项底部导航，右上角打开更多功能。可在设置或文字与显示中切回经典布局。","首页显示最近课文和三个可调整的每日目标。没有课文时可以试读双语示例，保存前不会加入课文库。","词汇增加收藏和快捷筛选。原词性、关联、排序和分类工具保留在筛选与管理中。","读文章增加专注模式、全文朗读和字号入口。保留课文搜索、逐段翻译、重点词汇、阅读位置及查词返回。","答题和练习短句可收起设置，调整小屏留白、键盘和底部操作区。保留原有判分和学习记录。","封面使用内嵌 WebP，并合并保存重复样式，减小文件体积。简洁布局、每日目标、每日计数与收藏独立保存在本机此浏览器。"]},
 {version:'V31.8',date:'2026-12-27',items:["首页可以从上次阅读的课文继续，显示文章标题和阅读进度。优化手机上的统计卡片、分类和夜间显示。","选课文时支持按标题查找，可以省略越南语声调。筛选不会切换正在阅读的文章，清空后可定位当前课文。","词汇页显示筛选状态、匹配数量和当前范围。清除筛选时保留搜索词。中文和越南语输入法选词期间暂停重复刷新。","短句练习区分正常题量和异常提示，优化阅读标记、键盘焦点和小屏按钮。修正越南语界面部分分类数量提示。","精简离线拼音表和页面代码，减少词汇筛选、拼音查询和文章标词的重复计算。保留旧版数据格式及更新记录。"]},
 {version:'V31.7',date:'2026-12-23',items:['修复手机竖屏练习短句切换下一题、上一题、随机题目的滚动定位，缩减空白并兼容键盘与可视视口变化；保留判题、统计和错题逻辑。','读文章的收起/展开正文按钮移至常用操作栏；修复当前课文高亮及列表内定位，保留原有阅读设置和菜单关闭机制。','增加按可见阅读位置更新进度与本机阅读书签，保留已有进度，完成阅读按钮仍负责100%。','合并水果与植物蔬菜为植物果蔬，新增社会民生，保持30大类；旧分类读取兼容，不批量重写词库或手工分类。','增强旧数据异常时的备份写入保护，减少重复定位、进度保存和文章列表渲染。']},
@@ -19253,7 +19254,11 @@ const min=sentence?17:18,max=(sentence?32:36)*scale,floor=min*scale;
 if(!element.textContent.trim()||element.querySelector('button'))return;
 const maxLines=sentence?2.35:2.2,width=element.clientWidth;if(width<30)return;
 let size=enabled?max:((sentence?26:29)*scale);
-function apply(x){element.style.setProperty('--amo197-title-px',x.toFixed(1)+'px');element.style.setProperty('font-size',x.toFixed(1)+'px','important');}
+function apply(x){if(document.body.classList.contains('amo200-immersive')){
+if(sentence&&document.body.classList.contains('amo202-sentence-typing'))x=Math.min(x,21);
+if(!sentence&&document.getElementById('quiz').classList.contains('amo201-answered'))x=Math.min(x,element.textContent.trim().length>10?24:29);
+if(!sentence&&document.body.classList.contains('amo202-quiz-typing'))x=Math.min(x,23);
+}element.style.setProperty('--amo197-title-px',x.toFixed(1)+'px');element.style.setProperty('font-size',x.toFixed(1)+'px','important');}
 apply(size);
 if(enabled){
 for(let i=0;i<24&&size>floor;i++){
@@ -19615,7 +19620,7 @@ updateLabels();
 function schedule(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;update()});}
 function exit(){state.manualExit=true;schedule();}
 function createHeaderShortcut(){const nav=document.querySelector('.header .nav');if(!nav||byId('amo200HeaderSettings'))return;const button=document.createElement('button');button.id='amo200HeaderSettings';button.type='button';button.textContent='⚙';button.title='文字与横屏布局设置';button.setAttribute('aria-label','文字与横屏布局设置');button.addEventListener('click',()=>window.openAmoDisplaySettings?.());nav.insertBefore(button,nav.firstChild);}
-function createBar(){if(byId('amo200StudyBar'))return;const bar=document.createElement('div');bar.id='amo200StudyBar';bar.className='amo200-study-bar';bar.hidden=true;bar.innerHTML='<span class="amo200-study-caption" id="amo200ActiveStudyLabel">沉浸学习</span><button type="button" class="amo200-exit" id="amo200ExitFocus" aria-label="退出横屏沉浸">退出沉浸</button>';bar.querySelector('button').addEventListener('click',exit);(byId('quiz')||document.body).prepend(bar);}
+function createBar(){if(byId('amo200StudyBar'))return;const bar=document.createElement('div');bar.id='amo200StudyBar';bar.className='amo200-study-bar';bar.hidden=true;bar.innerHTML='<span class="amo200-study-caption" id="amo200ActiveStudyLabel">沉浸学习</span><button type="button" class="amo200-exit" id="amo200ExitFocus" aria-label="退出横屏沉浸">退出沉浸</button>';bar.querySelector('button').addEventListener('click',exit);const trigger=document.createElement('button');trigger.type='button';trigger.id='amo310Settings';trigger.className='amo200-exit';trigger.textContent='练习设置';trigger.setAttribute('aria-expanded','false');bar.insertBefore(trigger,bar.lastElementChild);(byId('quiz')||document.body).prepend(bar);}
 function createQuizSubmit(){const actions=document.querySelector('#quiz .quiz-main-actions');if(!actions||byId('amo200KeyboardSubmit'))return;const b=document.createElement('button');b.id='amo200KeyboardSubmit';b.type='button';b.className='btn btn-primary';b.textContent='提交';b.hidden=true;b.addEventListener('click',()=>{const actual=byId('quizOptions')?.querySelector('.quiz-submit-btn');if(actual&&!actual.disabled){actual.click();schedule();}});actions.prepend(b);}
 function createFilters(){const row=document.querySelector('#words .amo-word-search-row');if(!row||byId('amo200WordFilterToggle'))return;const b=document.createElement('button');b.type='button';b.id='amo200WordFilterToggle';b.className='btn btn-small amo200-word-filters-btn';b.textContent='⚙ 筛选';b.setAttribute('aria-expanded','false');b.addEventListener('click',()=>{const show=!document.body.classList.contains('amo200-word-filters');document.body.classList.toggle('amo200-word-filters',show);b.setAttribute('aria-expanded',String(show));});row.append(b);document.addEventListener('pointerdown',e=>{if(!e.target.closest('#words>.toolbar')&&document.body.classList.contains('amo200-word-filters')){document.body.classList.remove('amo200-word-filters');b.setAttribute('aria-expanded','false');}},{passive:true});}
 function createPrefs(){const dialog=byId('amoDisplayDialog');if(!dialog||byId('amo200LandscapePrefs'))return;const box=document.createElement('details');box.id='amo200LandscapePrefs';box.className='amo-setting-group amo-advanced';box.innerHTML='<summary>横屏学习布局 <span>自动沉浸 · 紧凑适配</span></summary><p class="amo-setting-hint">只影响 iPhone 横屏；竖屏沿用原有布局。手动退出沉浸后，本次横屏练习不再强制进入。</p><label class="amo192-card-control">横屏布局 <select id="amo200Mode" class="select"><option value="auto">自动沉浸（推荐）</option><option value="compact">仅紧凑布局</option><option value="normal">保持普通布局</option></select></label><label class="amo192-card-control">自动沉浸范围 <select id="amo200Scope" class="select"><option value="both">答题＋练习短句</option><option value="quiz">仅答题</option></select></label><label class="amo192-card-control">横屏布局密度 <select id="amo200Density" class="select"><option value="compact">紧凑（推荐）</option><option value="comfortable">舒适</option></select></label>';
@@ -20174,6 +20179,33 @@ body.theme-night{--amo318-accent:#89decb;--amo318-wash:rgba(92,210,180,.12)}
 @media(prefers-reduced-motion:reduce){.app .page.active>.hero,.app .page.active,.app #wordList,.app #wordList .word-card,.app .btn,.app .header .nav button,.app .amo-article-progress-bar{transition:none!important;animation:none!important}
 }
 </style>
+<style id="amo310ui">@layer amo310{body.amo200-immersive .app>.main{padding:3px max(7px,env(safe-area-inset-right)) 4px max(7px,env(safe-area-inset-left))!important;width:100%!important;box-sizing:border-box!important}
+body.amo200-immersive :is(#a319quizBar,#a319practiceBar){display:none!important}
+body.amo200-immersive #amo200StudyBar{gap:22px!important;height:36px!important;max-height:36px!important;min-height:36px!important}
+#amo310Settings{color:var(--aBlue,#0768bc)!important;background:transparent!important;border:0!important;font-weight:600!important}
+body.amo200-immersive :is(#quiz,#sentenceReading).active.amo310open>.toolbar{display:flex!important;flex-wrap:wrap!important;position:fixed!important;inset:42px max(12px,env(safe-area-inset-right)) auto auto!important;width:min(660px,88vw)!important;max-height:calc(100dvh - 55px)!important;overflow:auto!important;z-index:2000!important;background:var(--solid-surface,var(--card,#fff))!important;box-shadow:0 8px 30px #0003!important;padding:12px!important;border-radius:15px!important;box-sizing:border-box!important}
+body.amo200-immersive:not(.amo202-quiz-typing) #quiz.amo201-answered .quiz-main-actions{height:var(--a310actions,86px)!important;min-height:0!important;max-height:none!important;flex:0 0 var(--a310actions,86px)!important;gap:6px!important}
+body.amo200-immersive #quiz.amo201-answered .quiz-question-row{align-items:safe center!important;justify-content:safe center!important;overflow-y:auto!important;min-height:0!important;box-sizing:border-box!important}
+body.amo200-immersive #quiz.amo201-answered #quizWord{height:auto!important;max-height:none!important;min-height:0!important;line-height:1.12!important;margin:0!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.amo200-immersive #quiz.amo201-answered #quizWord :is(.quiz-chinese,.quiz-chinese-line){font-size:var(--a310zh,25px)!important;line-height:1.12!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.amo200-immersive #quiz.amo201-answered #quizResult{max-height:23vh!important;overflow-y:auto!important;padding:2px!important;margin:0!important}
+body.amo200-immersive #quiz.amo201-answered #quizWord,body.amo200-immersive #quiz.amo201-answered #quizWord :is(.quiz-vietnamese,.quiz-vi,.quiz-answer-line){font-size:var(--a310vi,22px)!important;line-height:1.16!important}
+body.amo202-quiz-typing #quiz.active,body.amo202-sentence-typing #sentenceReading.active{height:var(--a310h)!important;max-height:var(--a310h)!important;min-height:0!important;top:var(--a310top)!important;padding:3px max(8px,env(safe-area-inset-right)) 3px max(8px,env(safe-area-inset-left))!important;box-sizing:border-box!important}
+body:is(.amo202-quiz-typing,.amo202-sentence-typing) :is(#amo200StudyBar,#amoSentenceMicControls,#amoSentenceMicBtn,#amo184SentenceTools,.amo188-focus-bar,.amo195-sentence-actions>button:not(#amo195Submit)){display:none!important}
+body.amo202-sentence-typing #amo195SentenceEntry{padding:0 100px 0 0!important;margin:0!important;width:100%!important;box-sizing:border-box!important;overflow:hidden!important;display:flex!important;align-items:center!important}
+body.amo202-sentence-typing #amo195SentenceEntry>:not(:has(#sentenceReadingInput)):not(#sentenceReadingInput){display:none!important}
+body.amo202-sentence-typing #sentenceReadingInput{min-height:40px!important;height:var(--a310input,48px)!important;max-height:calc(var(--a310h) - 12px)!important;padding:7px 10px!important;line-height:1.3!important;font-size:16px!important;overflow-y:auto!important;box-sizing:border-box!important}
+body.amo202-sentence-typing #sentenceReadingQuestion,body.amo202-quiz-typing #quizWord{font-size:clamp(16px,4.6vh,22px)!important;line-height:1.15!important;margin:0!important;overflow-y:auto!important;max-height:100%!important}
+body.amo202-sentence-typing .speech-question-wrap{align-items:safe center!important;margin:0!important;overflow:auto!important}
+body.amo310edit .modal.show:has(:focus),body.amo310edit .amo194-keyboard-modal:has(:focus){top:var(--a310top)!important;height:var(--a310h)!important;max-height:var(--a310h)!important;bottom:auto!important;box-sizing:border-box!important;overflow-y:auto!important;padding-block:4px!important}
+body.amo310edit .modal.show .modal-box:has(:focus){max-height:calc(var(--a310h) - 10px)!important;overflow-y:auto!important}
+@media(orientation:landscape) and (max-height:600px){body :is(#a319quizBar,#a319practiceBar)>h2{display:none!important}body :is(#a319quizBar,#a319practiceBar){margin:0!important;justify-content:flex-end!important}}
+body.amo200-immersive #quiz.amo201-answered .quiz-question-row{display:flex!important;flex-direction:column!important;gap:6px!important}
+body.amo200-immersive #quiz.amo201-answered .quiz-question-phrase,body.amo200-immersive #quiz.amo201-answered #quizInlineMeaning:not(:empty){position:static!important;flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;transform:none!important;line-height:1.22!important;padding-block:3px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+body.amo200-immersive #quiz.amo201-answered #quizInlineMeaning:not(:empty){display:block!important;font-size:var(--a310vi,21px)!important}
+body.amo202-sentence-typing #sentenceReadingQuestion{padding:6px 0!important;box-sizing:border-box!important;line-height:1.25!important}
+body.amo202-sentence-typing #amo195SentenceEntry{overflow:visible!important;padding-right:108px!important}
+}</style>
 <style id="amo-v319-ui">
 /* Amo V31.9 */
 html:not(.amo319) .a319star{display:none!important}
@@ -20532,7 +20564,7 @@ function layoutUI(){
 function chrome(){
  const pages=screenNames();
  const nav=(icons)=>pages.map(([id,key,title])=>b('to:'+id,(icons?icon(key):'')+'<span>'+title+'</span>','a319tab')).join('');
- header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.9</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
+ header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.10</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
  dock.innerHTML=nav(true);dock.setAttribute('aria-label',L('主要页面','Điều hướng'));
  tab.innerHTML=`<h2>${L('词汇','Từ vựng')}</h2>${b('filters',icon('menu')+L('筛选与管理','Bộ lọc'),'a319link')}`;
  tabs.innerHTML=[['all',L('全部','Tất cả')],['new',L('生词','Từ mới')],['remembered',L('已记住','Đã nhớ')],['star319',L('收藏','Đã lưu')]].map(([code,name])=>b('filter:'+code,name)).join('');
@@ -20817,5 +20849,57 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
-</body>
+<script id="amo310controller">(()=>{'use strict';
+const b=document.body,q=s=>document.querySelector(s),vv=window.visualViewport;
+let menu,frame=0;
+function hide(){if(!menu)return;menu.classList.remove('amo310open');menu=null;q('#amo310Settings')?.setAttribute('aria-expanded','false')}
+document.addEventListener('click',e=>{
+ const k=e.target.closest('#amo310Settings');
+ if(k){const was=menu;hide();if(!was){menu=k.closest('.page');menu.classList.add('amo310open');k.setAttribute('aria-expanded','true')}return}
+ if(menu&&!e.target.closest('.toolbar'))hide()
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+function px(k,n){const v=Math.round(n)+'px';if(b.style.getPropertyValue('--a310'+k)!==v)b.style.setProperty('--a310'+k,v)}
+function update(){
+ frame=0;
+ const wide=innerWidth>innerHeight,focus=document.activeElement;
+ if(menu&&(!menu.classList.contains('active')||!b.classList.contains('amo200-immersive')))hide();
+ const word=q('#quiz.active.amo201-answered #quizWord');
+ if(word&&wide){
+ const len=word.querySelector('.quiz-chinese')?.textContent.length||word.textContent.trim().length;
+ px('actions',innerHeight<355?70:86);px('zh',Math.min(len>16?21:len>9?25:30,Math.max(18,innerHeight*.07)));px('vi',Math.min(24,Math.max(17,innerHeight*.054)))
+ }
+ const editing=focus?.matches('input:not([type=checkbox],[type=radio],[type=range],[type=button],[type=submit]),textarea,[contenteditable=true]');
+ const height=vv?.height||innerHeight,top=Math.max(0,vv?.offsetTop||0);
+ const soft=innerHeight-height>55,ios=/iP(hone|od|ad)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+ const typing=b.matches('.amo202-quiz-typing,.amo202-sentence-typing');
+ const reserve=(soft||typing)?(ios?60:16):0;
+ const h=Math.max(68,Math.min(height-reserve,wide&&typing&&ios?150:Infinity));
+ px('h',h);px('top',top);
+ b.classList.toggle('amo310edit',!!editing&&soft);
+ if(!editing)return;
+ if(focus.id==='sentenceReadingInput'&&typing){
+ const rows=focus.value.split('\n').reduce((n,v)=>n+Math.max(1,Math.ceil(v.length/Math.max(10,(focus.clientWidth-22)/9))),0);
+ px('input',Math.min(h-16,Math.max(48,rows*21+18)));
+ if(focus.selectionEnd===focus.value.length)focus.scrollTop=focus.scrollHeight;
+ }
+ if(!soft||typing)return;
+ const r=focus.getBoundingClientRect(),bottom=top+h-6;
+ if(r.bottom>bottom||r.top<top+8){
+  const box=focus.closest('.modal-box,.amo194-keyboard-modal,.modal.show');
+  const diff=r.height>h-20?r.top-top-8:r.bottom>bottom?r.bottom-bottom:r.top-top-8;
+  if(box&&box.scrollHeight>box.clientHeight)box.scrollTop+=diff;
+  else window.scrollBy(0,diff)
+ }
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+function settle(){schedule();setTimeout(schedule,120);setTimeout(schedule,380)}
+for(const event of ['resize','orientationchange','focusin','focusout'])window.addEventListener(event,settle,{passive:true});
+vv?.addEventListener('resize',schedule);vv?.addEventListener('scroll',schedule);
+document.addEventListener('input',schedule);
+const ob=new MutationObserver(schedule);
+for(const e of [b,q('#quiz'),q('#sentenceReading')])ob.observe(e,{attributes:true,attributeFilter:['class']});
+ob.observe(q('#quizWord'),{childList:true,subtree:true});schedule()
+})();
+</script></body>
 </html>
