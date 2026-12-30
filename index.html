@@ -1,13 +1,13 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>阿莫自学助手 V31.12</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>阿莫自学助手 V31.13</title><style>
 #exact312{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px;white-space:nowrap;cursor:pointer}
 #precise312{width:18px;height:18px;accent-color:#0878df}
 #sample312,#report312 p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:inherit}
 #report312 summary{cursor:pointer;padding:10px 0}
 #pos312{min-width:115px}
 @media(max-width:700px){#words>.toolbar #exact312{order:1;flex:1 0 100%;justify-content:flex-start;min-height:32px}}
-.amo319 #a319dock,.amo319 #amoBackToTop,.amo319 #amo315ReturnArticle{translate:0 var(--shift312,0px)!important}
+
 .amo319.a319typing :is(#amoBackToTop,#amo315ReturnArticle,#a319dock){visibility:hidden!important;pointer-events:none!important}
-.amo319 #a319dock{transition:none!important;will-change:transform}
+.amo319 #a319dock{transition:none!important}
 .amo319 #words.active{padding-bottom:var(--aBottom,90px)}
 </style></head><body><p style="font:16px system-ui;color:#2263ad" id="hint311">正在校验本机学习数据…</p><button id="raw311">导出旧版原始数据（含私人设置）</button><noscript id="src311"><!DOCTYPE html>
 <html lang="zh-CN">
@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.12</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.13</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -2184,9 +2184,9 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
 #report312 summary{cursor:pointer;padding:10px 0}
 #pos312{min-width:115px}
 @media(max-width:700px){#words>.toolbar #exact312{order:1;flex:1 0 100%;justify-content:flex-start;min-height:32px}}
-.amo319 #a319dock,.amo319 #amoBackToTop,.amo319 #amo315ReturnArticle{translate:0 var(--shift312,0px)!important}
+
 .amo319.a319typing :is(#amoBackToTop,#amo315ReturnArticle,#a319dock){visibility:hidden!important;pointer-events:none!important}
-.amo319 #a319dock{transition:none!important;will-change:transform}
+.amo319 #a319dock{transition:none!important}
 .amo319 #words.active{padding-bottom:var(--aBottom,90px)}
 </style></head>
 <body>
@@ -2216,7 +2216,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.12">V31.12</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.13">V31.13</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -2341,7 +2341,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
       <button type="button" class="amo-reset-fonts" id="amo194ResetDetail">↺ 恢复词汇详情推荐设置</button>
     </details>
     <details class="amo-setting-group" id="audit312"><summary>词库检查</summary><p>仅预览，不修改数据。可在词汇详情手动核对后编辑。</p><button class="btn" type="button" onclick="Amo312.audit()">开始检查</button><div id="report312"></div></details>
-<div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.12</strong></div>
+<div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.13</strong></div>
 </section>
 </div>
 
@@ -3061,7 +3061,7 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 </div>
 <div class="card backup-card amo-update-history-card">
   <h3>🕘 历史更新记录</h3>
-  <p>当前版本：<strong data-amo-release-version>V31.12</strong></p>
+  <p>当前版本：<strong data-amo-release-version>V31.13</strong></p>
   <p>查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。</p>
   <button type="button" class="btn" onclick="openAmoUpdateHistory()">查看历史更新记录</button>
 </div>
@@ -5365,29 +5365,7 @@ $('types312').textContent=[...$('batchWordPos').options].slice(1).map(o=>o.value
 $('copy312').onclick=async()=>{
 const text=$('sample312').textContent;
 try{await navigator.clipboard.writeText(text);showToast('示例已复制')}catch{const r=document.createRange();r.selectNodeContents($('sample312'));getSelection().removeAllRanges();getSelection().addRange(r);showToast('已选中示例，请复制')}}
-const v=window.visualViewport,root=document.documentElement;
-let frame=0,settle,previous=0,hadKeyboard=false;
-function align(){
-frame=0;
-const nav=$('a319dock');if(!nav||!root.classList.contains('amo319'))return;
-const edit=document.activeElement?.matches('input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=button]),textarea,[contenteditable=true]');
-const inset=v&&Math.abs(v.scale-1)<.02?Math.max(0,Math.round(innerHeight-v.height-v.offsetTop)):0;
-const covered=inset>Math.max(115,innerHeight*.24);
-if(!edit)hadKeyboard=false;else if(covered)hadKeyboard=true;
-const typing=covered||!!edit&&!hadKeyboard;
-root.classList.toggle('a319typing',typing);
-if(typing||!nav.offsetHeight)return;
-const bottom=innerHeight-inset,rect=nav.getBoundingClientRect();
-const target=bottom-parseFloat(getComputedStyle(nav).bottom);
-const delta=Math.round(rect.bottom-target);
-if(Number.isFinite(delta)&&Math.abs(delta)>1){
-previous=Math.max(-innerHeight,Math.min(innerHeight,previous+delta));
-root.style.setProperty('--shift312',previous+'px')}
-}
-function schedule(){if(!frame)frame=requestAnimationFrame(align)}
-function settleView(){schedule();clearTimeout(settle);settle=setTimeout(()=>{previous=0;root.style.removeProperty('--shift312');const nav=$('a319dock');if(nav){nav.style.setProperty('will-change','auto');requestAnimationFrame(()=>{nav.style.removeProperty('will-change');schedule()})}},350)}
-for(const e of ['resize','pageshow','orientationchange','focusin','focusout','visibilitychange'])window.addEventListener(e,settleView,true);
-v?.addEventListener('resize',settleView);v?.addEventListener('scroll',schedule,{passive:true});settleView()
+
 }
 document.addEventListener('DOMContentLoaded',init);
 return {exact,pos,rank,matches,parts,reset,update,audit}
@@ -11360,7 +11338,7 @@ window.addEventListener('scroll',e=>{if(e.target===document||e.target===document
 
 
 <script id="amo-v3118-pos-version">
-window.AMO_BUILD_VERSION="V31.12";
+window.AMO_BUILD_VERSION="V31.13";
 </script>
 
 <script id="amo-v3126-enhancements">
@@ -11776,6 +11754,7 @@ document.addEventListener('keydown',e=>{if(!$('exam')?.classList.contains('activ
 <script id="amo-v3131-update-history">
 (function(){
 const AMO_UPDATE_HISTORY=[
+{version:'V31.13',date:'2026-12-30',items:['修订版：底栏按键盘可见状态显示，底部留白减少约三分之一，返回顶部按钮同步下移。','词汇搜索支持保留输入焦点滑动浏览，继续输入无需重新点选搜索框。']},
 {version:'V31.12',date:'2026-12-30',items:['调整手机底栏和返回顶部按钮在键盘收起、旋转后的定位。','新增精准搜索，匹配完整词及搭配，区分越南语声调。支持词性、分类及学习状态组合筛选。','家居用品更名为家居家电，兼容旧分类，细化场景规则，更新批量说明和示例。','移除关联管理菜单及专用代码，保留词汇详情与搭配。设置新增只读词库检查。']},
 {version:'V31.11',date:'2026-12-28',items:['学习数据迁移至 IndexedDB，保留旧记录，增加本机快照、重试与回读检查。','导出全部备份支持直接下载或系统分享，补齐收藏、学习目标及阅读书签，导出无需先写入本机。','修复横屏答错后显示答案和词汇详情重叠，减少重复统计和保存。']},
 {version:'V31.10',date:'2026-12-27',items:['横屏答题和短句练习合并顶部操作栏，练习设置移至退出沉浸左侧，可点空白处收起。','调整横屏答题的中越文、判分提示和底部操作区，长题可局部滚动。','调整键盘弹出时的题目、输入框和提交位置，兼顾听写、跟读和词汇编辑。旋转屏幕时重新计算可用高度。']},
@@ -19392,11 +19371,10 @@ $('amo199JointOpen').onclick=()=>openAudit('joint');$('amo199ExampleOpen').oncli
 }
 }
 function initSearch(){const search=$('wordSearch');if(!search||search.dataset.amo199Focus)return;search.dataset.amo199Focus='1';
-search.setAttribute('enterkeyhint','search');search.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&document.activeElement!==search){try{search.focus({preventScroll:true})}catch(_){search.focus()}}},{passive:true});
-search.addEventListener('click',()=>{if(document.activeElement!==search)search.focus({preventScroll:true})});
-search.addEventListener('compositionstart',()=>search.dataset.amo199Composing='1');search.addEventListener('compositionend',()=>delete search.dataset.amo199Composing);
-let lastTouch=0;search.addEventListener('pointerdown',()=>{lastTouch=performance.now();window.__amo199LastWordSearchGesture=lastTouch},true);
-document.addEventListener('focusin',e=>{if(e.target===search&&performance.now()-lastTouch<1200)search.dataset.amo199UserFocus='1';else if(e.target!==search)delete search.dataset.amo199UserFocus},true);
+search.setAttribute('enterkeyhint','search');
+search.addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();search.blur()}
+});
 }
 let kind='joint',records=[],page=0,selected=new Set(),scanning=false,stop=false,aiBusy=false,displayFilter='issues';const PAGE_SIZE=15;
 function overlay(){let d=$('amo199Overlay');if(d)return d;d=document.createElement('div');d.id='amo199Overlay';d.className='amo199-overlay';d.hidden=true;d.innerHTML=`<section class="amo199-dialog" role="dialog" aria-modal="true" aria-labelledby="amo199DialogTitle"><div class="amo199-head"><h3 id="amo199DialogTitle">词库检查</h3><button type="button" class="btn btn-small" id="amo199Close">关闭</button></div><p class="amo199-note" id="amo199Sub"></p><div class="amo199-actions" id="amo199MainActions"></div><progress id="amo199Progress" max="1" value="0" style="width:100%"></progress><p class="amo199-note" id="amo199Status" role="status" aria-live="polite"></p><div class="amo199-actions"><label><input type="checkbox" id="amo199OnlyIssues" checked> 只看疑似问题</label><button type="button" class="btn btn-small" id="amo199SelectPage">勾选本页可修改项</button><button type="button" class="btn btn-small" id="amo199ClearSelect">取消全部勾选</button></div><div id="amo199List"></div><div class="amo199-pager"><button type="button" class="btn btn-small" id="amo199Prev">上一页</button><span id="amo199PageNo"></span><button type="button" class="btn btn-small" id="amo199Next">下一页</button></div></section>`;document.body.append(d);
@@ -20393,14 +20371,14 @@ html.amo319:is([style*="--study-vi-color: #10786d;"],[style*="--study-vi-color: 
 .amo319 #a319dock .a319tab[aria-current]{color:var(--aBlue)!important;background:var(--aTint)!important}
 .amo319 body:not(.amo200-immersive,.amo189-immersive-on) #sentenceReading .quiz-box{background:var(--aPaper)!important;padding:0!important}
 @media(max-width:700px) and (orientation:portrait){
-.amo319 body{--aBottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.amo319 body{--amoDockGap313:calc((9px + env(safe-area-inset-bottom,0px)) * 2 / 3);--aBottom:calc(81px + var(--amoDockGap313))}
 .amo319 .app>.main{padding:9px 5% calc(34px + var(--aBottom))!important}
 .amo319 .app>.main:has(#quiz.active,#sentenceReading.active){padding-inline:4%!important}
 .amo319 .a319desktop{display:none!important}
 .amo319 .a319head{height:54px;width:92%}
 .amo319 .a319head .a319pair{gap:0;margin-right:-5px}
 #a319bar .a319brand{font-size:17px!important;gap:5px!important}
-.amo319 #a319dock{position:fixed!important;bottom:calc(9px + env(safe-area-inset-bottom,0px))!important;left:50%!important;transform:translateX(-50%)!important;z-index:175!important;width:min(94%,480px)!important;border-radius:42px!important;background:var(--aGlass)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px!important;border:1px solid var(--aLine)!important;box-shadow:0 3px 21px #1723401c,0 1px 3px #1827330a!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.amo319 #a319dock{position:fixed!important;bottom:var(--amoDockGap313)!important;inset-inline:0!important;margin-inline:auto!important;transform:none!important;z-index:175!important;width:min(94%,480px)!important;border-radius:42px!important;background:var(--aGlass)!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px!important;border:1px solid var(--aLine)!important;box-shadow:0 3px 21px #1723401c,0 1px 3px #1827330a!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .amo319 #a319dock .a319tab{flex-direction:column!important;gap:3px!important;font-size:clamp(12px,3.35vw,14px)!important;font-weight:550!important;min-height:54px!important;line-height:1.1!important;border-radius:28px!important;overflow-wrap:anywhere!important}
 .amo319 #a319dock .a319tab .a319ic{width:23px!important;height:23px!important}
 .amo319.a319typing #a319dock,.amo319 body:is(.amo200-immersive,.amo189-immersive-on,.amo-detail-open) #a319dock,.amo319 body:has(.modal.show,.amo-settings-overlay:not([hidden]),.amo-word-detail-overlay:not([hidden]),.amo-ai-modal:not([hidden]),.amo-ai-article-modal:not([hidden])) #a319dock{display:none!important}
@@ -20568,7 +20546,7 @@ function layoutUI(){
 function chrome(){
  const pages=screenNames();
  const nav=(icons)=>pages.map(([id,key,title])=>b('to:'+id,(icons?icon(key):'')+'<span>'+title+'</span>','a319tab')).join('');
- header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.12</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
+ header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.13</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
  dock.innerHTML=nav(true);dock.setAttribute('aria-label',L('主要页面','Điều hướng'));
  tab.innerHTML=`<h2>${L('词汇','Từ vựng')}</h2>${b('filters',icon('menu')+L('筛选与管理','Bộ lọc'),'a319link')}`;
  tabs.innerHTML=[['all',L('全部','Tất cả')],['new',L('生词','Từ mới')],['remembered',L('已记住','Đã nhớ')],['star319',L('收藏','Đã lưu')]].map(([code,name])=>b('filter:'+code,name)).join('');
@@ -20812,10 +20790,20 @@ function syncNight(){
   el.dataset.origTitle=title;el.dataset.origAriaLabel=title;
  }
 }
+let dockTimer313;
 function keyboard(){
- const input=document.activeElement,writing=input?.matches('textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),[contenteditable=true]');
- doc.classList.toggle('a319typing',!!writing);
+ const viewport=window.visualViewport;
+ const active=document.activeElement;
+ const writing=active?.matches('textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=button],[type=submit]),[contenteditable=true]');
+ const open=writing&&viewport&&Math.abs(viewport.scale-1)<0.03&&innerHeight-viewport.height>Math.max(100,innerHeight*0.18);
+ doc.classList.toggle('a319typing',!!open&&!document.hidden);
 }
+function checkDock313(){
+ keyboard();clearTimeout(dockTimer313);dockTimer313=setTimeout(keyboard,350)
+}
+window.visualViewport?.addEventListener('resize',checkDock313,{passive:true});
+for(const type of ['pageshow','resize','orientationchange'])window.addEventListener(type,checkDock313,{passive:true});
+document.addEventListener('visibilitychange',checkDock313);
 window.addEventListener('click',act,true);
 window.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.a319star')){e.preventDefault();e.stopPropagation();if(!e.repeat)e.target.click()}},true);
 document.addEventListener('focusin',keyboard);
@@ -20887,7 +20875,7 @@ function update(){
  px('input',Math.min(h-16,Math.max(48,rows*21+18)));
  if(focus.selectionEnd===focus.value.length)focus.scrollTop=focus.scrollHeight;
  }
- if(!soft||typing)return;
+ if(!soft||typing||focus.id==='wordSearch')return;
  const r=focus.getBoundingClientRect(),bottom=top+h-6;
  if(r.bottom>bottom||r.top<top+8){
   const box=focus.closest('.modal-box,.amo194-keyboard-modal,.modal.show');
@@ -20973,7 +20961,7 @@ function button(s,fn){const b=document.createElement('button');b.className='btn'
 line(title).style.fontWeight='bold';return {button,line,close:()=>el.close()}
 }
 function offer(blob,d,vi,problems){
-const fileName='Amo_V31.12_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+const fileName='Amo_V31.13_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
 const {button,line,close}=dialog(vi?'Sao lưu đầy đủ':'导出全部备份');
 line((blob.size/1048576).toFixed(2)+' MB · '+d.allWordsSnapshot.length+(vi?' từ · ':' 词 · ')+d.articles.length+(vi?' bài':' 篇文章'));
 line(vi?'Tệp có thể chứa khóa API. Chỉ lưu riêng tư.':'文件可能包含 API 密钥，请仅保存在私人位置。');
@@ -20986,7 +20974,7 @@ button(vi?'Chia sẻ / Lưu vào Tệp':'分享 / 存储到文件',async()=>{try
 button(vi?'Đóng':'关闭',close)
 }
 async function panel(){
-const {line,button,close}=dialog('本机存储与恢复 · V31.12');
+const {line,button,close}=dialog('本机存储与恢复 · V31.13');
 line((err|| (dirty.size?'等待保存':'已保存'))+' '+warning);
 const sizes={};for(const [k,v] of Object.entries(data)){const g=/reading|article/.test(k)?'文章':/quiz|progress|Stats|exam/.test(k)?'练习':/word|sentence|example/.test(k)?'词句':/settings/.test(k)?'设置与背景':'其他';sizes[g]=(sizes[g]||0)+new Blob([v]).size}
 line('当前数据估算（不含快照）\n'+Object.entries(sizes).map(([k,v])=>k+'  '+(v/1024).toFixed(1)+' KB').join('\n'));
