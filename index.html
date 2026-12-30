@@ -1,11 +1,22 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>阿莫自学助手 V31.11</title></head><body><p style="font:16px system-ui;color:#2263ad" id="hint311">正在校验本机学习数据…</p><button id="raw311">导出旧版原始数据（含私人设置）</button><noscript id="src311"><!DOCTYPE html>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>阿莫自学助手 V31.12</title><style>
+#exact312{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px;white-space:nowrap;cursor:pointer}
+#precise312{width:18px;height:18px;accent-color:#0878df}
+#sample312,#report312 p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:inherit}
+#report312 summary{cursor:pointer;padding:10px 0}
+#pos312{min-width:115px}
+@media(max-width:700px){#words>.toolbar #exact312{order:1;flex:1 0 100%;justify-content:flex-start;min-height:32px}}
+.amo319 #a319dock,.amo319 #amoBackToTop,.amo319 #amo315ReturnArticle{translate:0 var(--shift312,0px)!important}
+.amo319.a319typing :is(#amoBackToTop,#amo315ReturnArticle,#a319dock){visibility:hidden!important;pointer-events:none!important}
+.amo319 #a319dock{transition:none!important;will-change:transform}
+.amo319 #words.active{padding-bottom:var(--aBottom,90px)}
+</style></head><body><p style="font:16px system-ui;color:#2263ad" id="hint311">正在校验本机学习数据…</p><button id="raw311">导出旧版原始数据（含私人设置）</button><noscript id="src311"><!DOCTYPE html>
 <html lang="zh-CN">
 <head><style>@layer amo311{#quiz:not(.quiz-answer-complete) #amo191VocabDetailBtn,#quiz.quiz-answer-complete #quizShowAnswerBtn{display:none!important;pointer-events:none!important}}#modal311::backdrop{background:#11223366}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.11</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.12</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -1497,7 +1508,7 @@ body.amo-detail-open #wordActionModal.amo-word-action-front{overscroll-behavior:
 #words .amo-pos-dropdown-ai{display:flex;align-items:center;gap:6px;margin:4px 8px 2px;color:var(--muted);font-size:11px;line-height:1.4}
 #words .amo-pos-dropdown-ai::before{content:"";width:7px;height:7px;border-radius:50%;background:#9aa9b5;flex:0 0 auto}
 #words .amo-pos-dropdown-ai.ready::before{background:#24a06b;box-shadow:0 0 0 3px rgba(36,160,107,.12)}
-#words .amo-relation-dropdown>.amo-pos-dropdown-menu{width:min(330px,calc(100vw - 28px))}
+
 #wordActionModal.amo-word-action-front{z-index:12050!important;pointer-events:auto!important}
 #wordActionModal.amo-word-action-front .modal-box{position:relative;z-index:2!important}
 body.amo-detail-open #wordActionModal.amo-word-action-front{z-index:12050!important}
@@ -1773,8 +1784,8 @@ body #sentences select:focus,body #sentenceReading select:focus{border-color:var
  body.amo-global-glass-transparent :is( .help,.amo-batch-help,.amo-pinyin-help,.learning-note,.study-description ){background:var(--amo-glass-read-bg)!important;border-color:var(--amo-glass-read-border)!important;backdrop-filter:blur(var(--amo-glass-read-blur)) saturate(115%)!important;-webkit-backdrop-filter:blur(var(--amo-glass-read-blur)) saturate(115%)!important;color:var(--text)!important;opacity:1!important;}
  body.amo-global-glass-transparent .card .card,body.amo-global-glass-transparent #home>.card.card-padding .ui-language-setting-card{background:var(--amo-glass-l3-bg)!important;border-color:var(--amo-glass-l3-border)!important;backdrop-filter:blur(var(--amo-glass-l3-blur)) saturate(125%)!important;-webkit-backdrop-filter:blur(var(--amo-glass-l3-blur)) saturate(125%)!important;}
  body.theme-night.amo-global-glass-transparent{--amo-glass-l1-bg:rgba(27,44,50,.80);--amo-glass-l1-border:rgba(255,255,255,.15);--amo-glass-l2-bg:rgba(33,53,59,.86);--amo-glass-l2-border:rgba(255,255,255,.14);--amo-glass-l3-bg:rgba(36,58,64,.92);--amo-glass-l3-border:rgba(255,255,255,.13);--amo-glass-read-bg:rgba(36,58,64,.96);--amo-glass-read-border:rgba(255,255,255,.12);}
- body.amo-global-glass-transparent :is( select,.select,option,optgroup,.amo-category-menu,.amo-pos-dropdown-menu,.amo-relation-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"] ){background:var(--popup-surface,var(--card))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
-body.theme-night.amo-global-glass-transparent :is( select,.select,option,optgroup,.amo-category-menu,.amo-pos-dropdown-menu,.amo-relation-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"] ){background:var(--popup-surface,var(--solid-surface,var(--card)))!important;}
+ body.amo-global-glass-transparent :is( select,.select,option,optgroup,.amo-category-menu,.amo-pos-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"] ){background:var(--popup-surface,var(--card))!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+body.theme-night.amo-global-glass-transparent :is( select,.select,option,optgroup,.amo-category-menu,.amo-pos-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"] ){background:var(--popup-surface,var(--solid-surface,var(--card)))!important;}
  body.theme-night #customPinyinCard .amo-pinyin-help,html.amo-initial-night body #customPinyinCard .amo-pinyin-help{background:rgba(25,39,53,.86)!important;color:#e9f1f7!important;border:1px solid rgba(150,184,207,.22)!important;box-shadow:none!important;}
 body.theme-night #customPinyinCard .amo-pinyin-help code,html.amo-initial-night body #customPinyinCard .amo-pinyin-help code{display:inline-block;background:rgba(68,93,114,.36)!important;color:#e7fbf5!important;border:1px solid rgba(150,184,207,.20)!important;}
  body.theme-wallpaper{background-size:100% 100%,cover!important;background-position:center center,center center!important;background-repeat:no-repeat,no-repeat!important;background-attachment:fixed,fixed!important;}
@@ -2060,8 +2071,8 @@ to{opacity:.72;transform:translate3d(0,100%,0)}
 :root{--amo-dropdown-solid-bg:#ffffff;--amo-dropdown-solid-text:#18263a;--amo-dropdown-solid-border:#cfd7e3;--amo-dropdown-solid-hover:#edf4ff;--amo-dropdown-solid-selected:#dbeafe;--amo-dropdown-solid-selected-text:#10335d;}
  body select,body .select{color-scheme:light!important;}
 body select option,body select optgroup{background:#ffffff!important;color:#18263a!important;}
- .amo-category-picker>.amo-category-menu,#words .amo-pos-dropdown-menu,#words .amo-relation-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"]{background:var(--amo-dropdown-solid-bg)!important;color:var(--amo-dropdown-solid-text)!important;border:1px solid var(--amo-dropdown-solid-border)!important;border-radius:6px!important;box-shadow:0 8px 24px rgba(15,23,42,.18)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-y:auto!important;scrollbar-gutter:stable both-edges;}
-.amo-category-picker>.amo-category-menu,#words .amo-pos-dropdown-menu,#words .amo-relation-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"]{padding:4px!important;max-height:min(360px,62vh)!important;}
+ .amo-category-picker>.amo-category-menu,#words .amo-pos-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"]{background:var(--amo-dropdown-solid-bg)!important;color:var(--amo-dropdown-solid-text)!important;border:1px solid var(--amo-dropdown-solid-border)!important;border-radius:6px!important;box-shadow:0 8px 24px rgba(15,23,42,.18)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-y:auto!important;scrollbar-gutter:stable both-edges;}
+.amo-category-picker>.amo-category-menu,#words .amo-pos-dropdown-menu,.quiz-round-menu,.dropdown-menu,[role="menu"]{padding:4px!important;max-height:min(360px,62vh)!important;}
 .amo-category-menu .amo-category-option,#words .amo-pos-dropdown-item,.quiz-round-option,.dropdown-menu button,[role="menu"] > button,[role="menuitem"]{display:block;width:100%;text-align:left;background:transparent!important;color:var(--amo-dropdown-solid-text)!important;border:0!important;border-radius:4px!important;padding:8px 10px!important;line-height:1.35!important;min-height:auto!important;box-shadow:none!important;font-weight:500!important;}
 .amo-category-menu .amo-category-option:hover,.amo-category-menu .amo-category-option:focus-visible,#words .amo-pos-dropdown-item:hover,#words .amo-pos-dropdown-item:focus-visible,.quiz-round-option:hover,.quiz-round-option:focus-visible,.dropdown-menu button:hover,.dropdown-menu button:focus-visible,[role="menu"] > button:hover,[role="menuitem"]:hover,[role="menuitem"]:focus-visible{background:var(--amo-dropdown-solid-hover)!important;color:var(--amo-dropdown-solid-text)!important;outline:none!important;}
 .amo-category-menu .amo-category-option.selected,.quiz-round-option.active,[role="menuitem"][aria-selected="true"]{background:var(--amo-dropdown-solid-selected)!important;color:var(--amo-dropdown-solid-selected-text)!important;font-weight:700!important;}
@@ -2166,6 +2177,17 @@ body.amo194-background-locked{position:fixed!important;top:var(--amo194-lock-y,0
 .amo194-sense small{color:var(--muted)}
 .amo194-regen{font-size:11px;min-height:34px}
 .amo-ai-result-item:has(.amo194-regen) .amo185-result-row{flex-wrap:wrap}
+</style><style>
+#exact312{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px;white-space:nowrap;cursor:pointer}
+#precise312{width:18px;height:18px;accent-color:#0878df}
+#sample312,#report312 p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:inherit}
+#report312 summary{cursor:pointer;padding:10px 0}
+#pos312{min-width:115px}
+@media(max-width:700px){#words>.toolbar #exact312{order:1;flex:1 0 100%;justify-content:flex-start;min-height:32px}}
+.amo319 #a319dock,.amo319 #amoBackToTop,.amo319 #amo315ReturnArticle{translate:0 var(--shift312,0px)!important}
+.amo319.a319typing :is(#amoBackToTop,#amo315ReturnArticle,#a319dock){visibility:hidden!important;pointer-events:none!important}
+.amo319 #a319dock{transition:none!important;will-change:transform}
+.amo319 #words.active{padding-bottom:var(--aBottom,90px)}
 </style></head>
 <body>
 <script id="amo-early-body-theme">
@@ -2194,7 +2216,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.11">V31.11</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.12">V31.12</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -2318,7 +2340,8 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
       </div>
       <button type="button" class="amo-reset-fonts" id="amo194ResetDetail">↺ 恢复词汇详情推荐设置</button>
     </details>
-    <div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.11</strong></div>
+    <details class="amo-setting-group" id="audit312"><summary>词库检查</summary><p>仅预览，不修改数据。可在词汇详情手动核对后编辑。</p><button class="btn" type="button" onclick="Amo312.audit()">开始检查</button><div id="report312"></div></details>
+<div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.12</strong></div>
 </section>
 </div>
 
@@ -2369,7 +2392,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
             <input class="search" id="wordSearch" placeholder="搜索越南语或中文...">
             <button type="button" id="wordSearchClearBtn" class="btn btn-small amo-word-search-clear" onclick="clearWordSearch()" aria-label="清空词汇搜索">清空</button>
             <button type="button" id="wordNavBackBtn" class="btn btn-small amo-word-nav-back" onclick="goBackWordNavigation()" hidden aria-label="返回上一次词汇界面">← 返回</button>
-        </div>
+        </div><label id="exact312"><input type="checkbox" id="precise312" onchange="Amo312.update()">精准搜索</label>
         <div class="toolbar-right">
             <details class="amo-pos-dropdown" id="amoPosDropdown">
                 <summary class="btn btn-small amo-pos-dropdown-trigger" aria-label="打开词性管理">词性管理 <span aria-hidden="true">⌄</span></summary>
@@ -2380,15 +2403,9 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
                     <div class="amo-pos-dropdown-note">词性与场景分类均采用“本地规则优先 + DeepSeek 辅助”。场景分类只自动处理空分类、待确认和旧版自动分类；用户手工修正的其它分类不会被覆盖。</div>
                 </div>
             </details>
-            <details class="amo-pos-dropdown amo-relation-dropdown" id="amoRelationDropdown">
-                <summary class="btn btn-small amo-pos-dropdown-trigger" aria-label="打开关联管理">关联管理 <span aria-hidden="true">⌄</span></summary>
-                <div class="amo-pos-dropdown-menu" role="menu">
-                    <button class="amo-pos-dropdown-item" type="button" role="menuitem" onclick="this.closest('details').removeAttribute('open');autoLinkVocabularyRelations()">一键补全关联</button>
-                    <button class="amo-pos-dropdown-item" type="button" role="menuitem" onclick="this.closest('details').removeAttribute('open');inspectVocabularyRelations()">检查关联</button>
-                    <div class="amo-pos-dropdown-note">补全时只新增明确关系，并自动避免 related / collocation 重复；“检查关联”只报告问题，不删除数据。</div>
-                </div>
-            </details>
-            <button type="button" class="btn btn-small amo-hv-vocab-entry" onclick="showHanVietPage()">🀄 汉越词</button>
+            <select class="select" id="pos312" aria-label="词性筛选" onchange="Amo312.update()"><option value="">全部词性</option><option value="名词">名词</option><option value="动词">动词</option><option value="形容词">形容词</option><option value="副词">副词</option><option value="代词">代词</option><option value="数词">数词</option><option value="量词">量词</option><option value="介词">介词</option><option value="连词">连词</option><option value="助词">助词</option><option value="感叹词">感叹词</option><option value="疑问词">疑问词</option><option value="指示词">指示词</option><option value="时间词">时间词</option><option value="方位词">方位词</option><option value="情态词">情态词</option><option value="问候语">问候语</option><option value="固定短语">固定短语</option><option value="成语/惯用语">成语/惯用语</option><option value="?">未标注词性</option></select>
+<button class="btn btn-small" type="button" onclick="document.getElementById('amo318All').click()">重置筛选</button>
+<button type="button" class="btn btn-small amo-hv-vocab-entry" onclick="showHanVietPage()">🀄 汉越词</button>
             <select class="select" id="wordFilter" onchange="currentWordPage=1;renderWords()">
                 <option value="new">只看生词</option>
                 <option value="reinforce">需加强记忆</option>
@@ -2820,22 +2837,15 @@ document.currentScript.restore=n=>{let el=document.currentScript;while(n--){el=e
         <details class="help amo-batch-help amo-batch-instructions" id="batchWordInstructions">
             <summary><span><strong>添加词汇说明</strong><small>格式、引号与例句写法</small></span><span class="amo-help-chevron" aria-hidden="true">⌄</span></summary>
             <div class="amo-help-content">
-            每行一个词汇，只需要使用：<br><br>
-            <code>xin chào=你好</code><br>
-            <code>cảm ơn=谢谢</code><br>
-            <code>xin lỗi=对不起</code><br><br>
-            也支持带引号的格式：<br>
-            <code>"xin chào"="你好"</code><br>
-            <code>"cảm ơn"="谢谢"</code>
-            <br><br>
-            等号 <strong>=</strong> 两边可使用「越南语=中文」或「中文=越南语」，系统按文字自动识别。<br>
-            <code>位置=vị trí</code><br><code>ngân hàng=银行</code><br><br>
-            推荐格式：<code>越南语=中文=词性=分类=例句</code><br>
-            例如：<code>mưa lớn=大雨=名词=天气=Chiều nay có thể có mưa lớn.（今天下午可能有大雨）</code><br>
-            第三列词性支持 noun/N/名、verb/V/动、adj/形 等写法并自动标准化；第四列留空时先用本地场景规则判断，不明确且已启用 DeepSeek 时再由 AI 辅助；第五列保存为越南语例句。用户明确填写的分类优先，不会被自动分类覆盖。旧版「越南语=中文」以及部分旧四列格式继续兼容。
-            </div>
-        </details>
-        <div class="amo-batch-options">
+            每行一个词汇，使用英文等号分隔。前两列支持中越互换及带引号格式。<br>
+<strong>越南语=中文=词性=分类=越南语例句（中文翻译）</strong>
+<pre id="sample312">tủ lạnh=冰箱=名词=家居家电=Tôi vừa mua một chiếc tủ lạnh mới.（我刚买了一台新冰箱。）
+khởi động=热身=动词=运动健身=Bạn nên khởi động trước khi tập thể dục.（运动前你应该先热身。）</pre><button type="button" class="btn" id="copy312">复制示例</button>
+<p>简写 <code>tủ lạnh=冰箱</code></p>
+<p>自动分类 <code>tủ lạnh=冰箱=名词==Nhà tôi có một chiếc tủ lạnh.（我家有一台冰箱。）</code></p>
+<p>词性或分类留空时保留等号。每行指定值优先，其次使用下方默认值，再用本地规则判断。已启用的 AI 可辅助不明确的分类。例句可省略，中文翻译写在末尾括号内。</p>
+<details><summary>查看 30 个分类</summary><p id="cats312"></p></details><details><summary>查看支持的词性</summary><p id="types312"></p></details></div></details>
+<div class="amo-batch-options">
             <label for="batchWordCategory"><strong>默认场景分类：</strong></label>
             <select id="batchWordCategory" class="select" style="margin-left:8px;"></select><br>
             <label for="batchWordPos"><strong>默认词性：</strong></label><select id="batchWordPos" class="select" aria-label="批量添加默认词性"><option value="">自动判断（优先使用每行第三列）</option><option value="名词">名词</option><option value="动词">动词</option><option value="形容词">形容词</option><option value="副词">副词</option><option value="代词">代词</option><option value="数词">数词</option><option value="量词">量词</option><option value="介词">介词</option><option value="连词">连词</option><option value="助词">助词</option><option value="感叹词">感叹词</option><option value="疑问词">疑问词</option><option value="指示词">指示词</option><option value="时间词">时间词</option><option value="方位词">方位词</option><option value="情态词">情态词</option><option value="问候语">问候语</option><option value="固定短语">固定短语</option><option value="成语/惯用语">成语/惯用语</option></select><br>
@@ -2847,9 +2857,8 @@ document.currentScript.restore=n=>{let el=document.currentScript;while(n--){el=e
             <button class="btn amo-ai-generate-btn amo-ai-root-trigger" type="button" onclick="openAIVocabGenerator('root')">✨ AI词根生词</button>
             <span class="amo-ai-generate-note">先预览、可编辑，再加入批量输入区；不会直接写入正式词库。</span>
         </div>
-        <textarea id="batchWords" placeholder="quả chanh vàng=黄柠檬=名词=水果=Quả chanh vàng này rất thơm.
-công việc=工作/事情=名词=工作=Hôm nay tôi có nhiều công việc.
-mưa lớn=大雨=名词=天气=Chiều nay có thể có mưa lớn."></textarea>
+        <textarea id="batchWords" placeholder="tủ lạnh=冰箱=名词=家居家电=Tôi vừa mua một chiếc tủ lạnh mới.（我刚买了一台新冰箱。）
+khởi động=热身=动词=运动健身=Bạn nên khởi động trước khi tập thể dục.（运动前你应该先热身。）"></textarea>
         <div style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="batchAddWords()">批量添加词汇</button>
             <button class="btn" id="undoWordBatchBtn" onclick="undoLastWordBatchAdd()">↶ 撤销上次添加</button>
@@ -3052,7 +3061,7 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 </div>
 <div class="card backup-card amo-update-history-card">
   <h3>🕘 历史更新记录</h3>
-  <p>当前版本：<strong data-amo-release-version>V31.11</strong></p>
+  <p>当前版本：<strong data-amo-release-version>V31.12</strong></p>
   <p>查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。</p>
   <button type="button" class="btn" onclick="openAmoUpdateHistory()">查看历史更新记录</button>
 </div>
@@ -3143,11 +3152,11 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 
 <script>
 const AmoCategories182=(()=>{
-const names=Object.freeze(['日常生活','家庭','工作','社交','城市相关','餐饮','购物','交通旅行','健康','教育学习','自然环境','情感心理','动作行为','性质状态','时间数量','金融经济','科技网络','日常口语','通用词汇','动物','植物果蔬','家居用品','服饰穿戴','工具设备','语法功能词','运动健身','文化娱乐','法律政务','建筑房产','社会民生']);
+const names=Object.freeze(['日常生活','家庭','工作','社交','城市相关','餐饮','购物','交通旅行','健康','教育学习','自然环境','情感心理','动作行为','性质状态','时间数量','金融经济','科技网络','日常口语','通用词汇','动物','植物果蔬','家居家电','服饰穿戴','工具设备','语法功能词','运动健身','文化娱乐','法律政务','建筑房产','社会民生']);
 const set=new Set(names),activeKey='amo_cat182_active',draftKey='amo_cat182_draft',undoKey='amo_cat182_undo';
 const aliases=[
 ['语法功能词',/^(语法功能词|语法|代词|介词|连词|助词|语气词|疑问词|副词|助动词)/],['运动健身',/^(运动健身|运动|体育|健身)/],['文化娱乐',/^(文化娱乐|娱乐|文化|音乐|电影|节日|艺术)/],['法律政务',/^(法律政务|法律|政务|证件|行政手续)/],['建筑房产',/^(建筑房产|房地产|房产|建筑|施工|工程)/],['植物果蔬',/^(植物果蔬|植物蔬菜|植物|蔬菜|花卉|水果|果品)/],['社会民生',/^(社会民生|民生|社会福利|社会保障|人口|慈善|社会问题)/],
-['家居用品',/^(家居用品|家具|家电|家用电器|厨具|日用品)/],['服饰穿戴',/^(服饰|衣物|服装|鞋帽|穿搭|饰品)/],['工具设备',/^(工具|设备|机械|五金)/],
+['家居家电',/^(家居家电|家具|家电|家用电器|厨具|日用品)/],['服饰穿戴',/^(服饰|衣物|服装|鞋帽|穿搭|饰品)/],['工具设备',/^(工具|设备|机械|五金)/],
 ['动物',/^(动物|鸟类|宠物|昆虫|野生动物|家畜)/],['城市相关',/^(城市相关|市政|公共服务|城市建设|城市管理|行政|政府|治安)/],
 ['日常口语',/^(日常口语|常用口语|口语|口头禅|口语表达|应答|回答|感叹)/],
 ['情感心理',/^(情感|情绪|心理|心情|恋爱|性格|感情)/],
@@ -3170,11 +3179,11 @@ const aliases=[
 ['通用词汇',/^(通用|时间|数字|颜色|情绪|性格|状态|动作|疑问|口语|语法|代词|形容词|副词|量词|数词|介词|连词|方向|程度)/]
 ];
 const objectGroups={
-'家居用品':'bàn|ghế|giường|tủ|tủ lạnh|quạt|quạt điện|máy lạnh|điều hòa|máy điều hòa|máy giặt|máy hút bụi|nồi|chảo|bát|đĩa|đũa|thìa|muỗng|ấm đun nước|đèn|gối|chăn|mền|rèm cửa|sofa|bàn ăn|bàn chải|khăn tắm|cốc|ly|kệ sách|tủ quần áo|nồi cơm điện|lò vi sóng',
+'家居家电':'bàn|ghế|giường|tủ|tủ lạnh|quạt|quạt điện|máy lạnh|điều hòa|máy điều hòa|máy giặt|máy hút bụi|nồi|chảo|bát|đĩa|đũa|thìa|muỗng|ấm đun nước|đèn|gối|chăn|mền|rèm cửa|sofa|bàn ăn|bàn chải|khăn tắm|cốc|ly|kệ sách|tủ quần áo|nồi cơm điện|lò vi sóng',
 '服饰穿戴':'quần áo|áo|áo sơ mi|áo thun|áo khoác|quần|quần dài|quần jeans|váy|đầm|giày|dép|tất|vớ|mũ|nón|thắt lưng|khăn quàng|túi xách|ví|nhẫn|vòng tay|dây chuyền|kính mắt',
 '工具设备':'kéo|búa|kìm|tuốc nơ vít|tua vít|cờ lê|mỏ lết|máy khoan|cưa|dây thừng|chìa khóa|ổ khóa|thước dây|xẻng|cuốc|máy móc|thiết bị|dụng cụ|ốc vít|đinh|bu lông'};
 const objectExact=new Map(Object.entries(objectGroups).flatMap(([c,vs])=>vs.split('|').map(v=>[v,c])));
-const objectZh=[['家居用品',/^(家具|桌子|椅子|床|柜子|冰箱|风扇|电风扇|空调|洗衣机|吸尘器|锅|炒锅|碗|盘子|筷子|勺子|水壶|灯|枕头|被子|窗帘|沙发|牙刷|浴巾|杯子|书架|衣柜|电饭锅|微波炉)$/],['服饰穿戴',/^(衣服|衬衫|T恤|外套|裤子|牛仔裤|裙子|连衣裙|鞋|鞋子|拖鞋|袜子|帽子|腰带|围巾|手提包|钱包|戒指|手镯|项链|眼镜)$/i],['工具设备',/^(剪刀|锤子|钳子|螺丝刀|扳手|电钻|锯子|绳子|钥匙|锁|卷尺|铲子|锄头|机械|设备|工具|螺丝|钉子|螺栓)$/]];
+const objectZh=[['家居家电',/^(家具|桌子|椅子|床|柜子|冰箱|风扇|电风扇|空调|洗衣机|吸尘器|锅|炒锅|碗|盘子|筷子|勺子|水壶|灯|枕头|被子|窗帘|沙发|牙刷|浴巾|杯子|书架|衣柜|电饭锅|微波炉)$/],['服饰穿戴',/^(衣服|衬衫|T恤|外套|裤子|牛仔裤|裙子|连衣裙|鞋|鞋子|拖鞋|袜子|帽子|腰带|围巾|手提包|钱包|戒指|手镯|项链|眼镜)$/i],['工具设备',/^(剪刀|锤子|钳子|螺丝刀|扳手|电钻|锯子|绳子|钥匙|锁|卷尺|铲子|锄头|机械|设备|工具|螺丝|钉子|螺栓)$/]];
 function objectCategory(w={}){const vi=String(w.vi||'').normalize('NFC').trim().toLowerCase();const senses=String(w.zh||'').trim().split(/[，,、/；;]+/).map(t=>t.trim()).filter(Boolean);const hits=new Set(senses.map(z=>objectZh.find(x=>x[1].test(z))?.[0]).filter(Boolean));if(hits.size===1&&senses.every(z=>objectZh.some(x=>x[0]===[...hits][0]&&x[1].test(z))))return[...hits][0];if(senses.length&&hits.size===1&&objectExact.get(vi)===[...hits][0])return[...hits][0];if(!senses.length)return objectExact.get(vi)||'';return'';}
 const semantic=[
 ['动物',/动物|宠物|小狗|狗$|猫$|老虎|狮子|大象|猴子|兔子|熊猫|蝴蝶|蚊子|蜜蜂|老鼠|野生动物|động vật|con chó|con mèo|con voi|con hổ|con khỉ/i],
@@ -3199,7 +3208,7 @@ const exactGroups={
 '时间数量':'một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|sáng|trưa|chiều|tối|đêm|mấy giờ|bao nhiêu|khi nào|hôm nay|ngày mai|hôm qua|bây giờ|luôn luôn',
 '餐饮':'ăn|uống|cơm|nước|đói|no|ngon|món ăn','日常生活':'ngủ|tắm|thức dậy|nhà|phòng|cửa|bàn|ghế','购物':'mua|bán|giá|đắt|rẻ','金融经济':'tiền|ngân hàng|đầu tư|lãi suất|thu nhập','社交':'xin chào|cảm ơn|xin lỗi|tạm biệt'};
 const exact=new Map(Object.entries(exactGroups).flatMap(([c,vs])=>vs.split('|').map(v=>[v,c])));
-function legacyName(v){v=clean(v);return v==='水果'||v==='植物蔬菜'?'植物果蔬':v==='城市'?'城市相关':v;}
+function legacyName(v){v=clean(v);if(/^(家居用品|家具用品)$/.test(v))return '家居家电';return v==='水果'||v==='植物蔬菜'?'植物果蔬':v==='城市'?'城市相关':v;}
 function byName(v){v=legacyName(v);if(v==='城市')return'城市相关';if(set.has(v))return v;if(!v||/^(待整理|待确认|未分类|无分类|其他|其它|综合|我的词)/.test(v))return'';return aliases.find(x=>x[1].test(v))?.[0]||'';}
 const specific314=[
 ['语法功能词',/^(vì|bởi vì|nếu|nhưng|hoặc|và|tuy nhiên|mặc dù|tuy|để|của|với|đã|đang|sẽ|chưa|cũng|rất|tôi|chúng tôi|chúng ta|họ|ai|gì)$/u,/^(因为|由于|如果|但是|然而|或者|和|尽管|虽然|为了|的|与|已经|正在|将要|尚未|也|很|我|我们|他们|谁|什么)$/],
@@ -3212,7 +3221,25 @@ const strict317Pairs=new Map([
 ...Object.entries({'dân số':'人口','dư luận':'舆论|社会舆论','cộng đồng':'社区|共同体|社群','an sinh xã hội':'社会保障','phúc lợi':'福利|社会福利','phúc lợi xã hội':'社会福利','từ thiện':'慈善|公益','bình đẳng':'平等','nghèo đói':'贫穷|贫困','hộ nghèo':'贫困户','bất bình đẳng':'不平等','già hóa dân số':'人口老龄化','người vô gia cư':'无家可归者','trợ cấp xã hội':'社会补助','dân cư':'居民|居住人口'}).map(([vi,zh])=>[vi,['社会民生',zh.split('|')]]),
 ...Object.entries({'trái cây':'水果','hoa quả':'水果','táo':'苹果','chuối':'香蕉','xoài':'芒果','cam':'橙子|橙','quýt':'橘子|橘|柑橘','bưởi':'柚子','nho':'葡萄','dưa hấu':'西瓜','dâu tây':'草莓','dứa':'菠萝|凤梨','thơm':'菠萝|凤梨','sầu riêng':'榴莲','mít':'菠萝蜜','đu đủ':'木瓜','nhãn':'龙眼','vải':'荔枝','chôm chôm':'红毛丹','thanh long':'火龙果','măng cụt':'山竹','ổi':'番石榴|芭乐','dừa':'椰子','chanh dây':'百香果','rau củ':'蔬菜','hạt giống':'种子','rau muống':'空心菜','khoai tây':'土豆|马铃薯','cà chua':'番茄|西红柿','dưa chuột':'黄瓜','cà tím':'茄子','hành tây':'洋葱','tỏi':'大蒜','ớt':'辣椒','rau cải':'青菜|芥菜','hoa hồng':'玫瑰|玫瑰花','cây cối':'树木|植物','cây xanh':'绿植|绿色植物|树木','rau xanh':'蔬菜|青菜','cà rốt':'胡萝卜','bắp cải':'卷心菜|包菜','hoa sen':'莲花|荷花','thực vật':'植物'}).map(([vi,zh])=>[vi,['植物果蔬',zh.split('|')]])
 ]);
-function strict314(w,vi,zh){const pair=strict317Pairs.get(vi);if(pair){const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);if(senses.length&&senses.every(z=>pair[1].includes(z)))return{category:pair[0],uncertain:false};return{category:byName(w.category||w.old)||'通用词汇',uncertain:true};}const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);const hits=specific314.filter(x=>x[1].test(vi)&&senses.length&&senses.every(z=>x[2].test(z)));if(hits.length===1)return{category:hits[0][0],uncertain:false};if(specific314.some(x=>x[1].test(vi)))return{category:hits[0]?.[0]||byName(w.category||w.old)||'通用词汇',uncertain:true};const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|语气词|助动词|疑问词)$/.test(pos)&&vi.split(/\s+/).length<=3&&senses.length)return{category:'语法功能词',uncertain:true};return null;}
+const rules312=[
+['家居家电',/^(tủ lạnh|máy giặt|máy sấy quần áo|máy sấy tóc|máy hút bụi|máy lạnh|điều hòa|máy điều hòa|quạt điện|lò vi sóng|nồi cơm điện|bếp từ|máy rửa bát|máy rửa chén|máy lọc nước|tủ quần áo|bàn ăn|bàn làm việc|ghế sofa|ti vi|tivi|đồ gia dụng)$/, /^(家电|家用电器|冰箱|洗衣机|吸尘器|微波炉|空调|电风扇|电饭锅|电饭煲|洗碗机|电磁炉|热水器|电视机|烘干机|床单|被套|洗衣液|拖把|扫帚|厨具|餐桌|衣柜|沙发)$/],
+['运动健身',/^(máy chạy bộ|máy tập|tạ tay|nâng tạ|tập tạ|hít đất|chống đẩy|nhảy dây|đạp xe|tập yoga|tập gym|thảm yoga|giãn cơ|khởi động trước khi tập)$/, /^(健身器材|热身|热身运动|跑步机|健身车|跳绳|拉伸|哑铃|举重|深蹲|俯卧撑|瑜伽垫)$/],
+['工具设备',/^(máy khoan|máy hàn|máy tiện|máy cắt|máy móc công nghiệp|cờ lê|búa|tua vít)$/, /^(工业机械|工业设备|电钻|螺丝刀|扳手|锤子|焊机|车床|切割机)$/],
+['科技网络',/^(khởi động lại |khởi động )?(máy tính|máy tính bảng|điện thoại|máy chủ|máy tính xách tay|bộ định tuyến|phần mềm|máy in)$/, /^(路由器|平板电脑|服务器|台式机|笔记本电脑|打印机|数码相机)$/],
+['金融经济',/^(lạm phát|nền kinh tế|tỷ giá|tăng trưởng kinh tế|suy thoái kinh tế|vốn đầu tư)$/, /^(通货膨胀|通胀|经济体|经济体系|汇率|经济增长)$/],
+['工作',/^(tan làm|đi làm|đồng nghiệp|cuộc họp|quy trình làm việc|phỏng vấn xin việc)$/, /^(招聘|同事|上班|下班|工作流程|开会|会议)$/],
+['健康',/^(thuốc giảm đau|thuốc kháng sinh|huyết áp|bác sĩ|bệnh viện)$/, /^(处方药|抗生素|止痛药|血压|发烧|感冒)$/],
+['餐饮',/^(gia vị|nước mắm|nước tương|nấu ăn|chiên|luộc|xào)$/, /^(调味品|烹饪|炒菜|酱油|鱼露)$/]];
+function strict314(w,vi,zh){
+vi=vi.normalize('NFC');const parts312=zh.split(/[，,、/；;]+/).map(t=>t.trim());
+const hits312=rules312.filter(([,v,z])=>v.test(vi)||parts312.some(x=>z.test(x)));
+if(hits312.length===1)return {category:hits312[0][0],uncertain:false};
+if(vi==='khởi động'||hits312.length>1){
+const ex=JSON.stringify(w.examples||[]).toLowerCase();
+const clues=[/健身|热身|运动前|tập thể dục|chạy bộ|tập gym/.test(ex),/电脑|máy tính|phần mềm/.test(ex)];
+if(vi==='khởi động'&&clues[0]!==clues[1])return {category:clues[0]?'运动健身':'科技网络',uncertain:false};
+return {category:'通用词汇',uncertain:true}}
+const pair=strict317Pairs.get(vi);if(pair){const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);if(senses.length&&senses.every(z=>pair[1].includes(z)))return{category:pair[0],uncertain:false};return{category:byName(w.category||w.old)||'通用词汇',uncertain:true};}const senses=zh.split(/[，,、/；;]+/).map(x=>x.trim()).filter(Boolean);const hits=specific314.filter(x=>x[1].test(vi)&&senses.length&&senses.every(z=>x[2].test(z)));if(hits.length===1)return{category:hits[0][0],uncertain:false};if(specific314.some(x=>x[1].test(vi)))return{category:hits[0]?.[0]||byName(w.category||w.old)||'通用词汇',uncertain:true};const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|语气词|助动词|疑问词)$/.test(pos)&&vi.split(/\s+/).length<=3&&senses.length)return{category:'语法功能词',uncertain:true};return null;}
 function semanticOnly(w={}){const vi=clean(w.vi).toLowerCase().replace(/[?!。！？,.…]+$/,'').trim(),zh=clean(w.zh);const strict=strict314(w,vi,zh);if(strict)return strict;const obj=objectCategory(w);if(obj)return{category:obj,uncertain:false};if(exact.has(vi))return{category:exact.get(vi),uncertain:!!zh&&(zh.split(/[，,、/；;]+/).filter(Boolean).length>1||!semantic.some(x=>x[0]===exact.get(vi)&&x[1].test(zh)))};if(/^(?:tùy (?:anh|em|bạn)|sao (?:vậy|thế)|thật (?:à|hả|không)|không sao(?: đâu)?|được rồi|thôi nào)[?!]?$/.test(vi))return{category:'日常口语',uncertain:false};const hits=[...new Map(semantic.filter(x=>x[1].test(zh+' '+vi)).map(x=>[x[0],x])).values()];const specific=hits.filter(x=>['动物','植物果蔬','城市相关'].includes(x[0]));if(specific.length===1&&vi.split(/\s+/).length<=4)return{category:specific[0][0],uncertain:true};if(hits.length===1)return{category:hits[0][0],uncertain:true};if(!hits.length){const pos=String(w.pos||'');if(/^(代词|介词|连词|助词|副词|语气词|助动词|疑问词)$/.test(pos))return{category:'通用词汇',uncertain:false};if(/^(数词|量词)$/.test(pos))return{category:'时间数量',uncertain:false};}return{category:hits[0]?.[0]||'通用词汇',uncertain:true};}
 function decide(w={},name=w.category){const direct=byName(name);if(direct)return{category:direct,uncertain:false};return semanticOnly(w);}
 function refine(w={},name=w.category){const sem=semanticOnly(w),direct=byName(name);if(!sem.uncertain)return sem;return{category:direct&&direct!=='通用词汇'?direct:sem.category||direct||'通用词汇',uncertain:true};}
@@ -4963,17 +4990,17 @@ function getRelatedEntriesForWord(wordOrKey){
 const currentKey=coreVocabularyKey(wordOrKey);if(!currentKey)return[];
 return(getRelationRuntimeCache().adjacency.get(currentKey)||[]).slice();
 }
-function searchRelatedEntries(query){
+function searchRelatedEntries(query,precise=false){
 const q=normalize(query);if(!q)return[];
 const cache=getRelationRuntimeCache();
-const officialKeys=new Set(cache.words.filter(w=>normalize(w.vi).includes(q)||normalize(w.zh).includes(q)).map(coreVocabularyKey));
+const officialKeys=cache.wordMap;
 const out=[],seen=new Set();
 for(const rel of cache.relations){
 for(const side of[rel.wordA,rel.wordB]){
 const fallback=rel.type==="collocation"&&rel.pair&&coreVocabularyKey(rel.pair.vi)===side?rel.pair.zh:"";
 const d=cache.describe(side,fallback);
 if(officialKeys.has(d.key)||seen.has(d.key))continue;
-if(normalize(d.vi).includes(q)||normalize(d.zh).includes(q)){seen.add(d.key);out.push({...d,type:rel.type,relation:rel});}
+if(precise?Number.isFinite(Amo312.rank(d,q.normalize('NFC'))):(normalize(d.vi).includes(q)||normalize(d.zh).includes(q))){seen.add(d.key);out.push({...d,type:rel.type,relation:rel});}
 }
 }
 return out;
@@ -4991,105 +5018,6 @@ const id=relationId(a,b,type),before=relatedRelations.length;
 relatedRelations=relatedRelations.filter(r=>relationId(r.wordA,r.wordB,r.type)!==id);
 if(relatedRelations.length!==before){saveJSON(KEY_RELATED_RELATIONS,relatedRelations);return true;}return false;
 }/* ====================== V31.27 关联调度：去重、检查与高性能补全 ====================== */ 
-function relationPairKey(a,b){
-const pair=[coreVocabularyKey(a),coreVocabularyKey(b)].sort();
-return pair[0]+"\u001f"+pair[1];
-}
-function buildVocabularyRelationIndex(){
-const words=allWords();
-const wordMap=new Map(words.map(w=>[coreVocabularyKey(w),w]));
-const collocations=[];
-const collocationPairKeys=new Set();
-const collocationIds=new Set();
-for(const owner of words){
-const ownerKey=coreVocabularyKey(owner);
-const pairs=Array.isArray(owner.collocations)?owner.collocations:[];
-pairs.forEach((pair,index)=>{
-const targetKey=coreVocabularyKey(pair?.vi);
-if(!targetKey||targetKey===ownerKey)return;
-const id=relationId(ownerKey,targetKey,'collocation');
-if(collocationIds.has(id))return;
-collocationIds.add(id);collocationPairKeys.add(relationPairKey(ownerKey,targetKey));
-collocations.push({id,wordA:ownerKey,wordB:targetKey,type:'collocation',ownerKey,pairIndex:index,pair});
-});
-}
-const explicit=normalizeRelatedRelations(relatedRelations);
-const explicitIds=new Set(explicit.map(r=>relationId(r.wordA,r.wordB,r.type)));
-return{words,wordMap,collocations,collocationPairKeys,explicit,explicitIds};
-}
-function collectAutoLinkCandidates(index=buildVocabularyRelationIndex()){
-const{words,wordMap,collocations,collocationPairKeys,explicit}=index;
-const explicitRelatedPairKeys=new Set(explicit.filter(r=>r.type==='related').map(r=>relationPairKey(r.wordA,r.wordB)));
-const candidates=new Map();
-let skippedNonOfficial=0,skippedExisting=0,skippedCollocationOverlap=0;
-const add=(a,b,reason)=>{
-a=coreVocabularyKey(a);b=coreVocabularyKey(b);
-if(!a||!b||a===b||!wordMap.has(a)||!wordMap.has(b))return false;
-const pairKey=relationPairKey(a,b);
-if(collocationPairKeys.has(pairKey)){skippedCollocationOverlap++;return false;}
-if(explicitRelatedPairKeys.has(pairKey)){skippedExisting++;return false;}
-if(!candidates.has(pairKey))candidates.set(pairKey,{wordA:a,wordB:b,reasons:new Set()});
-candidates.get(pairKey).reasons.add(reason);return true;
-};
-for(const rel of collocations){
-const targetKey=rel.wordB;
-if(!wordMap.has(targetKey)){skippedNonOfficial++;continue;}
-const tokens=targetKey.split(/\s+/).filter(Boolean);
-for(const token of tokens){if(wordMap.has(token))add(targetKey,token,'正式搭配词条的组成词');}
-}
-return{candidates:[...candidates.values()],skippedExisting,skippedNonOfficial,skippedCollocationOverlap,totalWords:words.length};
-}
-function cleanRelatedCollocationOverlaps(index=buildVocabularyRelationIndex()){
-const before=normalizeRelatedRelations(relatedRelations),removed=[];
-const next=before.filter(r=>{
-if(r.type!=='related')return true;
-if(index.collocationPairKeys.has(relationPairKey(r.wordA,r.wordB))){removed.push(r);return false;}
-return true;
-});
-return{next,removed};
-}
-function autoLinkVocabularyRelations(){
-const index=buildVocabularyRelationIndex();
-const cleanup=cleanRelatedCollocationOverlaps(index);
-const report=collectAutoLinkCandidates(index);
-const changeCount=cleanup.removed.length+report.candidates.length;
-if(!changeCount){showToast(`扫描 ${report.totalWords} 个词，关联数据已经是最新状态`);return;}
-const ok=confirm(`将扫描全部词汇。\n\n可新增 ${report.candidates.length} 组明确关联；\n可清理 ${cleanup.removed.length} 组与常用搭配重复的 related 记录。\n\n不会删除有效常用搭配，也不会覆盖其它手动关联。\n\n是否继续？`);
-if(!ok)return;
-let next=cleanup.next.slice();
-const pairKeys=new Set(next.filter(r=>r.type==='related').map(r=>relationPairKey(r.wordA,r.wordB)));
-let added=0;
-for(const item of report.candidates){const k=relationPairKey(item.wordA,item.wordB);if(pairKeys.has(k))continue;pairKeys.add(k);next.push({wordA:item.wordA,wordB:item.wordB,type:'related'});added++;}
-relatedRelations=normalizeRelatedRelations(next);saveJSON(KEY_RELATED_RELATIONS,relatedRelations);
-renderWords();if(window.__amoWordDetailKey)renderWordDetail();
-showToast(`关联完成：新增 ${added} 组，清理重复 ${cleanup.removed.length} 组`);
-}
-function inspectVocabularyRelations(){
-const index=buildVocabularyRelationIndex();
-const raw=Array.isArray(relatedRelations)?relatedRelations:[];
-const normalized=normalizeRelatedRelations(raw);
-const missing=[],self=[],invalid=[],overlap=[];
-const seenPairs=new Set(),duplicates=[];
-for(const r of raw){
-const a=coreVocabularyKey(r?.wordA),b=coreVocabularyKey(r?.wordB);
-if(!a||!b){invalid.push(r);continue;}
-if(a===b){self.push(r);continue;}
-const id=relationId(a,b,r?.type||'related');if(seenPairs.has(id))duplicates.push(r);else seenPairs.add(id);
-if(!index.wordMap.has(a)||!index.wordMap.has(b))missing.push(r);
-if((r?.type||'related')==='related'&&index.collocationPairKeys.has(relationPairKey(a,b)))overlap.push(r);
-}
-const msg=[
-`共检查 ${index.words.length} 个词`,
-`手动关联记录 ${raw.length} 条（规范化后 ${normalized.length} 条）`,
-`related / collocation 重叠 ${overlap.length} 组`,
-`重复记录 ${duplicates.length} 条`,
-`失效目标 ${missing.length} 条`,
-`自己关联自己 ${self.length} 条`,
-`无效空值 ${invalid.length} 条`,
-'','本次检查只报告，不会删除数据。'
-].join('\n');
-alert(msg);
-}
 function allSentences(){
 const map=new Map();
 const source=hideBuiltInSentences?[]:builtInSentences;
@@ -5301,10 +5229,10 @@ const more=allRelated.length>4?`<button type="button" class="amo-more-btn amo-re
 return`<section class="amo-pair-section amo-related-section ${expanded?'is-expanded':''}" data-amo-section="related"><div class="amo-section-head"><span class="amo-pair-heading">🔗 相关词 <small>${allRelated.length}</small></span></div>${allRelated.length?`<div class="amo-pair-grid">${rows}</div>${more}`:'<div class="amo-empty-note">暂无相关词</div>'}</section>`;
 }
 function mainBlock(w){let tags=positions(w);return`<div class="amo-word-main"><div class="amo-word-topline"><div class="amo-word-title">${safe(w.vi)}${speech(w.vi)}</div><div class="amo-pos-tags" aria-label="已保存词性">${tags.length?tags.map(x=>`<span class="amo-pos-tag">${safe(x)}</span>`).join(''):`<span class="amo-category-tag">${w.category?'分类：'+amo183Icon(w.category)+safe(w.category):L.posMissing}</span>`}</div></div><div class="amo-word-meaning">${chineseTextWithOptionalPinyin(w.zh)}</div>${tags.length&&w.category&&w.category!==w.pos?`<div class="amo-category-inline">分类：${amo183Icon(w.category)}${safe(w.category)}</div>`:''}</div>`;}
-function card(word){
+function card(word,skip312=null){
 const k=key(word),tags=positions(word),py=shouldShowChinesePinyin()?getChinesePinyin(word.zh):'';
 const openLabel=settings.uiLanguage==='vi'?`Mở chi tiết ${word.vi}`:`打开 ${word.vi} 词汇详情`;
-const relatedPreview=getRelatedEntriesForWord(word)
+const relatedPreview=(skip312&&Amo312.exact()?[]:getRelatedEntriesForWord(word)).filter(e=>!skip312?.has?.(coreVocabularyKey(e.vi)))
 .filter((entry,index,arr)=>arr.findIndex(x=>coreVocabularyKey(x.vi)===coreVocabularyKey(entry.vi))===index)
 .sort((a,b)=>(a.type==='related'?0:1)-(b.type==='related'?0:1))
 .slice(0,6);
@@ -5392,8 +5320,79 @@ let amoRelatedSearchCollapsed=false,amoRelatedSearchQuery='';
 function foldWordSearchText(text){
 return normalize(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 }
-const amo194WordSearchIndex=new WeakMap();
-function amo194SearchParts(word){const rawVi=String(word?.vi||''),rawZh=String(word?.zh||'');const prev=word&&typeof word==='object'?amo194WordSearchIndex.get(word):null;if(prev&&prev.rawVi===rawVi&&prev.rawZh===rawZh)return prev;const vi=normalize(rawVi),zh=normalize(rawZh);const row={rawVi,rawZh,vi,zh,fvi:foldWordSearchText(vi),fzh:foldWordSearchText(zh)};if(word&&typeof word==='object')amo194WordSearchIndex.set(word,row);return row;}
+const Amo312=(()=>{
+const $=id=>document.getElementById(id),clean=v=>normalize(v).normalize('NFC'),index=new Map();
+const exact=()=>$('precise312').checked,pos=()=>$('pos312').value;
+function rank(w,q){
+const vi=clean(w.vi),zh=clean(w.zh);
+if(vi===q||zh===q)return 0;
+if(/\p{Script=Han}/u.test(q))return zh.split(/[；;，、,\/]/).some(z=>z.trim()===q)?1:zh.includes(q)?2:Infinity;
+const token=v=>v.replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim();
+const t=token(q);return t&&(' '+token(vi)+' ').includes(' '+t+' ')?2:Infinity
+}
+function matches(w,p){const tags=AmoWordView.positions(w).filter(t=>t!=='待确认'&&AmoPOS.valid(t));return !p||(p==='?'?!tags.length:tags.includes(p))}
+function parts(w){
+const rawVi=String(w.vi||''),rawZh=String(w.zh||''),prev=index.get(rawVi);
+if(prev?.rawZh===rawZh)return prev;
+const vi=normalize(rawVi),zh=normalize(rawZh),r={rawVi,rawZh,vi,zh,fvi:foldWordSearchText(vi),fzh:foldWordSearchText(zh)};
+if(index.size>18000)index.clear();index.set(rawVi,r);return r
+}
+function reset(){ $('pos312').value='';$('precise312').checked=false }
+function update(){currentWordPage=1;renderWords()}
+function audit(){
+const out=$('report312'),rows=allWords(),seen=new Set(),dup=new Set(),bank=new Set(rows.map(w=>clean(w.vi)));
+for(const w of [...(hideBuiltInWords?[]:builtInWords),...customWords]){
+const k=clean(w.vi);if(!k||!bank.has(k))continue;if(seen.has(k))dup.add(k);seen.add(k)}
+const groups=[[],[],[],[...dup],[]];
+for(const w of rows){
+const label=w.vi+' · '+w.zh,c=w.category;
+if(!c||/^(待确认分类|通用词汇|未分类|待整理)$/.test(c))groups[0].push(label);
+else{const s=AmoCategories182.refine({...w,category:'',old:''});if(!s.uncertain&&s.category!==c&&s.category!=='通用词汇')groups[2].push(label+'（'+c+' → '+s.category+'）')}
+if(matches(w,'?'))groups[1].push(label);
+if(!AmoWordView.getExamples(w).length&&!w.exampleVi&&!w.example&&!w.examples?.length)groups[4].push(label)
+}
+out.replaceChildren();
+['未分类或通用','未标注或待确认词性','疑似错分','同名记录（含内置词的自定义覆盖）','缺少例句'].forEach((name,i)=>{
+const box=document.createElement('details'),title=document.createElement('summary'),list=document.createElement('div'),more=document.createElement('button');
+title.textContent=name+' · '+groups[i].length;box.append(title,list,more);out.append(box);
+let n=0;more.type='button';more.className='btn';more.textContent='继续查看';
+function next(){const p=document.createElement('p');p.textContent=groups[i].slice(n,n+40).join('\n');list.append(p);n+=40;more.hidden=n>=groups[i].length}
+box.ontoggle=()=>{if(box.open&&!n)next()};more.onclick=next})
+}
+function init(){
+$('cats312').textContent=AmoCategories182.names.join('、');
+$('types312').textContent=[...$('batchWordPos').options].slice(1).map(o=>o.value).join('、');
+$('copy312').onclick=async()=>{
+const text=$('sample312').textContent;
+try{await navigator.clipboard.writeText(text);showToast('示例已复制')}catch{const r=document.createRange();r.selectNodeContents($('sample312'));getSelection().removeAllRanges();getSelection().addRange(r);showToast('已选中示例，请复制')}}
+const v=window.visualViewport,root=document.documentElement;
+let frame=0,settle,previous=0,hadKeyboard=false;
+function align(){
+frame=0;
+const nav=$('a319dock');if(!nav||!root.classList.contains('amo319'))return;
+const edit=document.activeElement?.matches('input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=button]),textarea,[contenteditable=true]');
+const inset=v&&Math.abs(v.scale-1)<.02?Math.max(0,Math.round(innerHeight-v.height-v.offsetTop)):0;
+const covered=inset>Math.max(115,innerHeight*.24);
+if(!edit)hadKeyboard=false;else if(covered)hadKeyboard=true;
+const typing=covered||!!edit&&!hadKeyboard;
+root.classList.toggle('a319typing',typing);
+if(typing||!nav.offsetHeight)return;
+const bottom=innerHeight-inset,rect=nav.getBoundingClientRect();
+const target=bottom-parseFloat(getComputedStyle(nav).bottom);
+const delta=Math.round(rect.bottom-target);
+if(Number.isFinite(delta)&&Math.abs(delta)>1){
+previous=Math.max(-innerHeight,Math.min(innerHeight,previous+delta));
+root.style.setProperty('--shift312',previous+'px')}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(align)}
+function settleView(){schedule();clearTimeout(settle);settle=setTimeout(()=>{previous=0;root.style.removeProperty('--shift312');const nav=$('a319dock');if(nav){nav.style.setProperty('will-change','auto');requestAnimationFrame(()=>{nav.style.removeProperty('will-change');schedule()})}},350)}
+for(const e of ['resize','pageshow','orientationchange','focusin','focusout','visibilitychange'])window.addEventListener(e,settleView,true);
+v?.addEventListener('resize',settleView);v?.addEventListener('scroll',schedule,{passive:true});settleView()
+}
+document.addEventListener('DOMContentLoaded',init);
+return {exact,pos,rank,matches,parts,reset,update,audit}
+})();
+function amo194SearchParts(word){return Amo312.parts(word)}
 function getWordSearchRank(word,query,folded318){
 const q=folded318===undefined?normalize(query):query;if(!q)return 0;
 const entry=amo194SearchParts(word),vi=entry.vi,zh=entry.zh;
@@ -5426,7 +5425,9 @@ if(clearBtn)clearBtn.style.display=filter==='reinforce'?'inline-flex':'none';
 const bank318=allWords(),known318=getCoreRememberedSet();
 const remembered318=w=>known318.has(coreVocabularyKey(w));
 let words=bank318;
+const pos312=Amo312.pos(),match312=Amo312.exact()&&!!search,q312=search.normalize('NFC');
 getRelationRuntimeCache(words);
+if(pos312)words=words.filter(w=>Amo312.matches(w,pos312));
 if(filter==='star319'){
 const data={};document.dispatchEvent(new CustomEvent('amo319:favorite-filter',{detail:data}));
 words=words.filter(w=>data.stars?.has(String(w.vi||'').trim().normalize('NFC').toLowerCase()));
@@ -5440,7 +5441,7 @@ else if(category)words=words.filter(w=>w.category===category);
 let searchRanks=null;
 if(search){
 searchRanks=new Map();const folded318=foldWordSearchText(search);
-words=words.filter(w=>{const rank=getWordSearchRank(w,search,folded318);if(!Number.isFinite(rank))return false;searchRanks.set(w,rank);return true;});
+words=words.filter(w=>{const rank=match312?Amo312.rank(w,q312):getWordSearchRank(w,search,folded318);if(!Number.isFinite(rank))return false;searchRanks.set(w,rank);return true;});
 }
 const secondarySort=(a,b)=>sort==='vi'?String(a.vi||'').localeCompare(String(b.vi||'')):sort==='remembered'?Number(remembered318(b))-Number(remembered318(a)):0;
 if(search)words.sort((a,b)=>(searchRanks.get(a)-searchRanks.get(b))||secondarySort(a,b));
@@ -5451,22 +5452,26 @@ const pages=Math.max(1,Math.ceil(total/size));pager.dataset.totalPages=String(pa
 currentWordPage=Math.max(1,Math.min(Number(currentWordPage)||1,pages));
 const start=(currentWordPage-1)*size;const pageWords=words.slice(start,start+size);
 AmoWordView.setPageWords(pageWords);
-const relatedSearch=search?searchRelatedEntries(search):[];
+const displayed312=search?new Set(words.map(coreVocabularyKey)):null;
+const relatedSearch=search&&!category&&!pos312&&filter==='all'?searchRelatedEntries(search,match312).filter(x=>!displayed312.has(coreVocabularyKey(x.vi))):[];
+if(search)for(const x of relatedSearch)displayed312.add(coreVocabularyKey(x.vi));
 const bar318=document.getElementById('amo318WordBar');
 if(bar318){
-const filtered=!!category||filter!=='all';
+const filtered=!!category||filter!=='all'||!!pos312||Amo312.exact();
 bar318.hidden=!(filtered||search||currentWordPage>1);
 document.getElementById('amo318All').hidden=!filtered;
 const info=document.getElementById('amo318WordCount');
 const scope=document.getElementById('amo318Scope');
 const name=({star319:settings.uiLanguage==='vi'?'Đã lưu':'收藏',new:'生词',remembered:'已记住',reinforce:'需加强记忆',pendingpos:'待确认词性'})[filter]||'';
-scope.hidden=!name;if(scope.textContent!==name)scope.textContent=name;
+const scope312=[category,name,pos312==='?'?'未标注词性':pos312].filter(Boolean).join(' · ');
+scope.hidden=!scope312;if(scope.textContent!==scope312)scope.textContent=scope312;
 const summary=total?`共 ${total} 条 · ${start+1}–${start+pageWords.length}`:'共 0 条';
-if(info.textContent!==summary)info.textContent=summary;
+const count312=summary+(relatedSearch.length?' · 搭配及相关 '+relatedSearch.length:'');
+if(info.textContent!==count312)info.textContent=count312;
 }
 if(search!==amoRelatedSearchQuery){amoRelatedSearchQuery=search;amoRelatedSearchCollapsed=false;}
 const relatedHTML=relatedSearch.length?`<section class="amo-related-search-results"><div class="amo-related-search-title"><span>相关结果 <small>${relatedSearch.length}</small></span><button type="button" class="amo-related-search-toggle" data-amo-action="toggle-related-search" aria-expanded="${String(!amoRelatedSearchCollapsed)}">${amoRelatedSearchCollapsed?'展开':'折叠'}</button></div><div class="amo-related-search-body" ${amoRelatedSearchCollapsed?'hidden':''}>${relatedSearch.map(r=>`<button type="button" class="amo-related-search-item" data-amo-action="open-related-word" data-related-vi="${escapeHTML(r.vi)}" data-related-zh="${escapeHTML(r.zh)}"><span>${escapeHTML(r.vi)}</span><span>${escapeHTML(r.zh)}</span><small>${r.type==='collocation'?'常用搭配':'相关词'}</small></button>`).join('')}</div></section>`:'';
-list.innerHTML=relatedHTML+(total?pageWords.map(AmoWordView.card).join(''):(relatedSearch.length?'':'<div class="empty">没有找到词汇</div>'));
+list.innerHTML=(match312?'':relatedHTML)+(total?pageWords.map(w=>AmoWordView.card(w,search?displayed312:null)).join(''):(relatedSearch.length?'':'<div class="empty">没有找到词汇</div>'))+(match312?relatedHTML:'');
 if(!list.dataset.amoCompactDelegated){list.dataset.amoCompactDelegated='1';
 list.addEventListener('click',event=>{
 const relatedToggle=event.target.closest('[data-amo-action="toggle-related-search"]');
@@ -5500,7 +5505,7 @@ info.textContent=`第 ${currentWordPage} / ${pages} 页`;info.style.alignSelf='c
 form.innerHTML=`<input class="input" id="wordJumpPage" type="number" inputmode="numeric" min="1" max="${pages}" step="1" value="${currentWordPage}" aria-label="词汇页码"><button type="submit" class="btn btn-small">确定</button>`;
 form.addEventListener('submit',jumpToWordPage);pager.append(prev,info,next,form);
 }
-updateStats(bank318,known318);
+if(currentPageId!=='words')updateStats(bank318,known318);
 }
 function changeWordPageAndScroll(page){
 currentWordPage=page;
@@ -5655,7 +5660,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.g
 const amoWordNavigationHistory=[];
 let amoRestoringWordNavigation=false;
 function captureWordNavigationState(){
-return{search:document.getElementById('wordSearch')?.value||'',filter:document.getElementById('wordFilter')?.value||'new',category:document.getElementById('wordCategory')?.value||'',sort:document.getElementById('wordSort')?.value||'default',pageSize:document.getElementById('wordPageSize')?.value||'12',page:Number(currentWordPage)||1,scrollY:window.scrollY||document.documentElement.scrollTop||0};
+return{pos312:Amo312.pos(),precise312:Amo312.exact(),search:document.getElementById('wordSearch')?.value||'',filter:document.getElementById('wordFilter')?.value||'new',category:document.getElementById('wordCategory')?.value||'',sort:document.getElementById('wordSort')?.value||'default',pageSize:document.getElementById('wordPageSize')?.value||'12',page:Number(currentWordPage)||1,scrollY:window.scrollY||document.documentElement.scrollTop||0};
 }
 function updateWordNavigationBackButton(){
 const btn=document.getElementById('wordNavBackBtn');if(!btn)return;
@@ -5672,7 +5677,7 @@ function goBackWordNavigation(){
 const state=amoWordNavigationHistory.pop();if(!state){updateWordNavigationBackButton();return;}
 amoRestoringWordNavigation=true;
 const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
-set('wordSearch',state.search);set('wordFilter',state.filter);set('wordCategory',state.category);set('wordSort',state.sort);const ps=String(state.pageSize||'12');set('wordPageSize',({10:'12',20:'18',40:'24'}[ps]||ps));currentWordPage=Number(state.page)||1;
+set('pos312',state.pos312||'');document.getElementById('precise312').checked=!!state.precise312;set('wordSearch',state.search);set('wordFilter',state.filter);set('wordCategory',state.category);set('wordSort',state.sort);const ps=String(state.pageSize||'12');set('wordPageSize',({10:'12',20:'18',40:'24'}[ps]||ps));currentWordPage=Number(state.page)||1;
 renderWords();updateWordNavigationBackButton();
 requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo({top:Number(state.scrollY)||0,left:0,behavior:'auto'});amoRestoringWordNavigation=false;}));
 }
@@ -5681,7 +5686,7 @@ function focusVocabularyWord(vi){
 const target=getRelationRuntimeCache().wordMap.get(coreVocabularyKey(vi))||allWords().find(w=>normalize(w.vi)===normalize(vi));if(!target)return false;
 try{window.Amo315?.beforeFocus()}catch(e){console.warn('返回文章位置记录失败',e.message)}
 const search=document.getElementById('wordSearch'),filter=document.getElementById('wordFilter'),category=document.getElementById('wordCategory');
-if(search)search.value=target.vi;if(filter)filter.value='all';if(category)category.value='';currentWordPage=1;
+Amo312.reset();if(search)search.value=target.vi;if(filter)filter.value='all';if(category)category.value='';currentWordPage=1;
 if(currentPageId!=='words'){
 const navBtn=Array.from(document.querySelectorAll('.nav button')).find(b=>String(b.getAttribute('onclick')||'').includes("'words'"));
 showPage('words',navBtn||null);
@@ -6324,7 +6329,7 @@ const c=String(w.category||"").trim();
 if(c){active.add(c);set.add(c);}
 });
 customCategories.forEach(c=>{
-c=String(c||"").trim();
+c=AmoCategories182.legacyName(c);
 if(c&&(!deleted.has(c)||active.has(c)))set.add(c);
 });
 Object.values(wordCategoryMap).forEach(c=>{
@@ -6591,7 +6596,7 @@ if(parts.length===4&&explicitCategory&&!AMO_SCENE_CATEGORY_SET.has(explicitCateg
 if(exampleText){const m=exampleText.match(/^(.*?)[（(]([^（）()]*)[）)]\s*$/u);if(m&&/[\u3400-\u9fff]/.test(m[2])){exampleText=m[1].trim();exampleZh=m[2].trim();}}
 if(!explicitPos&&rawPos&&parts.length<=4){explicitCategory=explicitCategory||rawPos;rawPos='';}
 const exampleFields=exampleText?[exampleText]:[];const posLocal=(!explicitPos&&!defaultPos)?AmoPOS.detect({vi,zh,examples:exampleFields,collocations:[],related:[]}):null;const pos=explicitPos||defaultPos||(posLocal?.pos||'待确认');
-let category=explicitCategory||defaultCategory||'';let sceneLocal=null;if(category){category=AmoCategories182.fixed(category,{vi,zh});}else{sceneLocal=AmoSceneCategory.detect({vi,zh,examples:exampleFields,collocations:[],related:[]});category=sceneLocal.category||'通用词汇';}
+let category=explicitCategory||defaultCategory||'';let sceneLocal=null;if(category){category=AmoCategories182.fixed(category,{vi,zh});}else{sceneLocal=AmoSceneCategory.detect({vi,zh,examples:exampleFields,collocations:[],related:[]});category=sceneLocal.category===AmoSceneCategory.PENDING?'通用词汇':sceneLocal.category||'通用词汇';}
 const key=normalize(vi);if(seenBatch.has(key))continue;seenBatch.add(key);const existing=currentMap.get(key);
 const record={vi,zh,category,pos,collocations:[],createdAt:Date.now()+added};
 if(existing){duplicates.push({vi,zh,category,pos,exampleVi:exampleText,exampleZh,oldZh:existing.zh||''});continue;}
@@ -10039,10 +10044,12 @@ restorePageScroll(currentPageId);
 renderCategoryControls();// V31.8 Delay filtering during IME composition, discard stale requests on navigation.
 {
 const input=AmoCore.ui.el('wordSearch');
-let composing=false,seq=0;
+let composing=false,seq=0,chosen312=false;
+AmoCore.ui.el('wordFilter').addEventListener('change',()=>{chosen312=true});
 const run=AmoCore.ui.debounce((value,ticket)=>{
 if(composing||ticket!==seq||input.value!==value||currentPageId!=='words')return;
-if(value.trim()){const f=AmoCore.ui.el('wordFilter');if(f&&f.value!=='all')f.value='all';}
+if(value.trim()&&!chosen312)AmoCore.ui.el('wordFilter').value='all';
+
 currentWordPage=1;renderWords();
 });
 const enqueue=e=>{if(!composing&&!e.isComposing)run(input.value,++seq)};
@@ -10050,7 +10057,7 @@ input?.addEventListener('compositionstart',()=>{composing=true;seq++});
 input?.addEventListener('compositionend',()=>{composing=false;run(input.value,++seq)});
 input?.addEventListener('input',enqueue);
 AmoCore.ui.el('amo318All')?.addEventListener('click',()=>{
-seq++;
+seq++;chosen312=false;Amo312.reset();
 const category=AmoCore.ui.el('wordCategory');
 AmoCore.ui.el('wordFilter').value='all';category.value='';currentWordPage=1;
 category.dispatchEvent(new Event('change',{bubbles:true}));
@@ -10339,7 +10346,7 @@ Object.assign(UI_ZH_VI,{
 });
 Object.assign(UI_ZH_VI,{"AI 词性辅助":"Hỗ trợ từ loại bằng AI","🤖 AI 词性辅助":"🤖 Hỗ trợ từ loại bằng AI","Groq API Key":"Khóa API Groq","Gemini API Key":"Khóa API Gemini","DeepSeek API Key":"Khóa API DeepSeek","AI 辅助":"Hỗ trợ AI","模型":"Mô hình","每批 AI 判断数量":"Số mục AI xử lý mỗi lượt","AI 触发阈值":"Ngưỡng kích hoạt AI","较少调用":"Ít gọi API","平衡（推荐）":"Cân bằng (đề xuất)","更积极":"Tích cực hơn","保存 AI 设置":"Lưu cài đặt AI","测试连接":"Kiểm tra kết nối","启用":"Bật","显示":"Hiện","隐藏":"Ẩn","新增语法":"Thêm ngữ pháp","编辑语法":"Sửa ngữ pháp","自定义语法会和内置语法一起显示。":"Ngữ pháp tùy chỉnh sẽ hiển thị cùng ngữ pháp có sẵn.","语言":"Ngôn ngữ","语法名称":"Tên ngữ pháp","说明":"Giải thích","越南语例句":"Ví dụ tiếng Việt","中文例句":"Ví dụ tiếng Trung","保存语法":"Lưu ngữ pháp","取消":"Hủy","新增汉越词":"Thêm từ Hán Việt","编辑汉越词":"Sửa từ Hán Việt","汉字 / 字根":"Chữ Hán / gốc từ","汉越音":"Âm Hán Việt","字义 / 提示":"Nghĩa / gợi ý","备注":"Ghi chú","词族":"Nhóm từ","保存汉越词":"Lưu từ Hán Việt","编辑":"Sửa","删除":"Xóa","内置":"Có sẵn","自定义":"Tùy chỉnh","未命名语法":"Ngữ pháp chưa đặt tên","AI补充词族":"AI bổ sung nhóm từ","加入选中词族":"Thêm nhóm từ đã chọn","采用“本地规则优先 + AI 辅助”。词性和场景分类本地能明确判断时都不会调用 API；只有待确认或置信度较低时才交给选定的 AI 服务。":"Ưu tiên quy tắc cục bộ, chỉ gọi AI để xác định từ loại hoặc ngữ cảnh khi kết quả chưa rõ ràng hoặc độ tin cậy thấp.","Groq 密钥使用 AES-256-GCM 加密，解锁密码独立保存；未解锁前不能调用 Groq。解锁后密钥只留在页面内存，仍可能在本机开发者工具或实际 API 请求中暴露，请勿分享密码。":"Khóa API chỉ được lưu trong cài đặt riêng của trình duyệt, không được ghi vào HTML hay bản sao lưu học tập.","20 个（推荐）":"20 mục (đề xuất)","10 个":"10 mục","30 个":"30 mục","关闭":"Tắt","平衡 (推荐)":"Cân bằng (đề xuất)","（推荐）":" (đề xuất)","（旧版）":" (cũ)"});
 Object.assign(UI_ZH_VI,{"当前版本：":"Phiên bản hiện tại: ","历史更新记录":"Lịch sử cập nhật","版本更新记录":"Lịch sử phiên bản","更新记录":"Nhật ký cập nhật","词性辅助":"Hỗ trợ từ loại","AI 设置已保存":"Đã lưu cài đặt AI","AI 辅助已关闭；继续只使用本地规则。":"Đã tắt AI; tiếp tục dùng quy tắc cục bộ.","正在测试 AI 连接…":"Đang kiểm tra kết nối AI…","连接成功。":"Kết nối thành công.","连接失败：":"Kết nối thất bại: ","保存成功":"Đã lưu thành công","操作成功":"Thao tác thành công","加载中…":"Đang tải…","处理中…":"Đang xử lý…","确认删除":"Xác nhận xóa","确认清除":"Xác nhận xóa","暂无数据":"Chưa có dữ liệu","暂无内容":"Chưa có nội dung","上一题":"Câu trước","下一题":"Câu tiếp","开始答题":"Bắt đầu làm bài","重新开始":"Bắt đầu lại","答题记录":"Lịch sử làm bài","学习记录":"Lịch sử học tập","学习进度":"Tiến độ học tập","全部分类":"Tất cả danh mục","选择分类":"Chọn danh mục","词汇分类":"Phân loại từ vựng","导入成功":"Nhập thành công","导入失败":"Nhập thất bại","导出成功":"Xuất thành công","导出失败":"Xuất thất bại","同步失败":"Đồng bộ thất bại","同步成功":"Đồng bộ thành công","重试":"Thử lại","刷新":"Làm mới","添加成功":"Đã thêm thành công","修改成功":"Đã sửa thành công","删除成功":"Đã xóa thành công","确认保存":"Xác nhận lưu","返回首页":"Về trang chủ","查看更多":"Xem thêm","展开全部":"Mở rộng tất cả","收起全部":"Thu gọn tất cả","搜索词汇":"Tìm từ vựng","搜索短句":"Tìm câu ngắn","答题设置":"Cài đặt bài tập","语法管理":"Quản lý ngữ pháp","词汇管理":"Quản lý từ vựng","考试设置":"Cài đặt kiểm tra","开始考试":"Bắt đầu kiểm tra","提交答案":"Nộp câu trả lời","暂无例句":"Chưa có câu ví dụ","暂无关联词":"Chưa có từ liên quan","本地规则":"Quy tắc cục bộ","已启用":"Đã bật","未启用":"Chưa bật","缺少 API Key":"Thiếu khóa API","设置已保存，但尚未填写 API Key。":"Đã lưu cài đặt nhưng chưa nhập khóa API.","AI 设置已保存；本地不确定时会调用选定模型。":"Đã lưu cài đặt AI; mô hình được chọn sẽ xử lý khi quy tắc cục bộ chưa chắc chắn.","当前模型与备用 Groq 均未配置 API Key。":"Cả mô hình hiện tại và Groq dự phòng đều chưa có khóa API.","连接成功但未得到有效词性结果":"Kết nối thành công nhưng không nhận được kết quả từ loại hợp lệ","返回内容为空":"Nội dung trả về trống","返回的 JSON 无法解析":"Không thể phân tích JSON trả về"});
-Object.assign(UI_ZH_VI,{"考试":"Kiểm tra","智能考试":"Kiểm tra thông minh","查看历史分数":"Xem điểm các lần trước","出题模式":"Chế độ ra đề","场景分类":"Phân loại ngữ cảnh","普通题来源":"Nguồn câu hỏi thường","AI 智能组卷":"AI tạo đề thông minh","AI智能组卷":"AI tạo đề thông minh","根据当前词汇的学习阶段、题型掌握度、最近错误和遗忘风险，自动决定本轮选择 / 输入 / 填空 / 翻译题数量。":"Dựa trên mức độ học từ vựng, khả năng làm từng dạng bài, lỗi gần đây và nguy cơ quên để tự phân bổ câu trắc nghiệm, nhập đáp án, điền chỗ trống và dịch.","选择题":"Trắc nghiệm","输入题":"Nhập đáp án","填空题":"Điền chỗ trống","翻译题":"Dịch","各题型数量":"Số câu theo dạng","AI 已接管":"AI đã tự phân bổ","AI 自动分配":"AI tự phân bổ","本轮保留":"Lượt này giữ","题型来源":"Nguồn dạng câu","主要阶段":"Giai đoạn chính","新词":"Từ mới","识别":"Nhận biết","当前薄弱":"Điểm yếu hiện tại","分析":"Phân tích","平均遗忘风险":"Nguy cơ quên trung bình","选择题干扰项限定在同来源类型中":"Phương án gây nhiễu chỉ lấy từ cùng loại nguồn","优先选择同词性":"Ưu tiên cùng từ loại","同场景":"Cùng ngữ cảnh","长度接近的答案":"Đáp án có độ dài tương tự","不会再把完整Ví dụ混进Từ vựng选择题":"Không trộn câu ví dụ đầy đủ vào câu hỏi chọn từ vựng","共":"Tổng","满分":"Điểm tối đa","自动分配":"Tự phân bổ","开始考试":"Bắt đầu kiểm tra","越南语 → 中文":"Tiếng Việt → Tiếng Trung","中文 → 越南语":"Tiếng Trung → Tiếng Việt","越南语 → 写中文":"Tiếng Việt → Viết tiếng Trung","中文 → 写越南语":"Tiếng Trung → Viết tiếng Việt","中文 → 写越南语填空":"Tiếng Trung → Điền tiếng Việt","拼词闯关":"Thử thách ghép từ","已学词汇":"Từ đã học","已学词汇例句":"Ví dụ từ đã học","词汇例句":"Ví dụ từ vựng","题目方向":"Hướng câu hỏi","答题方式":"Cách làm bài","中文题目":"Câu hỏi tiếng Trung","越南语题目":"Câu hỏi tiếng Việt","练习来源":"Nguồn luyện tập","已学词筛选":"Lọc từ đã học","全部已学词汇":"Tất cả từ đã học","短句库":"Kho câu ngắn","答题来源":"Nguồn câu hỏi","来源词汇":"Từ vựng nguồn","来源":"Nguồn","当前可练":"Hiện có thể luyện","没有完整中文释义的已学词汇已自动跳过。":"Đã tự bỏ qua từ đã học chưa có nghĩa tiếng Trung đầy đủ.","当前分类暂无课文":"Chưa có bài đọc trong danh mục này","请选择一篇课文，或新建课文开始阅读。":"Hãy chọn một bài đọc hoặc tạo bài mới để bắt đầu.","课文":"Bài đọc","篇":"bài","新建课文":"Tạo bài đọc mới","新建文章分类":"Tạo danh mục bài đọc","新建分类":"Tạo danh mục","删除当前分类":"Xóa danh mục hiện tại","文章分类":"Danh mục bài đọc","分类名称":"Tên danh mục","阅读词汇":"Từ vựng bài đọc","阅读文章":"Đọc bài","按文章阅读越南语：逐句查看中文，点击词汇继续使用现有词汇与泡。":"Đọc tiếng Việt theo bài: xem nghĩa tiếng Trung từng câu và chạm vào từ để học tiếp.","逐句查看":"Xem từng câu","点击词汇":"Nhấn vào từ","场景分类 / 自定义分类":"Phân loại ngữ cảnh / Danh mục tùy chỉnh","系统场景固定提供，也可以新增自己的分类。":"Có sẵn các ngữ cảnh hệ thống; bạn cũng có thể thêm danh mục riêng.","Thêm từ vựngGiải thích":"Hướng dẫn thêm từ vựng","添加词汇说明":"Hướng dẫn thêm từ vựng","格式：引号与Ví dụ写法":"Định dạng: dấu ngoặc kép và cách viết ví dụ","默认场景分类":"Danh mục ngữ cảnh mặc định","默认词性":"Từ loại mặc định","自动判断（优先使用每行Trang 二列）":"Tự nhận diện (ưu tiên cột thứ hai trên mỗi dòng)","自动判断":"Tự nhận diện","生成词库缺少的词":"Tạo từ còn thiếu trong kho","生成词库缺少的词汇":"Tạo từ vựng còn thiếu trong kho","先预览、可Sửa，再加入批量输入区；不会直接写入正式词库。":"Xem trước, chỉnh sửa rồi thêm vào ô nhập hàng loạt; không tự ghi vào kho từ chính.","格式":"Định dạng","展开":"Mở rộng","折叠":"Thu gọn","查看历史更新":"Xem lịch sử cập nhật","查看Lịch sử cập nhật":"Xem lịch sử cập nhật","查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。":"Xem những thay đổi chính trong các phiên bản gần đây để biết phiên bản hiện tại có gì mới.","原始数据应急备份":"Sao lưu khẩn cấp dữ liệu gốc","词汇和短句 TXT 导入 / 导出":"Nhập / xuất TXT từ vựng và câu ngắn","Từ vựng和Câu ngắn TXT 导入 / 导出":"Nhập / xuất TXT từ vựng và câu ngắn","导入 / 导出":"Nhập / xuất","当前版本":"Phiên bản hiện tại","默认":"Mặc định","推荐":"Đề xuất","旧版":"Phiên bản cũ","中文+越南语":"Tiếng Trung và tiếng Việt","中文和越南语":"Tiếng Trung và tiếng Việt","中文翻译":"Bản dịch tiếng Trung","中文释义":"Nghĩa tiếng Trung","越南语例句":"Ví dụ tiếng Việt","已学":"Đã học","当前":"Hiện tại","没有":"Không có","自动跳过":"Tự bỏ qua","已筛选":"Đã lọc","数量":"Số lượng","练习":"Luyện tập","方向":"Hướng","历史":"Lịch sử","分类":"Danh mục","词性":"Từ loại","场景":"Ngữ cảnh","词库":"Kho từ","例句":"Câu ví dụ","单词":"Từ","文章":"Bài đọc","数据":"Dữ liệu","管理":"Quản lý","提示":"Gợi ý","跳过":"Bỏ qua","未分类":"Chưa phân loại","无分类":"Chưa phân loại","导入":"Nhập","导出":"Xuất","生成":"Tạo","重新生成":"Tạo lại","显示":"Hiện","全部":"Tất cả","完成":"Hoàn tất","检查":"Kiểm tra","确认":"Xác nhận","已记住":"Đã nhớ","输入":"Nhập","未完成":"Chưa hoàn thành","暂无":"Chưa có","汉越词":"Từ Hán Việt","汉越音":"Âm Hán Việt","词性管理":"Quản lý từ loại","关联管理":"Quản lý liên kết","普通":"Thông thường","优先":"Ưu tiên","词汇 / 例句":"Từ vựng / Ví dụ","选择":"Chọn","阅读":"Đọc","词汇来源":"Nguồn từ vựng","全部词汇":"Tất cả từ vựng","新增":"Thêm mới","选择题干扰项":"Phương án gây nhiễu","越南语界面":"Giao diện tiếng Việt"});
+Object.assign(UI_ZH_VI,{"考试":"Kiểm tra","智能考试":"Kiểm tra thông minh","查看历史分数":"Xem điểm các lần trước","出题模式":"Chế độ ra đề","场景分类":"Phân loại ngữ cảnh","普通题来源":"Nguồn câu hỏi thường","AI 智能组卷":"AI tạo đề thông minh","AI智能组卷":"AI tạo đề thông minh","根据当前词汇的学习阶段、题型掌握度、最近错误和遗忘风险，自动决定本轮选择 / 输入 / 填空 / 翻译题数量。":"Dựa trên mức độ học từ vựng, khả năng làm từng dạng bài, lỗi gần đây và nguy cơ quên để tự phân bổ câu trắc nghiệm, nhập đáp án, điền chỗ trống và dịch.","选择题":"Trắc nghiệm","输入题":"Nhập đáp án","填空题":"Điền chỗ trống","翻译题":"Dịch","各题型数量":"Số câu theo dạng","AI 已接管":"AI đã tự phân bổ","AI 自动分配":"AI tự phân bổ","本轮保留":"Lượt này giữ","题型来源":"Nguồn dạng câu","主要阶段":"Giai đoạn chính","新词":"Từ mới","识别":"Nhận biết","当前薄弱":"Điểm yếu hiện tại","分析":"Phân tích","平均遗忘风险":"Nguy cơ quên trung bình","选择题干扰项限定在同来源类型中":"Phương án gây nhiễu chỉ lấy từ cùng loại nguồn","优先选择同词性":"Ưu tiên cùng từ loại","同场景":"Cùng ngữ cảnh","长度接近的答案":"Đáp án có độ dài tương tự","不会再把完整Ví dụ混进Từ vựng选择题":"Không trộn câu ví dụ đầy đủ vào câu hỏi chọn từ vựng","共":"Tổng","满分":"Điểm tối đa","自动分配":"Tự phân bổ","开始考试":"Bắt đầu kiểm tra","越南语 → 中文":"Tiếng Việt → Tiếng Trung","中文 → 越南语":"Tiếng Trung → Tiếng Việt","越南语 → 写中文":"Tiếng Việt → Viết tiếng Trung","中文 → 写越南语":"Tiếng Trung → Viết tiếng Việt","中文 → 写越南语填空":"Tiếng Trung → Điền tiếng Việt","拼词闯关":"Thử thách ghép từ","已学词汇":"Từ đã học","已学词汇例句":"Ví dụ từ đã học","词汇例句":"Ví dụ từ vựng","题目方向":"Hướng câu hỏi","答题方式":"Cách làm bài","中文题目":"Câu hỏi tiếng Trung","越南语题目":"Câu hỏi tiếng Việt","练习来源":"Nguồn luyện tập","已学词筛选":"Lọc từ đã học","全部已学词汇":"Tất cả từ đã học","短句库":"Kho câu ngắn","答题来源":"Nguồn câu hỏi","来源词汇":"Từ vựng nguồn","来源":"Nguồn","当前可练":"Hiện có thể luyện","没有完整中文释义的已学词汇已自动跳过。":"Đã tự bỏ qua từ đã học chưa có nghĩa tiếng Trung đầy đủ.","当前分类暂无课文":"Chưa có bài đọc trong danh mục này","请选择一篇课文，或新建课文开始阅读。":"Hãy chọn một bài đọc hoặc tạo bài mới để bắt đầu.","课文":"Bài đọc","篇":"bài","新建课文":"Tạo bài đọc mới","新建文章分类":"Tạo danh mục bài đọc","新建分类":"Tạo danh mục","删除当前分类":"Xóa danh mục hiện tại","文章分类":"Danh mục bài đọc","分类名称":"Tên danh mục","阅读词汇":"Từ vựng bài đọc","阅读文章":"Đọc bài","按文章阅读越南语：逐句查看中文，点击词汇继续使用现有词汇与泡。":"Đọc tiếng Việt theo bài: xem nghĩa tiếng Trung từng câu và chạm vào từ để học tiếp.","逐句查看":"Xem từng câu","点击词汇":"Nhấn vào từ","场景分类 / 自定义分类":"Phân loại ngữ cảnh / Danh mục tùy chỉnh","系统场景固定提供，也可以新增自己的分类。":"Có sẵn các ngữ cảnh hệ thống; bạn cũng có thể thêm danh mục riêng.","Thêm từ vựngGiải thích":"Hướng dẫn thêm từ vựng","添加词汇说明":"Hướng dẫn thêm từ vựng","格式：引号与Ví dụ写法":"Định dạng: dấu ngoặc kép và cách viết ví dụ","默认场景分类":"Danh mục ngữ cảnh mặc định","默认词性":"Từ loại mặc định","自动判断（优先使用每行Trang 二列）":"Tự nhận diện (ưu tiên cột thứ hai trên mỗi dòng)","自动判断":"Tự nhận diện","生成词库缺少的词":"Tạo từ còn thiếu trong kho","生成词库缺少的词汇":"Tạo từ vựng còn thiếu trong kho","先预览、可Sửa，再加入批量输入区；不会直接写入正式词库。":"Xem trước, chỉnh sửa rồi thêm vào ô nhập hàng loạt; không tự ghi vào kho từ chính.","格式":"Định dạng","展开":"Mở rộng","折叠":"Thu gọn","查看历史更新":"Xem lịch sử cập nhật","查看Lịch sử cập nhật":"Xem lịch sử cập nhật","查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。":"Xem những thay đổi chính trong các phiên bản gần đây để biết phiên bản hiện tại có gì mới.","原始数据应急备份":"Sao lưu khẩn cấp dữ liệu gốc","词汇和短句 TXT 导入 / 导出":"Nhập / xuất TXT từ vựng và câu ngắn","Từ vựng和Câu ngắn TXT 导入 / 导出":"Nhập / xuất TXT từ vựng và câu ngắn","导入 / 导出":"Nhập / xuất","当前版本":"Phiên bản hiện tại","默认":"Mặc định","推荐":"Đề xuất","旧版":"Phiên bản cũ","中文+越南语":"Tiếng Trung và tiếng Việt","中文和越南语":"Tiếng Trung và tiếng Việt","中文翻译":"Bản dịch tiếng Trung","中文释义":"Nghĩa tiếng Trung","越南语例句":"Ví dụ tiếng Việt","已学":"Đã học","当前":"Hiện tại","没有":"Không có","自动跳过":"Tự bỏ qua","已筛选":"Đã lọc","数量":"Số lượng","练习":"Luyện tập","方向":"Hướng","历史":"Lịch sử","分类":"Danh mục","词性":"Từ loại","场景":"Ngữ cảnh","词库":"Kho từ","例句":"Câu ví dụ","单词":"Từ","文章":"Bài đọc","数据":"Dữ liệu","管理":"Quản lý","提示":"Gợi ý","跳过":"Bỏ qua","未分类":"Chưa phân loại","无分类":"Chưa phân loại","导入":"Nhập","导出":"Xuất","生成":"Tạo","重新生成":"Tạo lại","显示":"Hiện","全部":"Tất cả","完成":"Hoàn tất","检查":"Kiểm tra","确认":"Xác nhận","已记住":"Đã nhớ","输入":"Nhập","未完成":"Chưa hoàn thành","暂无":"Chưa có","汉越词":"Từ Hán Việt","汉越音":"Âm Hán Việt","词性管理":"Quản lý từ loại","普通":"Thông thường","优先":"Ưu tiên","词汇 / 例句":"Từ vựng / Ví dụ","选择":"Chọn","阅读":"Đọc","词汇来源":"Nguồn từ vựng","全部词汇":"Tất cả từ vựng","新增":"Thêm mới","选择题干扰项":"Phương án gây nhiễu","越南语界面":"Giao diện tiếng Việt"});
 Object.assign(UI_ZH_VI,{"越南语学习 · 零基础学习":"Học tiếng Việt · Dành cho người mới bắt đầu","越南语学习 · 零基础":"Học tiếng Việt · Dành cho người mới","按题型独立设置数量；优先使用已经在答题练习中出现过的词汇及其例句/相关短句。考试开始后本轮题目固定。":"Thiết lập số câu theo từng dạng; ưu tiên từ vựng, ví dụ và câu ngắn đã gặp trong bài luyện. Bộ đề được cố định khi bắt đầu kiểm tra.","根据当前词汇的学习阶段、题型掌握度、最近错误和遗忘风险，自动决定本轮选择 / 输入 / 填空 / 翻译题数量。":"Tự phân bổ số câu trắc nghiệm, nhập đáp án, điền chỗ trống và dịch theo tiến độ học, mức độ thành thạo, lỗi gần đây và nguy cơ quên.","AI 已接管":"AI đã tự phân bổ","AI智能组卷":"AI tạo đề thông minh","AI 智能组卷":"AI tạo đề thông minh","开启":"Bật","题型数量":"Số câu theo dạng","总分":"Tổng điểm","总计":"Tổng cộng","满分":"Điểm tối đa","本轮":"Lượt này","自动分配":"Tự phân bổ","选择题干扰项限定在同来源类型中，优先选择同词性、同场景、长度接近的答案；不会再把完整例句混进词汇选择题。":"Đáp án gây nhiễu chỉ lấy từ cùng nguồn, ưu tiên cùng từ loại, ngữ cảnh và độ dài; không trộn câu ví dụ hoàn chỉnh vào câu hỏi từ vựng.","选择题干扰项限定在同来源类型中":"Đáp án gây nhiễu chỉ lấy từ cùng nguồn","优先选择同词性、同场景、长度接近的答案":"Ưu tiên đáp án cùng từ loại, ngữ cảnh và độ dài","当前可练例句":"Số câu ví dụ có thể luyện","没有完整中文释义的已学词汇已自动跳过。":"Đã tự bỏ qua các từ đã học nhưng thiếu nghĩa tiếng Trung đầy đủ.","没有完整中文的已学词汇已自动跳过。":"Đã tự bỏ qua từ đã học chưa có nghĩa tiếng Trung đầy đủ.","当前可练":"Hiện có thể luyện","没有完整中文":"Thiếu nghĩa tiếng Trung đầy đủ","已学词汇已自动跳过":"Đã tự bỏ qua từ vựng đã học","从基础高频逐步提高难度；所有候选词都先显示完整内容，再决定是否加入正式词库。":"Tăng dần độ khó từ các từ thông dụng cơ bản; xem đầy đủ từng từ đề xuất trước khi quyết định thêm vào kho từ chính.","返回普通答题":"Quay lại luyện tập thông thường","AI生词学习":"Học từ mới bằng AI","AI学习":"Học bằng AI","选择难度和数量后，点击“开始 / 下一批”。默认“自动”会根据最近学习情况提升难度。":"Chọn độ khó và số lượng rồi nhấn “Bắt đầu / Đợt tiếp theo”. Chế độ tự động sẽ điều chỉnh độ khó theo tiến độ gần đây.","点击“开始 / 下一批”获取新词。AI只生成候选词，不会自动加入正式词库。":"Nhấn “Bắt đầu / Đợt tiếp theo” để lấy từ mới. AI chỉ tạo từ đề xuất, không tự thêm vào kho từ chính.","开始 / 下一批":"Bắt đầu / Đợt tiếp theo","自动 · 阶段1":"Tự động · Giai đoạn 1","最近16个":"16 mục gần nhất","认识":"Đã biết","不会":"Chưa biết","加入":"Đã thêm","词汇学习":"Học từ vựng","地区":"Khu vực","通用":"Thông dụng","难度":"Độ khó","简单":"Dễ","中级":"Trung cấp","高级":"Nâng cao","自动":"Tự động","来源词汇":"Từ vựng nguồn","来源":"Nguồn","词汇":"Từ vựng","例句":"Ví dụ","待确认":"Chờ xác nhận","分类：":"Danh mục: ","学习历史":"Lịch sử học tập","未回答":"Chưa trả lời","题":"câu","AI词汇助手":"Trợ lý từ vựng AI","AI词汇助手 ·":"Trợ lý từ vựng AI ·","AI 词汇助手":"Trợ lý từ vựng AI","例句 · 搭配 · 近义词 · 释义检查 · 自然表达":"Ví dụ · Cụm từ · Từ gần nghĩa · Kiểm tra nghĩa · Diễn đạt tự nhiên","没有关联词，可以点击“+ 添加关联词”建立双向关系。":"Chưa có từ liên quan; nhấn “+ Thêm từ liên quan” để tạo liên kết hai chiều.","没有常用搭配":"Chưa có cụm từ thông dụng","编辑词汇":"Sửa từ vựng","保存所有修改":"Lưu tất cả thay đổi","保存全部修改":"Lưu tất cả thay đổi","越南语词汇":"Từ vựng tiếng Việt","中文意思":"Nghĩa tiếng Trung","中文意义":"Nghĩa tiếng Trung","词性（多个用 / 分隔，不填写时不自动猜测）":"Từ loại (phân cách bằng / nếu có nhiều loại; để trống sẽ không tự đoán)","自定义词性":"Từ loại tùy chỉnh","只更改新输入词性，保存时手动修改":"Chỉ sửa từ loại mới nhập; chỉnh thủ công khi lưu","场景分类（可手动修正，不等同于词性）":"Danh mục ngữ cảnh (có thể chỉnh thủ công, khác với từ loại)","越南语 / 中文":"Tiếng Việt / Tiếng Trung","常用搭配":"Cụm từ thông dụng","添加":"Thêm","移除":"Xóa","汉越词":"Từ Hán Việt","汉越词模块。按汉字 / 汉越音 / 越南语搜索，按字根学习词族。":"Tra cứu từ Hán Việt theo chữ Hán, âm Hán Việt hoặc tiếng Việt; học nhóm từ theo gốc chữ.","返回词汇":"Quay lại từ vựng","返回Từ vựng":"Quay lại từ vựng","添加汉越词":"Thêm từ Hán Việt","汉越词练习":"Luyện từ Hán Việt","拼词练习":"Luyện ghép từ","拼词闯关":"Thử thách ghép từ","词条":"mục từ","条":"mục","页":"trang","每页":"mỗi trang","词汇：越南语=中文意思=类型=例句1=例句2（可继续增加例句）；短句：越南语=中文意思。只交换学习内容，不包含答题记录、已记住状态或个人设置；完整保存请使用上方 JSON 备份。":"Từ vựng: tiếng Việt=nghĩa tiếng Trung=loại=ví dụ 1=ví dụ 2 (có thể thêm ví dụ); câu ngắn: tiếng Việt=nghĩa tiếng Trung. Chỉ trao đổi nội dung học, không gồm lịch sử làm bài, trạng thái ghi nhớ hay cài đặt cá nhân. Để sao lưu đầy đủ, hãy dùng bản sao lưu JSON ở trên.","词汇导出范围":"Phạm vi xuất từ vựng","导出词汇 TXT":"Xuất từ vựng TXT","导出短句 TXT":"Xuất câu ngắn TXT","导入 TXT 文件（先检查、确认后合并）":"Nhập tệp TXT (kiểm tra và xác nhận trước khi gộp)","选择文件":"Chọn tệp","未选择任何文件":"Chưa chọn tệp nào","同名词汇仅补充缺失的词性、未重复例句和常用搭配（不覆盖已有中文、分类、词性及历史学习）":"Với từ trùng tên, chỉ bổ sung từ loại còn thiếu, ví dụ và cụm từ chưa trùng (không ghi đè nghĩa tiếng Trung, danh mục, từ loại hay lịch sử học)","检查词汇 TXT":"Kiểm tra TXT từ vựng","检查短句 TXT":"Kiểm tra TXT câu ngắn","只交换学习内容，不包含答题记录":"Chỉ trao đổi nội dung học, không gồm lịch sử làm bài","按汉字 / 汉越音 / 越南语搜索":"Tìm theo chữ Hán / âm Hán Việt / tiếng Việt","词汇来源":"Nguồn từ vựng","已学词汇":"Từ vựng đã học","当前可练例句 42 条；没有完整中文的已学词汇已自动跳过。":"Hiện có 42 câu ví dụ để luyện; đã tự bỏ qua từ đã học chưa có nghĩa tiếng Trung đầy đủ.","按题型独立设置数量":"Thiết lập số câu riêng cho từng dạng","所有候选词都先显示完整内容":"Hiển thị đầy đủ các từ đề xuất trước","未分类":"Chưa phân loại","默认":"Mặc định","推荐":"Đề xuất"});
 Object.assign(UI_ZH_VI,{"越南语学习 · 零基础学习":"Học tiếng Việt · Dành cho người mới bắt đầu","越南语学习 · 零基础Học tập":"Học tiếng Việt · Dành cho người mới bắt đầu","越南语学习 · 零基础学习Học tập":"Học tiếng Việt · Dành cho người mới bắt đầu","选择功能后点击“生成”，不会自动请求 AI。":"Chọn chức năng rồi nhấn “Tạo”; AI sẽ không tự gửi yêu cầu.","选择功能后点击“生成”，才会自动请求 AI。":"Chọn chức năng rồi nhấn “Tạo” để gửi yêu cầu AI.","选择功能后点击“生成”，再向 AI 请求。":"Chọn chức năng rồi nhấn “Tạo” để gửi yêu cầu AI.","生成例句":"Tạo câu ví dụ","近义/易混":"Từ gần nghĩa / dễ nhầm","检查释义":"Kiểm tra nghĩa","自然表达":"Diễn đạt tự nhiên","AI正在生成候选词族…":"AI đang tạo các nhóm từ đề xuất…","AI 正在生成候选词族…":"AI đang tạo các nhóm từ đề xuất…","词性仅更新新输入词性，保存时可手动修改":"Chỉ cập nhật từ loại mới nhập; bạn có thể chỉnh thủ công khi lưu.","只更新新输入词性，保存时可手动修改":"Chỉ cập nhật từ loại mới nhập; bạn có thể chỉnh thủ công khi lưu.","属于词汇模块。按汉字 / 汉越音 / 越南语搜索，按字根学习词族。":"Thuộc mục từ vựng. Tìm theo chữ Hán, âm Hán Việt hoặc tiếng Việt; học theo nhóm gốc từ.","汉越词模块。按汉字 / 汉越音 / 越南语搜索，按字根学习词族。":"Tìm từ Hán Việt theo chữ Hán, âm Hán Việt hoặc tiếng Việt; học theo gốc từ.","汉越词练习":"Luyện từ Hán Việt","拼词练习":"Luyện ghép từ","先生成逐句预览，再填入原有课文编辑器；不会自动保存。":"Tạo bản xem trước theo từng câu, sau đó đưa vào trình sửa bài đọc; không tự lưu.","文章类型":"Loại bài đọc","文章长度":"Độ dài bài đọc","长度":"Độ dài","短篇 6–8句":"Ngắn · 6–8 câu","中篇 10–14句":"Vừa · 10–14 câu","长篇 16–22句":"Dài · 16–22 câu","地区表达":"Cách diễn đạt theo vùng","通用越南语":"Tiếng Việt phổ thông","南方常用":"Thường dùng ở miền Nam","北方常用":"Thường dùng ở miền Bắc","自定义主题 / 补充要求":"Chủ đề tùy chỉnh / Yêu cầu bổ sung","例如：在胡志明市租房、和同事讨论项目进度":"Ví dụ: Thuê nhà tại TP.HCM, trao đổi tiến độ dự án với đồng nghiệp","尽量优先使用我已经记住的词汇，并只加入少量新词":"Ưu tiên từ vựng tôi đã nhớ và chỉ thêm một ít từ mới","生成文章":"Tạo bài đọc","填入新建课文":"Đưa vào bài đọc mới","选择类型后点击“生成文章”。":"Chọn loại bài rồi nhấn “Tạo bài đọc”.","这里保存从课文中提取的词汇，可再添加到自定义词库。":"Lưu từ vựng trích từ bài đọc tại đây; có thể thêm vào kho từ tùy chỉnh.","还没有课文词汇。阅读文章选词后，再点击“+ 添加到课文词汇”。":"Chưa có từ vựng bài đọc. Chọn từ trong bài rồi nhấn “+ Thêm vào từ vựng bài đọc”.","请选择功能后点击“生成”，不会自动请求 AI。":"Hãy chọn chức năng rồi nhấn “Tạo”; AI sẽ không tự gửi yêu cầu.","词性":"Từ loại","中文释义":"Nghĩa tiếng Trung","保存所有修改":"Lưu tất cả thay đổi","已记住词汇":"Từ vựng đã nhớ","越南语例句":"Ví dụ tiếng Việt","中文例句":"Ví dụ tiếng Trung","自动组卷":"Tự động tạo đề","优先选择同词性、同场景、长度接近的答案":"Ưu tiên đáp án có cùng từ loại, ngữ cảnh và độ dài tương tự.","选择题干扰项限定在同来源类型中，优先选择同词性、同场景、长度接近的答案；不会再把完整例句混进词汇选择题。":"Các phương án gây nhiễu lấy từ cùng nguồn, ưu tiên cùng từ loại, ngữ cảnh và độ dài; không đưa câu ví dụ đầy đủ vào câu hỏi chọn từ.","没有完整中越例句的已学词汇已自动跳过。":"Đã bỏ qua các từ đã học chưa có ví dụ đầy đủ bằng tiếng Việt và tiếng Trung.","例句 · 搭配 · 近义词 · 释义检查 · 自然表达":"Ví dụ · Cụm từ · Từ gần nghĩa · Kiểm tra nghĩa · Diễn đạt tự nhiên","AI词汇助手":"Trợ lý từ vựng AI","添加":"Thêm","检查":"Kiểm tra","确认":"Xác nhận"});
 Object.assign(UI_ZH_VI,{"中文母语者 · 零基础学习":"Dành cho người nói tiếng Trung · Học từ cơ bản","按文章阅读越南语；逐句查看中文，点击词汇继续使用现有词汇气泡。":"Đọc tiếng Việt theo bài; xem bản dịch tiếng Trung từng câu và nhấn vào từ để xem thông tin từ vựng.","系统场景固定提供，也可以新增自己的分类":"Có sẵn các chủ đề hệ thống; bạn cũng có thể thêm danh mục riêng.","格式：引号与例句写法":"Định dạng: dấu ngoặc kép và cách viết ví dụ","自动判断（优先使用每行第二列）":"Tự nhận diện (ưu tiên cột thứ hai của mỗi dòng)","先预览、可修改，再加入批量输入区；不会直接写入正式词库。":"Xem trước và chỉnh sửa trước khi thêm vào vùng nhập hàng loạt; không tự ghi vào kho từ chính.","已学词汇例句":"Câu ví dụ từ vựng đã học","中文 → 越南语填空":"Tiếng Trung → Điền từ tiếng Việt","越南语 → 写越南语填空":"Tiếng Việt → Điền từ tiếng Việt","中文 → 写越南语填空":"Tiếng Trung → Điền từ tiếng Việt","中文 → 越南语填空题":"Tiếng Trung → Bài điền từ tiếng Việt","暂无关联词，可点击“＋ 添加关联词”建立双向关系。":"Chưa có từ liên quan; nhấn “＋ Thêm từ liên quan” để tạo liên kết hai chiều.","暂无关联词，可点击“+ 添加关联词”建立双向关系。":"Chưa có từ liên quan; nhấn “+ Thêm từ liên quan” để tạo liên kết hai chiều.","暂无关联词，可点击“＋ Thêm từ liên quan”建立双向关系。":"Chưa có từ liên quan; nhấn “＋ Thêm từ liên quan” để tạo liên kết hai chiều.","暂无关联词，可点击“+ Thêm từ liên quan”建立双向关系。":"Chưa có từ liên quan; nhấn “+ Thêm từ liên quan” để tạo liên kết hai chiều.","尚未回答":"Chưa trả lời","暂无回答":"Chưa có câu trả lời","选择功能后点击“生成”，不会自动请求 AI。":"Chọn chức năng rồi nhấn “Tạo”; hệ thống sẽ không tự gửi yêu cầu AI.","已选择功能，点击“生成”后才会请求 AI。":"Đã chọn chức năng; chỉ gửi yêu cầu AI sau khi nhấn “Tạo”.","选择一个功能开始。":"Chọn một chức năng để bắt đầu.","生成例句":"Tạo câu ví dụ","拼词闯关":"Thử thách ghép từ","按题型独立设置数量；优先使用已经在答题练习中出现过的词汇及其例句/相关短句。考试开始后本轮题目固定。":"Thiết lập số câu theo từng dạng; ưu tiên từ vựng, ví dụ và câu ngắn đã gặp trong bài luyện. Bộ đề được cố định khi bắt đầu kiểm tra.","从基础高频逐步提高难度；所有候选词都先显示完整内容，再决定是否加入正式词库。":"Tăng dần độ khó từ những từ phổ biến; xem đầy đủ các từ được đề xuất trước khi thêm vào kho từ chính.","暂无例句":"Chưa có câu ví dụ","没有完整中越例句的已学词汇已自动跳过。":"Đã bỏ qua các từ đã học thiếu ví dụ đầy đủ bằng tiếng Trung và tiếng Việt.","已记住词汇":"Từ vựng đã nhớ","系统场景固定提供，也可以新增自己的分类。":"Có sẵn các chủ đề hệ thống; bạn cũng có thể thêm danh mục riêng.","词性仅更新新输入词性，保存时可手动修改":"Chỉ cập nhật từ loại vừa nhập; bạn có thể chỉnh thủ công khi lưu.","只更新新输入词性，保存时可手动修改":"Chỉ cập nhật từ loại vừa nhập; bạn có thể chỉnh thủ công khi lưu.","场景分类 / 自定义分类":"Phân loại ngữ cảnh / Danh mục tùy chỉnh","阅读文章":"Đọc bài","中文母语者":"Người nói tiếng Trung","零基础学习":"Học từ cơ bản","填空":"Điền chỗ trống"});
@@ -11353,7 +11360,7 @@ window.addEventListener('scroll',e=>{if(e.target===document||e.target===document
 
 
 <script id="amo-v3118-pos-version">
-window.AMO_BUILD_VERSION="V31.11";
+window.AMO_BUILD_VERSION="V31.12";
 </script>
 
 <script id="amo-v3126-enhancements">
@@ -11769,6 +11776,7 @@ document.addEventListener('keydown',e=>{if(!$('exam')?.classList.contains('activ
 <script id="amo-v3131-update-history">
 (function(){
 const AMO_UPDATE_HISTORY=[
+{version:'V31.12',date:'2026-12-30',items:['调整手机底栏和返回顶部按钮在键盘收起、旋转后的定位。','新增精准搜索，匹配完整词及搭配，区分越南语声调。支持词性、分类及学习状态组合筛选。','家居用品更名为家居家电，兼容旧分类，细化场景规则，更新批量说明和示例。','移除关联管理菜单及专用代码，保留词汇详情与搭配。设置新增只读词库检查。']},
 {version:'V31.11',date:'2026-12-28',items:['学习数据迁移至 IndexedDB，保留旧记录，增加本机快照、重试与回读检查。','导出全部备份支持直接下载或系统分享，补齐收藏、学习目标及阅读书签，导出无需先写入本机。','修复横屏答错后显示答案和词汇详情重叠，减少重复统计和保存。']},
 {version:'V31.10',date:'2026-12-27',items:['横屏答题和短句练习合并顶部操作栏，练习设置移至退出沉浸左侧，可点空白处收起。','调整横屏答题的中越文、判分提示和底部操作区，长题可局部滚动。','调整键盘弹出时的题目、输入框和提交位置，兼顾听写、跟读和词汇编辑。旋转屏幕时重新计算可用高度。']},
 {version:'V31.9',date:'2026-12-27',items:["新增简洁布局。手机竖屏采用五项底部导航，右上角打开更多功能。可在设置或文字与显示中切回经典布局。","首页显示最近课文和三个可调整的每日目标。没有课文时可以试读双语示例，保存前不会加入课文库。","词汇增加收藏和快捷筛选。原词性、关联、排序和分类工具保留在筛选与管理中。","读文章增加专注模式、全文朗读和字号入口。保留课文搜索、逐段翻译、重点词汇、阅读位置及查词返回。","答题和练习短句可收起设置，调整小屏留白、键盘和底部操作区。保留原有判分和学习记录。","封面使用内嵌 WebP，并合并保存重复样式，减小文件体积。简洁布局、每日目标、每日计数与收藏独立保存在本机此浏览器。"]},
@@ -13192,8 +13200,8 @@ body.amo-perf-sheet-open{~y:~0M~a;over~2m~C~a;~1v:pan-x pan-y}
 
 <style id="amo-v3169-dropdown-layer-fixes">/*
 ~1T~3O,~6c~3O,~b~3O,~c~3O{~0a~1V;~05:80;~y~08~a}
-~1T .amo-pos-dropdown~48,~1T .amo-relation-dropdown~48{~05:20020~a}
-~1T .amo-pos-dropdown-menu,~1T .amo-relation-dropdown-menu{~05:20030~a}
+~1T .amo-pos-dropdown~48{~05:20020~a}
+~1T .amo-pos-dropdown-menu{~05:20030~a}
 .amo-category-menu{~05:20050~a;~4G}
  ~3K) ~1b{~1E-scheme:light~a}
 ~3K) ~1b ~5C,~3K) ~1b~95{~p:#fff~a;~1E:#172635~a}
@@ -15095,7 +15103,7 @@ function selected(id){if(matchMedia('(max-width:700px)').matches)setList(false);
 function beforePage(id){window.Amo316Menus?.closeAll();if(act()==='articleReading'&&id!=='articleReading')capture();if(id!=='articleReading')navToken++}
 function beforeFocus(){if(act()!=='articleReading'||route)return;const b=capture();if(!b)return;route={article:b,word:captureWordNavigationState(),history:amoWordNavigationHistory.slice(),wordScroll:Number(pageScrollPositions.words)||0};renderReturn()}
 function renderReturn(){let b=$('amo315ReturnArticle');if(!b){b=button('← 返回当前文章',back,'btn btn-primary');b.id='amo315ReturnArticle';document.body.append(b)}b.hidden=!route||act()!=='words'}
-function restoreWordState(st){if(!st)return;for(const[id,k]of[['wordSearch','search'],['wordFilter','filter'],['wordCategory','category'],['wordSort','sort'],['wordPageSize','pageSize']]){const e=$(id);if(e)e.value=st[k]}currentWordPage=st.page||1}
+function restoreWordState(st){if(!st)return;$('pos312').value=st.pos312||'';$('precise312').checked=!!st.precise312;for(const[id,k]of[['wordSearch','search'],['wordFilter','filter'],['wordCategory','category'],['wordSort','sort'],['wordPageSize','pageSize']]){const e=$(id);if(e)e.value=st[k]}currentWordPage=st.page||1}
 function back(){if(!route)return;const r=route;returning=true;closeWordHintPopover();closeWordDetail();if($('wordActionModal')?.classList.contains('show'))closeWordActionModal();closeArticleVocabulary();restoreWordState(r.word);amoWordNavigationHistory.splice(0,amoWordNavigationHistory.length,...r.history);updateWordNavigationBackButton();
 route=null;const item=articleItems().find(x=>String(x.id)===r.article.id);if(item){articleCurrentId=item.id;const f=$('articleCategoryFilter');if(f)f.value=r.article.filter;amo314Views.set(r.article.id,r.article.view);articleShowAllTranslations=!!r.article.view.all;}
 const nav=[...document.querySelectorAll('.nav button')].find(b=>String(b.getAttribute('onclick')||'').includes("'articleReading'"));showPage('articleReading',nav||null);pageScrollPositions.words=r.wordScroll;try{saveJSON(KEY_PAGE_SCROLL_POSITIONS,pageScrollPositions)}catch(_){}returning=false;if(item){applyView(r.article);restore(r.article)}else showToast('原文章已不存在，已返回文章列表');renderReturn();
@@ -18335,7 +18343,7 @@ body ~q~1p{~0a~1V~a;~2e~V~a;~0J~a}
 */</style><script>document.getElementById("amo-v319-css").restore(1)</script>
 <script id="amo-v31187-editor-logic">
 (()=>{'use strict';const $=id=>document.getElementById(id),tr=s=>settings.uiLanguage==='vi'?translateUIString(s):s;
-Object.assign(UI_ZH_VI,{'家居用品':'Đồ gia dụng','服饰穿戴':'Trang phục và phụ kiện','工具设备':'Dụng cụ và thiết bị','搜索分类':'Tìm nhóm từ','没有匹配的分类':'Không tìm thấy nhóm phù hợp','仅整理新增物品分类':'Chỉ phân loại đồ vật mới','基本信息':'Thông tin cơ bản','已恢复未保存草稿':'Đã khôi phục bản nháp chưa lưu','放弃草稿':'Bỏ bản nháp','草稿已保留':'Đã giữ bản nháp','草稿仅保存在当前页面':'Bản nháp chỉ được giữ trên trang hiện tại','可生成':'Có thể tạo','无法打开分类选择':'Không thể mở bảng chọn nhóm','确认归并为 30 大类':'Xác nhận gộp thành 30 nhóm','词汇分类 · 30 大类':'Phân loại từ vựng · 30 nhóm','固定 30 大类。本地优先，疑难项才使用 AI；确认前不会修改词库。':'Cố định 30 nhóm. Ưu tiên phân loại tại chỗ, chỉ dùng AI cho mục khó; chưa xác nhận thì không sửa kho từ.'});
+Object.assign(UI_ZH_VI,{'家居家电':'Đồ gia dụng và điện máy','精准搜索':'Tìm chính xác','全部词性':'Tất cả từ loại','未标注词性':'Chưa có từ loại','重置筛选':'Đặt lại bộ lọc','词库检查':'Kiểm tra từ vựng','服饰穿戴':'Trang phục và phụ kiện','工具设备':'Dụng cụ và thiết bị','搜索分类':'Tìm nhóm từ','没有匹配的分类':'Không tìm thấy nhóm phù hợp','仅整理新增物品分类':'Chỉ phân loại đồ vật mới','基本信息':'Thông tin cơ bản','已恢复未保存草稿':'Đã khôi phục bản nháp chưa lưu','放弃草稿':'Bỏ bản nháp','草稿已保留':'Đã giữ bản nháp','草稿仅保存在当前页面':'Bản nháp chỉ được giữ trên trang hiện tại','可生成':'Có thể tạo','无法打开分类选择':'Không thể mở bảng chọn nhóm','确认归并为 30 大类':'Xác nhận gộp thành 30 nhóm','词汇分类 · 30 大类':'Phân loại từ vựng · 30 nhóm','固定 30 大类。本地优先，疑难项才使用 AI；确认前不会修改词库。':'Cố định 30 nhóm. Ưu tiên phân loại tại chỗ, chỉ dùng AI cho mục khó; chưa xác nhận thì không sửa kho từ.'});
 function updateCategory(){const summary=$('amoV180WordFold')?.querySelector('summary'),sel=$('wordCategory');if(!summary||!sel)return;let caption=summary.querySelector('.amo187-filter-title'),badge=summary.querySelector('.amo187-filter-status');if(!caption){caption=document.createElement('span');caption.className='amo187-filter-title';caption.textContent=summary.textContent;badge=document.createElement('span');badge.className='amo187-filter-status';summary.replaceChildren(caption,badge);}const title=tr('更多词汇设置 · 分类 / 筛选 / 管理');if(caption.textContent!==title)caption.textContent=title;const label=sel.value?(sel.options[sel.selectedIndex]?.textContent||sel.value):tr('全部分类');if(badge.textContent!==label)badge.textContent=label;badge.title=label;}
 const priorWords=window.renderWords;window.renderWords=function(){const v=priorWords.apply(this,arguments);updateCategory();return v;};
 let dbPromise,session=null,timer=0;const memory=new Map();
@@ -20560,7 +20568,7 @@ function layoutUI(){
 function chrome(){
  const pages=screenNames();
  const nav=(icons)=>pages.map(([id,key,title])=>b('to:'+id,(icons?icon(key):'')+'<span>'+title+'</span>','a319tab')).join('');
- header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.11</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
+ header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.12</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
  dock.innerHTML=nav(true);dock.setAttribute('aria-label',L('主要页面','Điều hướng'));
  tab.innerHTML=`<h2>${L('词汇','Từ vựng')}</h2>${b('filters',icon('menu')+L('筛选与管理','Bộ lọc'),'a319link')}`;
  tabs.innerHTML=[['all',L('全部','Tất cả')],['new',L('生词','Từ mới')],['remembered',L('已记住','Đã nhớ')],['star319',L('收藏','Đã lưu')]].map(([code,name])=>b('filter:'+code,name)).join('');
@@ -20919,7 +20927,7 @@ if(b.textContent===text)return;b.textContent=text;b.hidden=false;b.style.backgro
 clearTimeout(b.hide);if(text==='已保存')b.hide=setTimeout(()=>b.hidden=true,1400)
 }
 async function snapshot(reason){
-const list=await snaps(),id=Math.max(Date.now(),(list.at(-1)||0)+1);
+const list=await snaps();if(reason==='当日修改前'&&list.some(k=>new Date(k).toDateString()===today())){day=today();return}const id=Math.max(Date.now(),(list.at(-1)||0)+1);
 const t=db.transaction('snap','readwrite'),s=t.objectStore('snap');s.put({reason,data:saved},id);list.slice(0,-2).forEach(k=>s.delete(k));await done(t);day=today();warning=''
 }
 async function run(){
@@ -20965,7 +20973,7 @@ function button(s,fn){const b=document.createElement('button');b.className='btn'
 line(title).style.fontWeight='bold';return {button,line,close:()=>el.close()}
 }
 function offer(blob,d,vi,problems){
-const fileName='Amo_V31.11_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+const fileName='Amo_V31.12_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
 const {button,line,close}=dialog(vi?'Sao lưu đầy đủ':'导出全部备份');
 line((blob.size/1048576).toFixed(2)+' MB · '+d.allWordsSnapshot.length+(vi?' từ · ':' 词 · ')+d.articles.length+(vi?' bài':' 篇文章'));
 line(vi?'Tệp có thể chứa khóa API. Chỉ lưu riêng tư.':'文件可能包含 API 密钥，请仅保存在私人位置。');
@@ -20978,7 +20986,7 @@ button(vi?'Chia sẻ / Lưu vào Tệp':'分享 / 存储到文件',async()=>{try
 button(vi?'Đóng':'关闭',close)
 }
 async function panel(){
-const {line,button,close}=dialog('本机存储与恢复 · V31.11');
+const {line,button,close}=dialog('本机存储与恢复 · V31.12');
 line((err|| (dirty.size?'等待保存':'已保存'))+' '+warning);
 const sizes={};for(const [k,v] of Object.entries(data)){const g=/reading|article/.test(k)?'文章':/quiz|progress|Stats|exam/.test(k)?'练习':/word|sentence|example/.test(k)?'词句':/settings/.test(k)?'设置与背景':'其他';sizes[g]=(sizes[g]||0)+new Blob([v]).size}
 line('当前数据估算（不含快照）\n'+Object.entries(sizes).map(([k,v])=>k+'  '+(v/1024).toFixed(1)+' KB').join('\n'));
@@ -21005,6 +21013,11 @@ const op=indexedDB.open('Amo311Learning',1);
 op.onupgradeneeded=()=>{op.result.createObjectStore('kv');op.result.createObjectStore('snap')};
 db=await req(op);db.onversionchange=()=>db.close();
 let obj=await read();
+if(!obj.$ok&&obj.$rev===1){
+const check={...obj};delete check.$rev;
+if(!equal(legacy,check))throw Error('上次迁移中断，数据不一致，已阻止覆盖');
+const a=db.transaction('kv','readwrite');a.objectStore('kv').put(true,'$ok');await done(a);obj.$ok=true
+}
 if(!obj.$ok){
 if(localStorage.getItem(mark))throw Error('数据库缺失，已阻止空数据覆盖');
 const t=db.transaction(['kv','snap'],'readwrite'),s=t.objectStore('kv');
