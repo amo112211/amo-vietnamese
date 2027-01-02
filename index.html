@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>阿莫自学助手 V31.13</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>阿莫自学助手 V31.15</title><style>
 #exact312{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font-size:15px;white-space:nowrap;cursor:pointer}
 #precise312{width:18px;height:18px;accent-color:#0878df}
 #sample312,#report312 p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:inherit}
@@ -16,7 +16,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.13</title>
+<title>&#x963F;&#x83AB;&#x81EA;&#x5B66;&#x52A9;&#x624B; V31.15</title>
 <meta name="theme-color" content="#f4f6f8" id="amo-browser-theme-color">
 
 
@@ -2216,7 +2216,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
         <div class="logo">
             <div class="logo-icon">🇻🇳</div>
             <div>
-                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.13">V31.13</span></div>
+                <div class="logo-title">阿莫自学助手 <span class="amo-version-badge" aria-label="Current version V31.15">V31.15</span></div>
                 <div class="logo-sub">中文母语者 · 零基础学习</div>
             </div>
         </div>
@@ -2341,7 +2341,7 @@ document.body.classList.add(initial.glass==='off'?'amo-glass-off':initial.glass=
       <button type="button" class="amo-reset-fonts" id="amo194ResetDetail">↺ 恢复词汇详情推荐设置</button>
     </details>
     <details class="amo-setting-group" id="audit312"><summary>词库检查</summary><p>仅预览，不修改数据。可在词汇详情手动核对后编辑。</p><button class="btn" type="button" onclick="Amo312.audit()">开始检查</button><div id="report312"></div></details>
-<div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.13</strong></div>
+<div class="amo-setting-hint" style="text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle,var(--border))">当前版本：<strong data-amo-release-version>V31.15</strong></div>
 </section>
 </div>
 
@@ -3061,7 +3061,7 @@ Hôm nay bạn có bận không?=你今天忙吗？"></textarea>
 </div>
 <div class="card backup-card amo-update-history-card">
   <h3>🕘 历史更新记录</h3>
-  <p>当前版本：<strong data-amo-release-version>V31.13</strong></p>
+  <p>当前版本：<strong data-amo-release-version>V31.15</strong></p>
   <p>查看近期重要版本的主要更新内容，方便确认当前版本新增了什么。</p>
   <button type="button" class="btn" onclick="openAmoUpdateHistory()">查看历史更新记录</button>
 </div>
@@ -7766,9 +7766,10 @@ permanentlyRememberCurrentQuizWord();
 resetQuizRound();
 }
 }
-function saveQuizSession(){
+function saveQuizSession(extra={}){
 try{
 saveJSON(KEY_QUIZ_SESSION,{
+modeStep:extra.modeStep||0,modeSequence:extra.modeSequence,
 batchKeys:quizBatchKeys,
 batchIndex:quizBatchIndex,
 batchResults:quizBatchResults,
@@ -8234,6 +8235,7 @@ alignQuizActionsAfterQuestion();
 }
 }
 function finishQuizBatch(){
+if(quizBatchFinished)return;
 setMobileQuizCompletedLayout(false);
 quizBatchFinished=true;
 quizCurrent=null;
@@ -8262,14 +8264,14 @@ document.getElementById("quizBatchCounter").textContent=`${quizBatchKeys.length}
 updateQuizLiveScore();
 setQuizResetRememberMode("reset");
 const box=document.getElementById("quizBatchSummary");
-let html=`<h3>本轮成绩</h3>
+let html=`<h3>${quizBatchKeys.length} 道题完成 · 本轮成绩</h3>
       <div class="quiz-score-line">
         <span class="score-correct">答对 <b>${correct}</b></span>
         <span class="score-wrong">答错 <b>${wrong}</b></span>
-        <span>未答 <b>${unanswered}</b></span>
+        <span>未答 <b>${unanswered}</b></span><span>正确率 <b>${active.length?Math.round(100*correct/active.length):0}%</b></span>
       </div>
       <div class="quiz-summary-actions">
-        <button class="btn btn-primary" onclick="changeQuizBatch()">换题</button>
+        <button class="btn btn-primary" onclick="changeQuizBatch()">${settings.uiLanguage==="vi"?"Lượt tiếp theo":"开始下一轮"}</button>
         <button class="btn" onclick="repeatQuizBatch()">再来一遍</button>
       </div>`;
 if(problem.length){
@@ -8294,6 +8296,7 @@ const actions=document.querySelector("#quiz .quiz-main-actions");
 if(actions)actions.style.display="none";
 }
 function changeQuizBatch(){
+window.Amo184QuizMode?.reset();
 quizReplayRoundIndex=null;
 renderQuizRoundSelect();
 quizCurrent=null;
@@ -8302,6 +8305,7 @@ clearQuizSession();
 startQuiz(true);
 }
 function repeatQuizBatch(){
+window.Amo184QuizMode?.reset();
 clearQuizHistoryData();
 const permanentSet=getCoreRememberedSet();
 quizBatchKeys=quizBatchKeys.filter(key=>!permanentSet.has(normalize(key)));
@@ -8413,7 +8417,7 @@ updateQuizReinforceButton(quizCurrent.item);
 if(document.getElementById("words")?.classList.contains("active"))renderWords();
 }
 function scheduleQuizInputFocus(input){
-if(isMobileQuizViewport())return;
+if(isMobileQuizViewport()||matchMedia('(pointer:coarse)').matches)return;
 const current=quizCurrent;
 setTimeout(()=>{
 if(!input||quizCurrent!==current||!document.getElementById('quizOptions')?.contains(input))return;
@@ -8595,7 +8599,7 @@ btn.disabled=true;
 const input=document.querySelector("#quizOptions input");
 if(input){
 input.disabled=false;
-if(!input.hidden&&!isMobileQuizViewport()&&!window.AmoKeyboardRestore?.busy()){input.focus({preventScroll:true});input.select();}
+if(!input.hidden&&!isMobileQuizViewport()&&!matchMedia('(pointer:coarse)').matches&&!window.AmoKeyboardRestore?.busy()){input.focus({preventScroll:true});input.select();}
 }
 const key=normalize(item.vi);
 if(!wrongWords.some(w=>normalize(w.vi)===key)){
@@ -11338,7 +11342,7 @@ window.addEventListener('scroll',e=>{if(e.target===document||e.target===document
 
 
 <script id="amo-v3118-pos-version">
-window.AMO_BUILD_VERSION="V31.13";
+window.AMO_BUILD_VERSION="V31.15";
 </script>
 
 <script id="amo-v3126-enhancements">
@@ -11754,6 +11758,8 @@ document.addEventListener('keydown',e=>{if(!$('exam')?.classList.contains('activ
 <script id="amo-v3131-update-history">
 (function(){
 const AMO_UPDATE_HISTORY=[
+{version:'V31.15',date:'2027-01-02',items:['横屏结算独立显示成绩与错题，修复开始下一轮，调整拼词操作区。','优化手机旋转、键盘避让和答错后的按钮可见性。','电脑端统一宽屏答题分栏，窄窗口自动换行，支持 Esc 退出答题沉浸模式。','优化分步跳过、答题进度保存与恢复，减少重复写入。']},
+{version:'V31.14',date:'2027-01-02',items:['调整手机答题的键盘避让，减少输入时画面反复跳动。','优化电脑答题布局，长选项和例句自动换行，窄窗口支持滚动。','导航依次为词汇、练习短句、答题、读文章、更多。首页移至更多首位，移除示例课文入口。','输入题提交期间隐藏下一题，支持暂时跳过并保留分步进度。']},
 {version:'V31.13',date:'2026-12-30',items:['修订版：底栏按键盘可见状态显示，底部留白减少约三分之一，返回顶部按钮同步下移。','词汇搜索支持保留输入焦点滑动浏览，继续输入无需重新点选搜索框。']},
 {version:'V31.12',date:'2026-12-30',items:['调整手机底栏和返回顶部按钮在键盘收起、旋转后的定位。','新增精准搜索，匹配完整词及搭配，区分越南语声调。支持词性、分类及学习状态组合筛选。','家居用品更名为家居家电，兼容旧分类，细化场景规则，更新批量说明和示例。','移除关联管理菜单及专用代码，保留词汇详情与搭配。设置新增只读词库检查。']},
 {version:'V31.11',date:'2026-12-28',items:['学习数据迁移至 IndexedDB，保留旧记录，增加本机快照、重试与回读检查。','导出全部备份支持直接下载或系统分享，补齐收藏、学习目标及阅读书签，导出无需先写入本机。','修复横屏答错后显示答案和词汇详情重叠，减少重复统计和保存。']},
@@ -14957,7 +14963,7 @@ if(cloud&&!cloud.closest('.amo-cloud-card')){const importCard=cloud.closest('.ba
 backup.querySelectorAll('.backup-card').forEach(card=>{if(card.dataset.foldReady==='1')return;const title=card.querySelector(':scope > h3,:scope > h4');if(!title)return;const label=title.textContent.trim();const body=document.createElement('div');body.className='amo-settings-card-body';while(title.nextSibling)body.appendChild(title.nextSibling);const head=document.createElement('div');head.className='amo-settings-card-head';title.replaceWith(head);head.appendChild(title);const toggle=document.createElement('button');toggle.type='button';toggle.className='amo-settings-card-toggle';toggle.onclick=()=>toggleSettingsCard(toggle);head.appendChild(toggle);card.appendChild(body);card.dataset.foldReady='1';card.dataset.collapsed=card.classList.contains('amo-cloud-card')?'true':String(DEFAULT_COLLAPSED_TITLES.has(label));syncSettingsCardToggle(card);});
 };
 function quizModeSequence(){const raw=Array.isArray(settings.quizModeSequence)?settings.quizModeSequence.filter(x=>QUIZ_MODE_SET.has(x)):[];return raw.length?Array.from(new Set(raw)):[QUIZ_MODE_SET.has(settings.quizAnswerMode)?settings.quizAnswerMode:'vi-zh'];}
-window.Amo184QuizMode={reset:()=>{quizModeStepV31123=0;},refresh:()=>updateQuizModeUI()};
+window.Amo184QuizMode={step:()=>quizModeStepV31123,last:()=>quizModeStepV31123>=quizModeSequence().length-1,reset:()=>{quizModeStepV31123=0;},refresh:()=>updateQuizModeUI()};
 function quizCurrentMode(){const seq=quizModeSequence();quizModeStepV31123=Math.max(0,Math.min(seq.length-1,quizModeStepV31123));return seq[quizModeStepV31123];}
 function updateQuizModeUI(){
 const seq=quizModeSequence(),menu=document.getElementById('quizModeMultiMenu'),summary=document.getElementById('quizModeMultiSummary'),indicator=document.getElementById('quizModeStepIndicator');if(summary)summary.textContent=`答题方式（${seq.length}）`;
@@ -14972,12 +14978,12 @@ const oldMarkCorrect=markQuizBatchCorrect,oldMarkWrong=markQuizBatchWrong,oldMar
 markQuizBatchCorrect=function(){oldMarkCorrect();const row=ensureModeRow(quizBatchResults[quizBatchIndex]);if(row){row.modeResults[quizCurrentMode()]='correct';aggregateModeRow(row,quizModeStepV31123>=quizModeSequence().length-1);saveQuizSession();updateQuizLiveScore();}};
 markQuizBatchWrong=function(){oldMarkWrong();const row=ensureModeRow(quizBatchResults[quizBatchIndex]);if(row){row.modeResults[quizCurrentMode()]='wrong';row.hadWrong=true;aggregateModeRow(row,false);saveQuizSession();updateQuizLiveScore();}};
 markQuizBatchRevealed=function(){oldMarkRevealed();const row=ensureModeRow(quizBatchResults[quizBatchIndex]);if(row){row.modeResults[quizCurrentMode()]='revealed';row.hadWrong=true;aggregateModeRow(row,quizModeStepV31123>=quizModeSequence().length-1);saveQuizSession();updateQuizLiveScore();}};
-const oldCreateBatch=createNewQuizBatch;createNewQuizBatch=function(){const ok=oldCreateBatch();if(ok!==false){quizModeStepV31123=0;quizBatchResults.forEach(r=>{ensureModeRow(r);r.modeResults={};r.modeCompleted=false;r.status='unanswered';r.hadWrong=false;});saveQuizSession();updateQuizModeUI();}return ok;};
-const oldResetRound=resetQuizRound;resetQuizRound=function(){quizModeStepV31123=0;const out=oldResetRound();quizBatchResults.forEach(r=>{ensureModeRow(r);r.modeResults={};r.modeCompleted=false;r.status='unanswered';r.hadWrong=false;});saveQuizSession();updateQuizModeUI();return out;};
-const oldShowCurrent=showCurrentQuizBatchItem;showCurrentQuizBatchItem=function(){const mode=quizCurrentMode(),select=document.getElementById('quizMode');if(select)select.value=mode;const fill=document.getElementById('quizFillDifficultyControl');if(fill)fill.hidden=mode!=='fill-zh-vi';const out=oldShowCurrent();updateQuizModeUI();return out;};
+const oldCreateBatch=createNewQuizBatch;createNewQuizBatch=function(){const ok=oldCreateBatch();if(ok!==false){quizModeStepV31123=0;quizBatchResults.forEach(r=>{ensureModeRow(r);delete r.amo314;r.modeResults={};r.modeCompleted=false;r.status='unanswered';r.hadWrong=false;});saveQuizSession();updateQuizModeUI();}return ok;};
+const oldResetRound=resetQuizRound;resetQuizRound=function(){quizModeStepV31123=0;const out=oldResetRound();quizBatchResults.forEach(r=>{ensureModeRow(r);delete r.amo314;r.modeResults={};r.modeCompleted=false;r.status='unanswered';r.hadWrong=false;});saveQuizSession();updateQuizModeUI();return out;};
+const oldShowCurrent=showCurrentQuizBatchItem;showCurrentQuizBatchItem=function(){const savedStep=quizBatchResults[quizBatchIndex]?.amo314;if(Number.isInteger(savedStep?.step)){const index=quizModeSequence().indexOf(savedStep.mode);quizModeStepV31123=index>=0?index:savedStep.mode?0:savedStep.step;delete savedStep.step;}const mode=quizCurrentMode(),select=document.getElementById('quizMode');if(select)select.value=mode;const fill=document.getElementById('quizFillDifficultyControl');if(fill)fill.hidden=mode!=='fill-zh-vi';const out=oldShowCurrent();updateQuizModeUI();return out;};
 const oldGoNext=goNextQuizBatchItem;goNextQuizBatchItem=function(){if(quizBatchReady&&!quizBatchFinished&&quizBatchIndex<quizBatchKeys.length){const seq=quizModeSequence(),row=ensureModeRow(quizBatchResults[quizBatchIndex]);if(row&&!row.modeResults[quizCurrentMode()])row.modeResults[quizCurrentMode()]=row.status==='wrong'?'wrong':'unanswered';if(quizModeStepV31123<seq.length-1){quizModeStepV31123++;aggregateModeRow(row,false);quizCurrent=null;setQuizResetRememberMode('reset');saveQuizSession();showCurrentQuizBatchItem();keepStudyFocusInView('quiz');return;}aggregateModeRow(row,true);quizModeStepV31123=0;}const out=oldGoNext();updateQuizModeUI();return out;};
 const oldGoPrev=goPreviousQuizBatchItem;goPreviousQuizBatchItem=function(){quizModeStepV31123=0;const out=oldGoPrev();updateQuizModeUI();return out;};
-const oldSaveSession=saveQuizSession;saveQuizSession=function(){const ok=oldSaveSession();if(ok){try{const saved=loadJSON(KEY_QUIZ_SESSION,null);if(saved){saved.modeStep=quizModeStepV31123;saved.modeSequence=quizModeSequence();saveJSON(KEY_QUIZ_SESSION,saved);}}catch(error){reportQuizStorageError(error);}}return ok;};
+const oldSaveSession=saveQuizSession;saveQuizSession=function(){return oldSaveSession({modeStep:quizModeStepV31123,modeSequence:quizModeSequence()});};
 const oldRestoreSession=restoreQuizSession;restoreQuizSession=function(options={}){const saved=loadJSON(KEY_QUIZ_SESSION,null);if(saved&&Array.isArray(saved.modeSequence)){const seq=saved.modeSequence.filter(x=>QUIZ_MODE_SET.has(x));if(seq.length)settings.quizModeSequence=seq;}quizModeStepV31123=Number.isInteger(saved?.modeStep)?saved.modeStep:0;const out=oldRestoreSession(options);quizBatchResults.forEach(ensureModeRow);updateQuizModeUI();return out;};
 const oldSaveRound=saveCompletedQuizRound;saveCompletedQuizRound=function(){oldSaveRound();if(quizReplayRoundIndex!==null&&quizSavedRounds[quizReplayRoundIndex]){quizSavedRounds[quizReplayRoundIndex].modes=quizModeSequence();saveJSON(KEY_QUIZ_ROUNDS,quizSavedRounds);}};
 const oldSelectRound=selectQuizRound;selectQuizRound=function(value){if(value!=='new'){const round=quizSavedRounds[Number(value)];if(round&&Array.isArray(round.modes)){const seq=round.modes.filter(x=>QUIZ_MODE_SET.has(x));if(seq.length)settings.quizModeSequence=seq;}}quizModeStepV31123=0;const out=oldSelectRound(value);updateQuizModeUI();return out;};
@@ -17900,6 +17906,7 @@ session={page,field:el,y:window.scrollY||0,height:height(),width:innerWidth,comp
 }
 function restore(s){
 if(session!==s)return;
+if(s.page==='quiz'){clear();return;}
 if(activePage()!==s.page||!mobile()||Math.abs(innerWidth-s.width)>40){clear();return;}
 const field=document.activeElement;
 if(isField(field))field.blur();
@@ -18415,8 +18422,26 @@ let qBar,qProg,qAct,qAuto,autoTimer=0,qSignature='',skipSet=new Set();const quiz
 function cancelAuto(){clearTimeout(autoTimer);autoTimer=0;}
 function currentRow(){return quizBatchResults[quizBatchIndex]}
 function familiarity(w){if(!w)return'';if(getCoreRememberedSet().has(normalize(w.vi)))return tr('永久记住','Đã ghi nhớ');const s=getVocabStatFast(w);return!s?.answerCount?tr('未学习','Chưa học'):s.correctStreak>=3?tr('熟练','Thành thạo'):s.correctCount>=2?tr('熟悉','Quen thuộc'):tr('生疏','Chưa quen')}
-function updateQuiz(){if(!qBar)return;const enabled=mainQuiz(),live=enabled&&quizBatchReady&&!quizBatchFinished&&!!quizCurrent;qBar.hidden=!enabled;quiz.classList.toggle('amo188-immersive',enabled&&settings.amo188Immersive===true&&live);qBar.querySelector('button').textContent=quiz.classList.contains('amo188-immersive')?tr('退出沉浸','Thoát tập trung'):tr('沉浸模式','Tập trung');qBar.querySelector('button').disabled=!live;qBar.querySelector('span').textContent=$('quizCategory')?.options[$('quizCategory').selectedIndex]?.textContent||tr('全部分类','Tất cả nhóm');qProg.hidden=!live;qAct.hidden=!live;if(!live)return;const row=currentRow(),n=quizBatchKeys.length,done=quizBatchResults.filter(x=>x&&(x.modeCompleted||['correct','revealed','skipped'].includes(x.status))).length;const step=String($('quizModeStepIndicator')?.textContent||'').trim();qProg.querySelector('span').textContent=`${quizBatchIndex+1}/${n} · ${familiarity(quizCurrent.item)}${step?' · '+step:''}`;const progress=qProg.querySelector('progress');progress.max=n||1;progress.value=Math.min(n,done);qAct.querySelector('[data-role="prev"]').disabled=quizBatchIndex<=0;qAct.querySelector('[data-role="skip"]').disabled=!!quizCurrent.answered||quizBatchIndex>=n-1||skipSet.has(quizBatchKeys[quizBatchIndex])||!!row?.modeCompleted||!!Object.keys(row?.modeResults||{}).length;qAct.querySelector('[data-role="detail"]').disabled=!quizCurrent.answered;}
-function deferQuiz(){cancelAuto();if(!quizCurrent||quizCurrent.answered||quizBatchFinished||quizBatchIndex>=quizBatchKeys.length-1)return;const k=quizBatchKeys[quizBatchIndex];if(skipSet.has(k)||currentRow()?.modeCompleted||Object.keys(currentRow()?.modeResults||{}).length)return;skipSet.add(k);const[key]=quizBatchKeys.splice(quizBatchIndex,1),[row]=quizBatchResults.splice(quizBatchIndex,1);quizBatchKeys.push(key);quizBatchResults.push(row);window.Amo184QuizMode?.reset();quizCurrent=null;showCurrentQuizBatchItem();saveQuizSession();updateQuiz();showToast(tr('已暂缓，本轮稍后重练','Đã tạm bỏ qua; sẽ luyện lại trong lượt này'));}
+function updateQuiz(){if(!qBar)return;const enabled=mainQuiz(),live=enabled&&quizBatchReady&&!quizBatchFinished&&!!quizCurrent;qBar.hidden=!enabled;quiz.classList.toggle('amo188-immersive',enabled&&settings.amo188Immersive===true&&live);qBar.querySelector('button').textContent=quiz.classList.contains('amo188-immersive')?tr('退出沉浸','Thoát tập trung'):tr('沉浸模式','Tập trung');qBar.querySelector('button').disabled=!live;qBar.querySelector('span').textContent=$('quizCategory')?.options[$('quizCategory').selectedIndex]?.textContent||tr('全部分类','Tất cả nhóm');qProg.hidden=!live;qAct.hidden=!live;if(!live)return;const row=currentRow(),n=quizBatchKeys.length,done=quizBatchResults.filter(x=>x&&(x.modeCompleted||['correct','revealed','skipped'].includes(x.status))).length;const step=String($('quizModeStepIndicator')?.textContent||'').trim();qProg.querySelector('span').textContent=`${quizBatchIndex+1}/${n} · ${familiarity(quizCurrent.item)}${step?' · '+step:''}`;const progress=qProg.querySelector('progress');progress.max=n||1;progress.value=Math.min(n,done);qAct.querySelector('[data-role="prev"]').disabled=quizBatchIndex<=0;qAct.querySelector('[data-role="skip"]').disabled=!!quizCurrent.answered||!!row?.modeCompleted;qAct.querySelector('[data-role="detail"]').disabled=!quizCurrent.answered;}
+function deferQuiz(){
+ if(!quizCurrent||quizCurrent.answered||quizBatchFinished)return;
+ const r=currentRow(),i=quizBatchIndex;if(!r||r.modeCompleted)return;
+ cancelAuto();
+ const end=i>=quizBatchKeys.length-1||r.amo314?.deferred;
+ if(end){
+  r.status=r.hadWrong||Object.values(r.modeResults||{}).includes('wrong')?'wrong':'unanswered';
+  r.modeCompleted=true;
+ }else{
+  r.amo314={step:window.Amo184QuizMode.step(),mode:quizCurrent.mode,deferred:true};
+  quizBatchKeys.push(quizBatchKeys.splice(i,1)[0]);
+  quizBatchResults.push(quizBatchResults.splice(i,1)[0]);
+ }
+ window.Amo184QuizMode.reset();quizCurrent=null;setQuizResetRememberMode('reset');
+ if(end)quizBatchIndex++;
+ if(quizBatchIndex>=quizBatchKeys.length)finishQuizBatch();
+ else {showCurrentQuizBatchItem();showToast(end?tr('已跳过','Đã bỏ qua'):tr('已暂缓，本轮稍后重练','Sẽ luyện lại trong lượt này'));}
+ saveQuizSession();updateQuiz();
+}
 function attachQuiz(){const toolbar=quiz.querySelector('.toolbar');qBar=el('div','amo188-focus-bar');const title=el('span');const focus=make('沉浸模式','Tập trung',()=>{settings.amo188Immersive=!quiz.classList.contains('amo188-immersive');store();updateQuiz();});qBar.append(title,focus);toolbar.before(qBar);qProg=el('div','amo188-progress-header');qProg.append(el('span'),el('progress'));const content=$('quizScrollContent');content.prepend(qProg);qAct=el('div','amo188-practice-actions');const prev=make('上一题','Câu trước',()=>{cancelAuto();goPreviousQuizBatchItem();});prev.dataset.role='prev';const skip=make('暂时跳过','Tạm bỏ qua',deferQuiz);skip.dataset.role='skip';const detail=make('词汇详情','Chi tiết từ',()=>{cancelAuto();if(quizCurrent?.answered)openWordDetail(quizCurrent.item.vi);});detail.dataset.role='detail';qAct.append(prev,skip,detail);quiz.querySelector('.quiz-main-actions').after(qAct);qAuto=el('label');const ch=el('input');ch.type='checkbox';ch.checked=settings.amo188QuizAuto===true;ch.onchange=()=>{settings.amo188QuizAuto=ch.checked;cancelAuto();store();};qAuto.append(ch,document.createTextNode(tr(' 答对自动下一题',' Tự chuyển sau khi đúng')));($('amoV180QuizFold')?.querySelector('.amo-v180-fold-body')||$('amoV180QuizFold')||quiz.querySelector('.toolbar')).append(qAuto);updateQuiz();}
 for(const name of['showCurrentQuizBatchItem','showQuizBatchSummary','goNextQuizBatchItem','goPreviousQuizBatchItem','createNewQuizBatch','repeatQuizBatch','changeQuizBatch']){const old=window[name];if(typeof old!=='function')continue;window[name]=function(){cancelAuto();if(['createNewQuizBatch','repeatQuizBatch','changeQuizBatch'].includes(name))skipSet.clear();const r=old.apply(this,arguments);if(name==='showCurrentQuizBatchItem'&&quizCurrent&&!quizCurrent.answered){const row=currentRow(),status=row?.modeResults?.[quizCurrent.mode]||(!row?.modeResults||!Object.keys(row.modeResults).length?row?.status:'');if(['correct','revealed'].includes(status))restoreCompletedQuizUI(status);}updateQuiz();return r;};}
 const oldMark=window.markQuizBatchCorrect;window.markQuizBatchCorrect=function(){const out=oldMark.apply(this,arguments);updateQuiz();if(settings.amo188QuizAuto===true&&active('quiz')&&mainQuiz()){cancelAuto();const current=quizCurrent;autoTimer=setTimeout(()=>{if(active('quiz')&&mainQuiz()&&quizCurrent===current&&quizCurrent?.answered&&!document.querySelector('dialog[open],#wordActionModal.show,.amo-word-detail-overlay.show'))goNextQuizBatchItem();},900);}return out;};
@@ -18709,7 +18734,7 @@ let answerScrollToken=0;
 function bringSentenceActionsInView(){const seq=++answerScrollToken;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(seq!==answerScrollToken||!sentence.classList.contains('active'))return;const actions=sentence.querySelector('.amo190-sentence-actions');if(!actions)return;const rect=actions.getBoundingClientRect(),vh=window.visualViewport?.height||window.innerHeight;const off=rect.bottom-(vh-12);if(off>6){const max=Math.max(0,document.documentElement.scrollHeight-vh-window.scrollY);window.scrollBy({top:Math.min(max,Math.min(off+5,320)),behavior:'auto'})}}))}
 const sentenceAnswer=$('sentenceReadingAnswer');if(sentenceAnswer){new MutationObserver(()=>{const answered=!!sentenceAnswer.textContent.trim();sentence.classList.toggle('amo190-sentence-answered',answered);}).observe(sentenceAnswer,{childList:true,subtree:true})}
 const initialY=()=>window.scrollY||document.documentElement.scrollTop||0;
-quiz.addEventListener('click',e=>{if(!e.target.closest('#quizOptions button, #quizShowAnswerBtn, .quiz-submit-btn, .quiz-fill-submit-btn'))return;const previousY=initialY();const viewport=quiz.querySelector('#quizScrollContent');const contentY=viewport?.scrollTop||0;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(quiz.classList.contains('active')){if(Math.abs(initialY()-previousY)>3)window.scrollTo({top:previousY,behavior:'instant'});if(viewport&&viewport.scrollTop!==contentY&&!e.target.closest('.quiz-option'))viewport.scrollTop=contentY}}))},{capture:true});
+quiz.addEventListener('click',e=>{if(!e.target.closest('#quizOptions button, #quizShowAnswerBtn, .quiz-submit-btn, .quiz-fill-submit-btn'))return;if(quiz.querySelector('#quizOptions input:focus,#quizOptions textarea:focus')||document.body.classList.contains('amo310edit'))return;const previousY=initialY();const viewport=quiz.querySelector('#quizScrollContent');const contentY=viewport?.scrollTop||0;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(quiz.classList.contains('active')){if(Math.abs(initialY()-previousY)>3)window.scrollTo({top:previousY,behavior:'instant'});if(viewport&&viewport.scrollTop!==contentY&&!e.target.closest('.quiz-option'))viewport.scrollTop=contentY}}))},{capture:true});
 }
 function ready(){install();initStudy()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
@@ -18816,7 +18841,7 @@ let restoring=false,seq=0;
 const scrollY=()=>window.scrollY||document.documentElement.scrollTop||0;
 const visible=()=>page.classList.contains('active')&&!page.classList.contains('amo-ai-study-active')&&!page.classList.contains('amo-main-hv-quiz-active');
 const restore=(y,token)=>{
-if(token!==seq||!visible())return;
+if(content?.contains(document.activeElement)&&document.activeElement.matches("input,textarea"))return;if(token!==seq||!visible())return;
 const max=Math.max(0,document.documentElement.scrollHeight-document.documentElement.clientHeight);
 const target=Math.max(0,Math.min(y,max));
 if(Math.abs(scrollY()-target)>2){restoring=true;window.scrollTo({top:target,left:0,behavior:'instant'});restoring=false;}
@@ -19571,7 +19596,7 @@ let raf=0;
 const byId=id=>document.getElementById(id);
 function save(){try{window.Amo311.storage.setItem(PREF_KEY,JSON.stringify(preferences))}catch(_){}}
 function activePage(){return document.querySelector('.page.active')?.id||'';}
-function landscape(){return window.innerWidth>=620&&window.innerWidth>window.innerHeight&&Math.min(window.screen?.width||window.innerWidth,window.screen?.height||window.innerHeight)<700;}
+function landscape(){return !(activePage()==='quiz'&&matchMedia('(pointer:fine)').matches)&&window.innerWidth>=620&&window.innerWidth>window.innerHeight&&Math.min(window.screen?.width||window.innerWidth,window.screen?.height||window.innerHeight)<700;}
 function viewport(){const vv=window.visualViewport;const h=vv?.height||window.innerHeight;const offset=vv?.offsetTop||0;return{h,covered:Math.max(0,window.innerHeight-h-offset)};}
 function updateLabels(){const label=byId('amo200ActiveStudyLabel');if(label){const active=activePage();const count=active==='quiz'?byId('quizBatchCounter')?.textContent:byId('sentenceReadingLabel')?.textContent;label.textContent=(active==='quiz'?'答题':'练习短句')+(count?' · '+String(count).trim().slice(0,34):'');}}
 function enable(){const target=activePage();return state.landscape&&preferences.mode==='auto'&&!state.manualExit&&(target==='quiz'||(target==='sentenceReading'&&preferences.scope==='both'));}
@@ -19739,6 +19764,10 @@ lastExamplesKey=key;
 let html='';
 try{html=typeof quizCorrectDetailsHTML==='function'?quizCorrectDetailsHTML(current.item):'';}catch(_){html='';}
 examples.innerHTML=hasPairs(current.item)?html:'<div class="amo201-empty">暂无已保存的例句</div>';
+if(current.mode==='fill-zh-vi'&&current.fillSpec?.vi){
+ const answer=document.createElement('p');answer.lang='vi';answer.textContent=current.fillSpec.vi;
+ if(!hasPairs(current.item))examples.replaceChildren(answer);else if(!examples.textContent.includes(answer.textContent))examples.prepend(answer);
+}
 examples.scrollTop=0;
 }
 }
@@ -20490,8 +20519,8 @@ const dialog=add(body,'sheet',false,'dialog'),tab=add(W,'wordHead',true),tabs=ad
 const readBar=add(A,'readBar',true),quizBar=add(Q,'quizBar',true),practiceBar=add(S,'practiceBar',true);
 const classic=add($('backup'),'layout',true),switcher=add(q('#amoDisplayDialog .amo-setting-group'),'switch');
 const visual=add(body,'assets');visual.innerHTML=`<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="a319-mark1" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#46d7cb"/><stop offset="1" stop-color="#00898f"/></linearGradient><linearGradient id="a319-mark2" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="#55b6ff"/><stop offset="1" stop-color="#005ccb"/></linearGradient><symbol id="a319-logo" viewBox="0 0 40 38"><path fill="url(#a319-mark1)" d="M2 6.5C2 5 3 4 4.8 4.3c6.2 1.3 10.9 4.4 14 8.7v20c-4-3.9-9.1-6-15.1-7.2C2.6 25.6 2 25 2 23.8z"/><path fill="url(#a319-mark2)" d="M38 6.5c0-1.5-1-2.5-2.8-2.2C29 5.6 24.3 8.7 21.2 13v20c4-3.9 9.1-6 15.1-7.2 1.1-.2 1.7-.8 1.7-2z"/><path d="M20 9c-1.5-2-3.5-4-6-5.3A11.6 11.6 0 0 1 20 1a11.6 11.6 0 0 1 6 2.7C23.5 5 21.5 7 20 9Z" fill="#1584d6"/></symbol><symbol id="a319-home" viewBox="0 0 24 24"><path d="M3.2 10.4 12 3l8.8 7.4v9.1a1.5 1.5 0 0 1-1.5 1.5H15v-7H9v7H4.7a1.5 1.5 0 0 1-1.5-1.5Z"/></symbol><symbol id="a319-book" viewBox="0 0 24 24"><path d="M12 6C9 3.8 5 3.6 2.3 4.6v14c3-.9 6.7-.6 9.7 1.5 3-2.1 6.7-2.4 9.7-1.5v-14C19 3.6 15 3.8 12 6v14"/></symbol><symbol id="a319-cards" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="13" rx="3"/><path d="M5 5h14M8 2h8M9.5 17.8l2.5-6.5 2.5 6.5M10.3 16h3.4"/></symbol><symbol id="a319-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12 2.9 3 5.8-6.2"/></symbol><symbol id="a319-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM15.5 8a6.3 6.3 0 0 1 0 8M18.4 4.8a10 10 0 0 1 0 14.4"/></symbol><symbol id="a319-listen" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol><symbol id="a319-moon" viewBox="0 0 24 24"><path d="M20.9 14A9.3 9.3 0 0 1 10 3.1 9.2 9.2 0 1 0 20.9 14Z"/></symbol><symbol id="a319-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol><symbol id="a319-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="a319-menu" viewBox="0 0 24 24"><path d="M4 5h6m4 0h6M4 12h10m4 0h2M4 19h2m4 0h10"/><circle cx="12" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/></symbol><symbol id="a319-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.2"/></symbol><symbol id="a319-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="a319-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.1 7L12 18l-6.1 3.5 1.1-7-5-5 7-1z"/></symbol><symbol id="a319-check" viewBox="0 0 24 24"><path d="M4.5 12.4 9.6 17.4 19.5 6.8" stroke-width="2.4"/></symbol><symbol id="a319-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="a319-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="a319-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="a319-repeat" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol></defs></svg>`;
-const screenNames=()=>[['home','home',L('首页','Trang chủ')],['words','cards',L('词汇','Từ vựng')],['articleReading','book',L('读文章','Đọc bài')],['quiz','quiz',L('答题','Làm bài')],['sentenceReading','listen',L('练习短句','Luyện câu')]];
-const shortcuts=()=>[['sentences',L('短句库','Thư viện câu')],['exam',L('考试','Thi')],['grammar',L('语法','Ngữ pháp')],['hanViet',L('汉越词','Hán Việt')],['sample',L('示例课文','Bài mẫu')],['wrong',L('错题','Câu sai')],['add',L('批量添加','Thêm hàng loạt')],['backup',L('设置与备份','Cài đặt và sao lưu')]];
+const screenNames=()=>[['words','cards',L('词汇','Từ vựng')],['sentenceReading','listen',L('练习短句','Luyện câu')],['quiz','quiz',L('答题','Làm bài')],['articleReading','book',L('读文章','Đọc bài')],['more','menu',L('更多','Thêm')]];
+const shortcuts=()=>[['home',L('首页','Trang chủ')],['sentences',L('短句库','Thư viện câu')],['exam',L('考试','Thi')],['grammar',L('语法','Ngữ pháp')],['hanViet',L('汉越词','Hán Việt')],['wrong',L('错题','Câu sai')],['add',L('批量添加','Thêm hàng loạt')],['backup',L('设置与备份','Cài đặt và sao lưu')]];
 const labels=()=>[L('词汇复习','Ôn từ'),L('课文阅读','Đọc bài'),L('答题练习','Làm bài')];
 const units=()=>[L('词','từ'),L('段','đoạn'),L('题','câu')];
 function note(type,key){
@@ -20545,8 +20574,8 @@ function layoutUI(){
 }
 function chrome(){
  const pages=screenNames();
- const nav=(icons)=>pages.map(([id,key,title])=>b('to:'+id,(icons?icon(key):'')+'<span>'+title+'</span>','a319tab')).join('');
- header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.13</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('more','menu',L('更多与设置','Thêm và cài đặt'))}</div></div>`;
+ const nav=(icons)=>pages.map(([id,key,title])=>b(id==='more'?'more':'to:'+id,(icons?icon(key):'')+'<span>'+title+'</span>','a319tab')).join('');
+ header.innerHTML=`<div class="a319head">${b('to:home',icon('logo','a319logo')+L('阿莫自学助手','Amo')+' <small>V31.15</small>','a319brand')}<div class="a319desktop">${nav(false)}</div><div class="a319pair">${themeButton()}${ico('display','menu',L('显示设置','Hiển thị'))}</div></div>`;
  dock.innerHTML=nav(true);dock.setAttribute('aria-label',L('主要页面','Điều hướng'));
  tab.innerHTML=`<h2>${L('词汇','Từ vựng')}</h2>${b('filters',icon('menu')+L('筛选与管理','Bộ lọc'),'a319link')}`;
  tabs.innerHTML=[['all',L('全部','Tất cả')],['new',L('生词','Từ mới')],['remembered',L('已记住','Đã nhớ')],['star319',L('收藏','Đã lưu')]].map(([code,name])=>b('filter:'+code,name)).join('');
@@ -20687,7 +20716,7 @@ function syncPage(force=false){
  if(id!=='articleReading'&&id!=='words')returnFocus='';
  activePage=id;
  for(const el of [...qa('.a319tab',dock),...qa('.a319tab',header)]){
-  if(el.dataset.a319==='to:'+id)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')
+  if(el.dataset.a319===(['quiz','articleReading','words','sentenceReading'].includes(id)?'to:'+id:'more'))el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')
  }
  if(!modern)return;
  if(id==='home')front();
@@ -20875,7 +20904,7 @@ function update(){
  px('input',Math.min(h-16,Math.max(48,rows*21+18)));
  if(focus.selectionEnd===focus.value.length)focus.scrollTop=focus.scrollHeight;
  }
- if(!soft||typing||focus.id==='wordSearch')return;
+ if(!soft||typing||focus.id==='wordSearch'||focus.closest('#quizOptions'))return;
  const r=focus.getBoundingClientRect(),bottom=top+h-6;
  if(r.bottom>bottom||r.top<top+8){
   const box=focus.closest('.modal-box,.amo194-keyboard-modal,.modal.show');
@@ -20885,7 +20914,7 @@ function update(){
  }
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(update)}
-function settle(){schedule();setTimeout(schedule,120);setTimeout(schedule,380)}
+let settleTimer;function settle(){schedule();clearTimeout(settleTimer);settleTimer=setTimeout(schedule,320)}
 for(const event of ['resize','orientationchange','focusin','focusout'])window.addEventListener(event,settle,{passive:true});
 vv?.addEventListener('resize',schedule);vv?.addEventListener('scroll',schedule);
 document.addEventListener('input',schedule);
@@ -20893,7 +20922,205 @@ const ob=new MutationObserver(schedule);
 for(const e of [b,q('#quiz'),q('#sentenceReading')])ob.observe(e,{attributes:true,attributeFilter:['class']});
 ob.observe(q('#quizWord'),{childList:true,subtree:true});schedule()
 })();
-</script><script>window.Amo311.mount()</script></body>
+</script><style id="amo314quizUI">
+@layer amo311{
+#quiz.amo314entry .quiz-next-btn,#quiz.amo314done [data-role=skip],#amo314skip{display:none!important}
+#quiz.amo314done .amo188-practice-actions [data-role=prev]{grid-column:1/-1!important}
+body:not(.amo200-immersive) #quiz.amo314entry .quiz-main-actions:not(:has(.quiz-fill-submit)){grid-template-rows:auto!important;height:auto!important;min-height:0!important}
+body:not(.amo200-immersive) #quiz.amo314entry .quiz-main-actions:not(:has(.quiz-fill-submit)) :is(#quizShowAnswerBtn,#quizResetRememberBtn){grid-row:1!important}
+body.amo200-immersive:not(.amo202-quiz-typing) #quiz.amo314entry #amo314skip{display:flex!important;align-items:center!important;justify-content:center!important;grid-area:2/2!important;min-height:0!important;height:auto!important}
+body.amo200-immersive #quiz.amo314entry #amo201Previous{grid-column:1!important}
+#quiz #quizOptions :is(input,textarea){font-size:max(16px,1rem)!important}
+@media(min-width:961px),(hover:hover) and (pointer:fine){
+#quiz.amo314regular .toolbar #quizCategory.amo184-cat-native:has(+.amo184-cat-trigger){display:none!important}
+#quiz.amo314regular .toolbar :is(.quiz-history-top-control,.amo-special-quiz-launches,.amo-v177-quiz-extra,.quiz-round-picker){
+ flex-wrap:wrap!important;gap:10px 14px!important;align-items:center!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important}
+#quiz.amo314regular .toolbar .quiz-history-top-control{width:100%!important;flex:1 0 100%!important;box-sizing:border-box!important}
+#quiz.amo314regular .toolbar :is(.quiz-history-toggle,.amo-special-quiz-launches,.quiz-round-picker){flex:0 0 auto!important;width:auto!important}
+#quiz.amo314regular .toolbar :is(.quiz-history-toggle,.amo-special-quiz-launches button){min-height:40px!important}
+#quiz.amo314regular .toolbar #quizModeMulti[open]{flex:1 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
+#quiz.amo314regular .toolbar #quizModeMulti[open] #quizModeMultiMenu{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important;max-height:none!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;box-shadow:none!important;margin-top:6px!important}
+#quiz.amo314regular .toolbar #quizModeMultiMenu label{height:auto!important;min-height:40px!important;white-space:normal!important}
+#quiz.amo314regular .toolbar :is(.quiz-round-menu,.quiz-mode-multi-menu){z-index:10!important}
+#quiz.amo314regular .toolbar #amoV177QuizMore{flex-basis:100%!important;max-width:100%!important}
+#quiz.amo314regular .toolbar .quiz-mode-step{flex-wrap:wrap!important;white-space:normal!important}
+body:not(.amo200-immersive) #quiz.amo314regular :is(.quiz-desktop-layout,.quiz-box,.quiz-question,#quizScrollContent,.quiz-question-row,.quiz-question-phrase,#quizWord,#quizResult,#quizOptions,.quiz-option,.quiz-main-actions,.amo188-practice-actions,.toolbar,.quiz-answer-status){
+ height:auto!important;max-height:none!important;overflow:visible!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important;white-space:normal!important}
+body:not(.amo200-immersive) #quiz.amo314regular :is(.quiz-option,.quiz-main-actions button,.toolbar button,.toolbar label){height:auto!important;max-height:none!important;white-space:normal!important;line-height:1.35!important;overflow-wrap:anywhere!important;min-width:0!important}
+body:not(.amo200-immersive) #quiz.amo314regular :is(.toolbar,.toolbar>div){flex-wrap:wrap!important;max-width:100%!important;min-width:0!important}
+body:not(.amo200-immersive) #quiz.amo314regular :is(.toolbar select,.toolbar input){max-width:100%!important;min-width:0!important}
+body:not(.amo200-immersive) #quiz.amo314regular .quiz-question{display:flex!important;flex-direction:column!important}
+body:not(.amo200-immersive) #quiz.amo314regular #quizScrollContent{flex:1 0 auto!important}
+body:not(.amo200-immersive) #quiz.amo314regular #quizOptions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body:not(.amo200-immersive) #quiz.amo314regular #quizOptions>*{min-width:0!important;max-width:100%!important}
+body:not(.amo200-immersive) #quiz.amo314regular #quizResult *{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+}
+@media(min-width:980px){
+body:not(.amo200-immersive) #quiz.amo315wide .quiz-box{width:100%!important;max-width:1080px!important}
+body:not(.amo200-immersive) #quiz.amo315wide #quizScrollContent{display:grid!important;grid-template-columns: minmax(0,1fr) minmax(0,1.12fr)!important;grid-template-rows:auto auto auto 1fr!important;gap:12px 22px!important}
+#quiz.amo315wide #quizScrollContent>.amo188-progress-header{grid-area:1/1/2/-1!important}
+#quiz.amo315wide #quizLabel{grid-area:2/1!important}
+#quiz.amo315wide .quiz-question-row{grid-area:3/1!important}
+#quiz.amo315wide #quizResult{grid-area:4/1!important}
+#quiz.amo315wide #quizOptions{grid-area:2/2/5/3!important;align-self:center!important}
+}
+}
+</style>
+<script id="amo314quizControls">
+(()=>{
+const page=document.getElementById('quiz'),actions=page.querySelector('.quiz-main-actions'),next=actions.querySelector('.quiz-next-btn');
+const skip=document.createElement('button');skip.id='amo314skip';skip.className='btn';skip.type='button';actions.append(skip);
+skip.onclick=()=>page.querySelector('.amo188-practice-actions [data-role=skip]')?.click();
+const label=(el,s)=>{if(el&&el.textContent!==s)el.textContent=s};
+const source='#quizOptions .quiz-submit-btn,.quiz-main-actions .quiz-fill-submit';
+function sync(){
+ const regular=page.matches('.active:not(.amo-ai-study-active,.amo-main-hv-quiz-active)');
+ const c=regular&&quizCurrent,done=!!c?.answered;
+ const entry=!!(c&&!done&&page.querySelector(source+',.amo-spell-submit'));
+ for(const [name,val] of Object.entries({regular,entry,done,choice:!!(c&&!done&&page.querySelector('.quiz-option')&&!document.body.classList.contains('amo200-immersive'))}))page.classList.toggle('amo314'+name,val);
+ page.classList.toggle('amo315wide',!!(c&&!quizBatchFinished&&!document.body.classList.contains('amo200-immersive')));
+ if(!regular)return;
+ const vi=document.documentElement.lang.startsWith('vi'),L=(zh,v)=>vi?v:zh;
+ label(skip,L('暂时跳过','Tạm bỏ qua'));
+ if(entry&&c.mode!=='spell-zh-vi'){
+ const retry=!!c.statsWrongRecorded||quizBatchResults[quizBatchIndex]?.modeResults?.[c.mode]==='wrong';
+ page.querySelectorAll(source+',#amo201Submit,#amo200KeyboardSubmit').forEach(el=>label(el,retry?L('重新提交','Gửi lại'):L('提交','Gửi')));
+ }
+ const last=c&&!settings.quizInfiniteMode&&quizBatchIndex===quizBatchKeys.length-1&&window.Amo184QuizMode.last();
+ label(next,quizBatchFinished?L('开始下一轮','Lượt tiếp theo'):!c?L('开始答题','Bắt đầu'):last?L('查看本轮结果','Xem kết quả'):L('下一题','Câu tiếp'));
+}
+let frame=0;
+function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}
+new MutationObserver(refresh).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['class','disabled']});
+new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});refresh();
+let lastClick=-Infinity;
+window.addEventListener("keydown",e=>{if(e.key==="Enter"&&page.classList.contains("amo314regular")&&!e.isComposing&&e.keyCode!==229&&performance.now()-lastClick<280&&(page.contains(e.target)||e.target===document.body)){e.preventDefault();e.stopImmediatePropagation()}},true);
+window.addEventListener('click',e=>{
+ if(!page.classList.contains('amo314regular')||!page.contains(e.target))return;
+ const btn=e.target.closest(source+',.amo-spell-submit,.quiz-next-btn,[data-role=skip]');
+ if(!btn||btn.id==='amo202FillSubmit')return;
+ const t=performance.now();
+ if(t-lastClick<280||btn===next&&page.classList.contains('amo314entry')){e.preventDefault();e.stopImmediatePropagation();return}
+ lastClick=t;
+},true);
+const vv=window.visualViewport;
+let field,timer;
+function cancel(){field=null;clearTimeout(timer)}
+function settle(){
+ if(!field)return;
+ clearTimeout(timer);timer=setTimeout(()=>{
+ const el=field;
+ if(!el||document.activeElement!==el||document.body.classList.contains('amo202-quiz-typing')||innerHeight-vv.height<55)return;
+ cancel();
+ const r=el.getBoundingClientRect(),bottom=vv.offsetTop+vv.height-64,top=vv.offsetTop+8;
+ const btn=page.querySelector('#quizOptions .quiz-submit-btn,.quiz-main-actions .quiz-fill-submit');
+ const edge=btn?.getBoundingClientRect().bottom;
+ if(edge>bottom&&edge-r.top<=bottom-top){window.scrollBy({top:edge-bottom,behavior:'instant'});return}
+ const d=r.bottom>bottom?r.bottom-bottom:r.top<top?r.top-top:0;
+ if(Math.abs(d)>2)window.scrollBy({top:d,behavior:'instant'});
+ },230)
+}
+if(vv){
+ page.addEventListener('focusin',e=>{if(e.target.matches('#quizOptions input,#quizOptions textarea')){field=e.target;settle()}});
+ page.addEventListener('focusout',cancel);page.addEventListener('touchmove',cancel,{passive:true});
+ vv.addEventListener('resize',settle,{passive:true});
+}
+})();
+</script>
+<style id="amo315QuizFix">
+@layer amo311{
+#quiz.amo314regular.amo314done :is(.quiz-fill-submit,.quiz-submit-btn,#amo200KeyboardSubmit,#amo201Submit,.amo-spell-submit){display:none!important}
+@media(pointer:fine){#quiz.amo315wide.amo314entry .quiz-main-actions>.quiz-fill-submit{grid-column:1/-1!important;grid-row:1!important;width:100%!important}}
+#quiz.amo314regular.quiz-batch-complete :is(.quiz-main-actions,.amo188-practice-actions,#quizReinforceBtn),
+#quiz.amo314regular.quiz-batch-complete #quizScrollContent>:not(#quizBatchSummary){display:none!important}
+#quiz.amo314regular.quiz-batch-complete #quizScrollContent{display:block!important;overflow:auto!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important}
+#quiz.amo314regular.quiz-batch-complete #quizBatchSummary{display:block!important;position:static!important;max-width:100%!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important}
+#quiz.amo314regular.quiz-batch-complete :is(.quiz-score-line,.quiz-summary-actions){display:flex!important;gap:8px!important;flex-wrap:wrap!important;justify-content:center!important;height:auto!important}
+#quiz.amo314regular .amo-spell-tabs:not([hidden]){position:static!important;transform:none!important;display:flex!important;justify-content:center!important;gap:6px!important;flex-wrap:wrap!important}
+#quiz.amo314regular .amo-spell-game [hidden]{display:none!important}
+#quiz.amo314regular #quizOptions .quiz-submit-btn{white-space:nowrap!important}
+body.amo200-immersive #quiz.amo314regular.quiz-batch-complete .quiz-question{display:flex!important;flex-direction:column!important}
+body.amo200-immersive #quiz.amo314regular.quiz-batch-complete #quizBatchSummary{display:grid!important;grid-template-columns:42% minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important;gap:6px 16px!important;align-items:start!important;padding:6px 12px!important}
+body.amo200-immersive #quiz.amo314regular #quizBatchSummary>*{grid-column:1!important;margin:0!important}
+body.amo200-immersive #quiz.amo314regular #quizBatchSummary :is(.quiz-problem-title,.quiz-all-correct){grid-area:1/2!important}
+body.amo200-immersive #quiz.amo314regular #quizBatchSummary .quiz-problem-list{grid-area:2/2/4/3!important;overflow:auto!important;max-height:calc(100dvh - 136px)!important}
+body.amo200-immersive #quiz.amo314regular #quizBatchSummary button{height:auto!important;min-height:36px!important;white-space:normal!important}
+body.amo200-immersive #quiz.amo314regular #quizOptions .quiz-submit-btn{font-size:14px!important;padding-inline:5px!important}
+body.amo200-immersive:not(.amo202-quiz-typing) #quiz.quiz-spell-mode.amo314entry #quizOptions{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:auto!important;padding:0 3px!important}
+body.amo200-immersive:not(.amo202-quiz-typing) #quiz.quiz-spell-mode.amo314entry .amo-spell-game{display:flex!important;flex:1 0 100%!important;flex-direction:column!important;width:100%!important;max-height:100%!important;min-height:158px!important;gap:4px!important;padding:0!important;box-sizing:border-box!important}
+body.amo200-immersive #quiz.quiz-spell-mode.amo314entry .amo-spell-game>*{margin:0!important;flex-shrink:0!important}
+body.amo200-immersive #quiz.quiz-spell-mode.amo314entry .amo-spell-caption{display:none!important}
+body.amo200-immersive #quiz.quiz-spell-mode.amo314entry #amoSpellBank:not([hidden]){display:flex!important;flex:1 1 auto!important;min-height:36px!important;overflow-y:auto!important;flex-wrap:wrap!important;align-content:flex-start!important;padding:1px!important;gap:4px!important}
+body.amo200-immersive #quiz.quiz-spell-mode.amo314entry #amoSpellSlots:not([hidden]){max-height:52px!important;overflow:auto!important;min-height:28px!important;gap:4px!important}
+body.amo200-immersive #quiz.quiz-spell-mode .amo-spell-slot{height:26px!important;min-height:26px!important;width:22px!important;font-size:16px!important}
+body.amo200-immersive #quiz.quiz-spell-mode .amo-spell-tools:not([hidden]){display:flex!important;flex-wrap:nowrap!important;gap:4px!important;width:100%!important}
+body.amo200-immersive #quiz.quiz-spell-mode .amo-spell-tools button,body.amo200-immersive #quiz.quiz-spell-mode .amo-spell-tab{flex:1 1 auto!important;min-width:0!important;width:auto!important;min-height:31px!important;height:auto!important;padding:4px!important;font-size:13px!important}
+body.amo200-immersive #quiz.quiz-spell-mode #amoSpellStatus:empty{display:none!important}
+body.amo200-immersive #quiz.amo314regular #quizWord{overflow-wrap:anywhere!important;line-height:1.24!important}
+body.amo200-immersive #quiz.amo314regular #amo201QuizExamples{overflow-y:auto!important;overflow-wrap:anywhere!important}
+@media(pointer:fine){
+.amo319 #quiz.amo314regular.amo188-immersive #a319quizBar{display:flex!important;justify-content:flex-end!important;margin:0!important;min-height:0!important}
+.amo319 #quiz.amo314regular.amo188-immersive #a319quizBar h2{display:none!important}
+.amo319 #quiz.amo314regular.amo188-immersive.a319open>.toolbar{display:flex!important;position:relative!important;overflow:visible!important}
+.amo319 #quiz.amo314regular.amo188-immersive:not(.a319open)>.toolbar{display:none!important}
+
+body:not(.amo200-immersive) #quiz.amo314regular :is(.quiz-box,.quiz-question,.quiz-desktop-layout,#quizScrollContent){min-height:min(var(--q315,0px),100vh)!important}
+body:not(.amo200-immersive) #quiz.amo314regular .quiz-box{--q315:max(350px,calc(100dvh - 224px));min-height:min(var(--q315),680px)!important}
+body:not(.amo200-immersive) #quiz.amo314regular .quiz-question{--q315:min(max(350px,calc(100dvh - 228px)),676px)}
+body:not(.amo200-immersive) #quiz.amo314regular #quizScrollContent{--q315:0px}
+body:not(.amo200-immersive) #quiz.amo314regular.amo188-immersive .quiz-question{--q315:calc(100dvh - 138px)}
+#quiz.amo314regular .quiz-main-actions button{min-height:40px!important}
+#quiz.amo314regular #quizOptions .quiz-option{padding:10px!important}
+#quiz.amo314regular .quiz-history-top-control{justify-content:flex-start!important}
+#quiz.amo314regular .quiz-round-menu{max-width:calc(100vw - 48px)!important;max-height:45vh!important;overflow:auto!important}
+}
+@media(min-width:980px){
+#quiz.amo315wide.amo314entry #quizOptions{display:flex!important;flex-direction:column!important;gap:10px!important;align-items:stretch!important}
+#quiz.amo315wide.amo314entry #quizOptions>*:not([hidden]){width:100%!important;box-sizing:border-box!important}
+#quiz.amo315wide.amo314done #quizResult{grid-area:4/1!important;align-self:start!important;max-width:100%!important}
+#quiz.amo315wide.amo314done:not(:has(#quizOptions .quiz-option)) #quizResult{grid-area:2/2/5/3!important;align-self:center!important}
+#quiz.amo315wide.amo314done:not(:has(#quizOptions .quiz-option)) #quizOptions{grid-area:4/1!important}
+#quiz.amo315wide.amo314done #quizResult{min-height:0!important}
+#quiz.amo315wide .quiz-question-row{align-self:center!important}
+}
+@media(max-width:700px){
+#quiz.amo314regular:not(.amo188-immersive) .amo188-practice-actions{scroll-margin-bottom:calc(95px + env(safe-area-inset-bottom))!important}
+}
+}
+</style>
+<script>
+(()=>{
+const q=document.getElementById('quiz');
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&q.matches('.active.amo188-immersive.a319open')&&!document.querySelector('dialog[open],.modal.show')){q.querySelector('#a319quizBar button')?.click();return}
+ if(e.key!=='Escape'||e.defaultPrevented||!q.matches('.active.amo314regular')||document.querySelector('dialog[open],.modal.show,.amo-settings-overlay:not([hidden]),#quiz.a319open'))return;
+ if(document.body.classList.contains('amo200-immersive'))document.getElementById('amo200ExitFocus')?.click();
+ else if(q.matches('.amo188-immersive'))q.querySelector('.amo188-focus-bar button')?.click();
+});
+let timer,until=0;
+function stop(){clearTimeout(timer);until=0}
+function align(){
+ if(performance.now()>until)return;
+ clearTimeout(timer);timer=setTimeout(()=>{
+ if(!q.matches('.active.amo314regular:not(.amo188-immersive)')||innerWidth>700||innerWidth>innerHeight||performance.now()>until)return;
+ const v=window.visualViewport;
+ if(v&&innerHeight-v.height>60)return;
+ const actions=q.querySelector('.amo188-practice-actions'),nav=document.getElementById('a319dock');
+ if(!actions?.offsetHeight)return;
+ const edge=Math.min(innerHeight,nav?.offsetHeight?nav.getBoundingClientRect().top:innerHeight)-9;
+ const delta=actions.getBoundingClientRect().bottom-edge;
+ const top=q.querySelector('.quiz-question-row')?.getBoundingClientRect().top||0;
+ const header=document.querySelector('.header')?.getBoundingClientRect().bottom||0;
+ if(delta>2&&top-delta>=header)window.scrollBy({top:delta,behavior:'instant'});
+ stop()
+ },180)
+}
+document.addEventListener('amo319:answer',()=>{until=performance.now()+1500;align()});
+window.visualViewport?.addEventListener('resize',align,{passive:true});
+window.addEventListener('touchmove',stop,{passive:true});window.addEventListener('wheel',stop,{passive:true});
+})();
+</script>
+<script>window.Amo311.mount()</script></body>
 </html>
 </noscript><script>(async()=>{
 const keys=new Set(["amo190_ai_vocab_lookup_v1", "amo200_landscape_prefs", "amo_ai_root_generation_history_v31173", "amo_ai_vocab_study_session_v1", "amo_ai_vocab_study_v1", "amo_ai_word_assistant_cache_v1", "amo_cat182_active", "amo_cat182_draft", "amo_cat182_undo", "amo_classification_v183", "amo_custom_grammar_v1", "amo_editor_drafts_v187", "amo_grammar_ai_history_v31176", "amo_grammar_practice_v31176", "amo_groq_custom_local_v31179", "amo_han_viet_v1", "amo_reading_articles_v1", "amo_reading_categories_v1", "amo_reading_progress_v1", "amo_reading_vocab_v1", "amo_scene_category_migration_v31130", "amo_v31174_ai_history", "amo_v31174_category_groups", "amo_v31174_category_selection", "amo_v31175_category_undo", "amo_v31175_hidden_word_categories", "amo_v31175_import_undo", "amo_v31175_sentence_history", "amo_v31184_sentence_session", "amo_v31199_example_prefs", "amo_v31199_example_undo", "amo_v31199_joint_undo", "amo_v314_ai_fallback", "amo_v314_reading", "amo_v315_article_links", "amo_v315_reading_session", "amo_v317_reading_bookmarks", "amo_v319_favorites", "amo_v319_layout", "amo_v319_today", "amo_word_assistant_v185", "vn_core_remembered_words_v1", "vn_core_vocabulary_migration_v1", "vn_custom_categories_v1", "vn_custom_sentences_v3", "vn_custom_words_v3", "vn_deleted_categories_v1", "vn_deleted_sentences_v1", "vn_deleted_words_v1", "vn_exam_history_v1", "vn_examples_v3", "vn_favorites_v3", "vn_hide_builtin_sentences_v1", "vn_hide_builtin_words_v1", "vn_page_scroll_positions_v1", "vn_permanent_remembered_words_v1", "vn_progress_v3", "vn_quiz_rounds_v1", "vn_quiz_session_v1", "vn_reinforce_words_v1", "vn_related_relations_v1", "vn_remembered_sentences_v1", "vn_remembered_v3", "vn_sentence_categories_v1", "vn_sentence_category_map_v1", "vn_sentence_last_add_undo_v1", "vn_settings_v3", "vn_word_category_map_v1", "vn_word_last_add_undo_v1", "vn_word_pos_map_v1", "vn_wrong_v3", "vocabStats"]),mark='Amo311.migrated',cache='amo_ai_word_assistant_cache_v1';
@@ -20961,7 +21188,7 @@ function button(s,fn){const b=document.createElement('button');b.className='btn'
 line(title).style.fontWeight='bold';return {button,line,close:()=>el.close()}
 }
 function offer(blob,d,vi,problems){
-const fileName='Amo_V31.13_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+const fileName='Amo_V31.15_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
 const {button,line,close}=dialog(vi?'Sao lưu đầy đủ':'导出全部备份');
 line((blob.size/1048576).toFixed(2)+' MB · '+d.allWordsSnapshot.length+(vi?' từ · ':' 词 · ')+d.articles.length+(vi?' bài':' 篇文章'));
 line(vi?'Tệp có thể chứa khóa API. Chỉ lưu riêng tư.':'文件可能包含 API 密钥，请仅保存在私人位置。');
@@ -20974,7 +21201,7 @@ button(vi?'Chia sẻ / Lưu vào Tệp':'分享 / 存储到文件',async()=>{try
 button(vi?'Đóng':'关闭',close)
 }
 async function panel(){
-const {line,button,close}=dialog('本机存储与恢复 · V31.13');
+const {line,button,close}=dialog('本机存储与恢复 · V31.15');
 line((err|| (dirty.size?'等待保存':'已保存'))+' '+warning);
 const sizes={};for(const [k,v] of Object.entries(data)){const g=/reading|article/.test(k)?'文章':/quiz|progress|Stats|exam/.test(k)?'练习':/word|sentence|example/.test(k)?'词句':/settings/.test(k)?'设置与背景':'其他';sizes[g]=(sizes[g]||0)+new Blob([v]).size}
 line('当前数据估算（不含快照）\n'+Object.entries(sizes).map(([k,v])=>k+'  '+(v/1024).toFixed(1)+' KB').join('\n'));
